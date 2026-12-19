@@ -10,14 +10,14 @@
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles.css?v=5" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
 </head>
 <body>
   <main class="stage">
     <!-- Minimal top bar with a live bouncing XP badge -->
     <header class="stage-bar">
       <div class="stage-brand">
-        <span class="brand-mark" aria-hidden="true">
+        <span class="brand-mark" id="compassMark" aria-hidden="true">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
             <path d="M12 2.5L20 12l-8 9.5L4 12 12 2.5Z" fill="currentColor"/>
           </svg>
@@ -50,6 +50,7 @@
       <div class="phone" id="phoneFrame">
         <div class="screen" id="phoneScreen">
           <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
+          <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
           <div class="status-bar">
             <span class="st-time" id="statusTime">20:58</span>
@@ -129,8 +130,8 @@
     <p class="stage-hint">Tap anywhere to feel it · Double-tap photos to stamp · Hold the spark</p>
   </main>
 
-  <script src="./audio.js?v=5"></script>
-  <script src="./data.js?v=5"></script>
-  <script src="./app.js?v=5"></script>
+  <script src="./audio.js?v=6"></script>
+  <script src="./data.js?v=6"></script>
+  <script src="./app.js?v=6"></script>
 </body>
 </html>

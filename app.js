@@ -73,6 +73,36 @@
     return c.level === n.level ? 100 : Math.min(100, Math.round(((state.xp - c.minXp) / (n.minXp - c.minXp)) * 100));
   }
 
+  /* ---------------- Haptics, Compass Spin & Rolling Counters ---------------- */
+  function haptic(pattern = 10) {
+    try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (_) {}
+  }
+
+  function animateXpValue(from, to) {
+    const el = $('#stageXpVal');
+    if (!el) return;
+    const t0 = performance.now(), dur = 420;
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(from + (to - from) * eased);
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  function bindTilt(el) {
+    if (!el) return;
+    el.classList.add('tilt-card');
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      el.style.transform = `perspective(700px) rotateY(${px * 7}deg) rotateX(${-py * 6}deg) scale(1.01)`;
+    });
+    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+  }
+
   /* ---------------- Dynamic Island + Stage XP Bounce ---------------- */
   let islT = null;
   function toast(msg, ms = 1750) {
@@ -160,21 +190,25 @@
 
   function addXp(amount, label, cx = null, cy = null) {
     const prev = rank();
+    const prevXp = state.xp;
     state.xp += amount;
     const cur = rank();
     state.level = cur.level;
+    haptic(amount >= 20 ? [14, 24, 18] : 10);
 
-    // Live bounce on top bar XP pill
+    // Live rolling counter + bump on top bar XP pill + compass spin!
     const pill = $('#stageXpPill');
-    $('#stageXpVal').textContent = state.xp;
+    animateXpValue(prevXp, state.xp);
     pill.classList.remove('bump'); void pill.offsetWidth; pill.classList.add('bump');
     setTimeout(() => pill.classList.remove('bump'), 360);
+    const cm = $('#compassMark');
+    if (cm) { cm.classList.remove('spin'); void cm.offsetWidth; cm.classList.add('spin'); }
 
     if (cx !== null && cy !== null) xpPop(cx, cy, `+${amount} XP`);
     toast(`${label} · +${amount} XP`);
     if (cur.level > prev.level) {
       setTimeout(() => {
-        A.levelUp();
+        A.levelUp(); haptic([20, 30, 28, 30, 40]);
         const b = $('#levelupBanner');
         $('#levelupTitle').textContent = cur.title;
         b.classList.remove('hidden');
@@ -224,9 +258,14 @@
     const withCompose = opts.compose !== false;
     const withBell = !!opts.bell;
     const withMore = !!opts.more;
+    const sub = opts.sub || '';
+    const streak = opts.streak ? `<span class="streak-tag">${D.user.streak}d</span>` : '';
     return `
       <header class="app-head">
-        <h1 class="app-title">${titleHtml}</h1>
+        <div>
+          <h1 class="app-title">${titleHtml}${streak}</h1>
+          ${sub ? `<span class="title-sub">${esc(sub)}</span>` : ''}
+        </div>
         <div class="head-actions">
           ${withBell ? `<button class="circle-btn js-bell" type="button" style="position:relative" aria-label="Notifications">${ICONS.bell}${state.hasUnreadNotif ? '<i class="notif-dot"></i>' : ''}</button>` : ''}
           ${withMore ? `<button class="circle-btn js-prof-menu" type="button" aria-label="Account and verification">${ICONS.more}</button>` : ''}
@@ -250,7 +289,7 @@
     const circ = 2 * Math.PI * 12.5;
 
     root.innerHTML = `
-      ${head('You<i>V</i>Go', { compose: true, bell: true })}
+      ${head('You<i>V</i>Go', { compose: true, bell: true, streak: true, sub: 'Known the Unknown · Chennai' })}
 
       <div class="dep-row">
         ${state.departures.map((d) => `
@@ -729,6 +768,7 @@
     `;
 
     bindHead(root);
+    bindTilt($('.trip-summary', root));
     $('.js-open-sq', root)?.addEventListener('click', () => { A.snap(); switchTab('chat'); openThread('c-squad'); });
     $('.js-open-gal', root)?.addEventListener('click', () => { A.tick(); openGallery(); });
     $$('[data-tv]', root).forEach((b) => b.addEventListener('click', () => { state.tripView = b.dataset.tv; A.snap(); renderTrips(); }));
@@ -878,6 +918,7 @@
       </div>
     `;
     bindHead(root);
+    bindTilt($('.profile-hero', root));
     $$('.st-item', root).forEach((el) => {
       el.addEventListener('click', (e) => {
         if (el.dataset.on === 'true') {
@@ -912,13 +953,21 @@
           </div>
           <div>
             <h2 style="margin:0 0 6px; font-family:var(--font-display); font-size:32px; font-weight:800; letter-spacing:-0.03em">${esc(d.label)}</h2>
-            <p style="margin:0 0 18px; font-size:13.5px; opacity:0.88">${esc(d.note)}</p>
+            <p style="margin:0 0 14px; font-size:13.5px; opacity:0.88">${esc(d.note)}</p>
+            <div class="react-row">
+              <button class="react-pill js-rk" data-w="HYPE!" type="button">Hype</button>
+              <button class="react-pill js-rk" data-w="PINNED" type="button">Pin it</button>
+              <button class="react-pill js-rk" data-w="ME TOO!" type="button">Me too</button>
+            </div>
             <button class="btn-lip cta js-req" type="button">Request seat (+15 XP)</button>
           </div>
         </div>
       `;
       $('.js-cl', ov).addEventListener('click', () => ov.classList.add('hidden'));
       $('.js-sk', ov).addEventListener('click', () => { kind = kind === 'story' ? 'reel' : 'story'; A.tick(); draw(); });
+      $$('.js-rk', ov).forEach((rb) => rb.addEventListener('click', (e) => {
+        haptic(12); A.hype(); burst(e.clientX, e.clientY, 16); stickerPop(e.clientX, e.clientY - 26, rb.dataset.w);
+      }));
       $('.js-req', ov).addEventListener('click', (e) => { A.hype(); burst(e.clientX, e.clientY, 22); addXp(15, 'Seat requested!'); ov.classList.add('hidden'); });
     };
     draw();
@@ -957,7 +1006,8 @@
   function openComposer(preset = 'Mahabalipuram') {
     const ov = $('#composerOverlay');
     const spots = ['Mahabalipuram', 'Besant Nagar', 'Pulicat', 'Pondicherry'];
-    let spot = spots.find((s) => preset.includes(s)) || spots[0], mode = 'solo';
+    const vibes = ['COAST', 'DAWN', 'CAFE', 'CAMP'];
+    let spot = spots.find((s) => preset.includes(s)) || spots[0], mode = 'solo', vibe = 'COAST';
 
     ov.classList.remove('overlay-center');
     ov.innerHTML = `
@@ -965,6 +1015,7 @@
         <div class="grab"></div>
         <div class="sheet-head"><h3>Drop a check-in</h3><button class="circle-btn js-cl" type="button">${ICONS.x}</button></div>
         <div class="guide-chips">${spots.map((s) => `<button class="g-chip ${s === spot ? 'active' : ''}" data-sp="${s}" type="button">${s}</button>`).join('')}</div>
+        <div class="guide-chips">${vibes.map((v) => `<button class="g-chip ${v === vibe ? 'active' : ''}" data-vb="${v}" type="button">${v}</button>`).join('')}</div>
         ${segHtml([{ id: 'solo', label: 'Solo' }, { id: 'group', label: 'Group' }], mode, 'cm')}
         <textarea class="field-ta" id="cNote">Early coastal light before the city woke up.</textarea>
         <button class="btn-lip cta" id="cGo" type="button">Post &amp; Stamp (+40 XP)</button>
@@ -972,13 +1023,14 @@
     `;
     ov.classList.remove('hidden');
     $('.js-cl', ov).addEventListener('click', () => ov.classList.add('hidden'));
-    $$('[data-sp]', ov).forEach((b) => b.addEventListener('click', () => { spot = b.dataset.sp; $$('[data-sp]', ov).forEach((x) => x.classList.toggle('active', x === b)); A.tick(); }));
+    $$('[data-sp]', ov).forEach((b) => b.addEventListener('click', () => { spot = b.dataset.sp; $$('[data-sp]', ov).forEach((x) => x.classList.toggle('active', x === b)); A.tick(); haptic(8); }));
+    $$('[data-vb]', ov).forEach((b) => b.addEventListener('click', () => { vibe = b.dataset.vb; $$('[data-vb]', ov).forEach((x) => x.classList.toggle('active', x === b)); A.tick(); haptic(8); }));
     $$('[data-cm]', ov).forEach((b) => b.addEventListener('click', () => {
       mode = b.dataset.cm;
       const th = $('.seg-thumb', ov);
       if (th) th.style.transform = `translateX(${mode === 'group' ? 100 : 0}%)`;
       $$('[data-cm]', ov).forEach((x) => x.classList.toggle('active', x === b));
-      A.snap();
+      A.snap(); haptic(10);
     }));
     $('#cGo', ov).addEventListener('click', () => {
       state.posts.unshift({
@@ -990,7 +1042,7 @@
       });
       ov.classList.add('hidden');
       unlockStamp('st-chk');
-      stampFeedback(spot, 'CHECKED IN');
+      stampFeedback(spot, `${vibe} STAMP`);
       addXp(40, `Stamped ${spot}!`);
       state.mode = 'all'; switchTab('home');
     });
@@ -1150,7 +1202,24 @@
     };
     tick(); setInterval(tick, 30000);
 
-    $$('.tab-btn').forEach((b) => b.addEventListener('click', () => { A.unlock(); A.snap(); switchTab(b.dataset.nav); }));
+    $$('.tab-btn').forEach((b) => b.addEventListener('click', () => {
+      A.unlock(); haptic(8);
+      if (b.dataset.nav === state.tab) {
+        A.tick();
+        $('#appScroll').scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      A.snap();
+      switchTab(b.dataset.nav);
+    }));
+
+    // Living journey scroll progress line
+    $('#appScroll').addEventListener('scroll', (e) => {
+      const el = e.target;
+      const max = Math.max(1, el.scrollHeight - el.clientHeight);
+      const pct = el.scrollHeight <= el.clientHeight + 8 ? 0 : Math.min(100, (el.scrollTop / max) * 100);
+      $('#scrollProgress').style.width = `${pct}%`;
+    });
     $$('[data-jump]').forEach((b) => b.addEventListener('click', () => {
       A.unlock(); A.snap();
       const j = b.dataset.jump;
