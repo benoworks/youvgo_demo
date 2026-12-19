@@ -3,52 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>YouVGo</title>
+  <title>YouVGo — Go Somewhere</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles.css?v=3" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
 </head>
 <body>
   <main class="stage">
-    <!-- Minimal top bar (desktop only — leaves maximum breathing room) -->
+    <!-- Minimal top bar with a live bouncing XP badge -->
     <header class="stage-bar">
       <div class="stage-brand">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.6" opacity="0.45"/>
-          <path d="M12 4.8L15 12l-3 7.2L9 12l3-7.2Z" fill="currentColor"/>
-        </svg>
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5L20 12l-8 9.5L4 12 12 2.5Z" fill="currentColor"/>
+          </svg>
+        </span>
         <span>YouVGo</span>
       </div>
+
       <div class="stage-controls">
-        <button class="s-btn" data-jump="drop" type="button">Daily Drop</button>
+        <span class="xp-pill" id="stageXpPill" aria-live="polite">
+          <i></i><b id="stageXpVal">340</b><span>XP</span>
+        </span>
+        <button class="s-btn" data-jump="drop" type="button">Drop</button>
         <button class="s-btn" data-jump="match" type="button">Match</button>
-        <button class="s-btn" data-jump="checkin" type="button">Check-in</button>
-        <button class="s-btn" data-jump="passport" type="button">Passport</button>
+        <button class="s-btn" data-jump="checkin" type="button">Stamp</button>
         <span class="s-div" aria-hidden="true"></span>
-        <button class="s-icon" id="themeToggleBtn" type="button" title="Toggle theme" aria-label="Toggle theme">
-          <svg id="iconSun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2M12 19.5v2M4.5 12h-2M21.5 12h-2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-          <svg id="iconMoon" class="hidden" viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        <button class="s-icon" id="themeToggleBtn" type="button" title="Switch theme" aria-label="Switch theme">
+          <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2M12 19.5v2M4.5 12h-2M21.5 12h-2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg id="iconMoon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
         </button>
-        <button class="s-icon" id="soundToggleBtn" type="button" title="Toggle audio" aria-label="Toggle audio">
-          <svg id="soundIconOn" viewBox="0 0 24 24" fill="none"><path d="M11 5L6 9H3v6h3l5 4V5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M15.5 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-          <svg id="soundIconOff" class="hidden" viewBox="0 0 24 24" fill="none"><path d="M11 5L6 9H3v6h3l5 4V5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M20 9.5l-5 5M15 9.5l5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <button class="s-icon" id="soundToggleBtn" type="button" title="Toggle sound" aria-label="Toggle sound">
+          <svg id="soundIconOn" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M11 5L6 9H3v6h3l5 4V5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.5 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg id="soundIconOff" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M11 5L6 9H3v6h3l5 4V5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M20 9.5l-5 5M15 9.5l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         </button>
       </div>
     </header>
 
-    <!-- Single Focal Point: Clean Minimal Phone Chassis -->
-    <section class="device-wrap" aria-label="YouVGo Mobile App">
+    <!-- Single Focal Phone -->
+    <section class="device-wrap" aria-label="YouVGo App Demo">
       <div class="phone" id="phoneFrame">
         <div class="screen" id="phoneScreen">
           <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
 
-          <!-- Minimal Status Bar & Dynamic Island -->
           <div class="status-bar">
-            <span class="st-time" id="statusTime">20:47</span>
+            <span class="st-time" id="statusTime">20:58</span>
             <div class="island" id="dynamicIsland" role="status" aria-live="polite">
               <div class="island-idle"><span></span></div>
               <div class="island-msg" id="islandText">+5 XP</div>
@@ -59,7 +62,6 @@
             </div>
           </div>
 
-          <!-- Active View Scroll Container -->
           <div class="scroll" id="appScroll">
             <section class="view active" id="view-home" data-tab="home"></section>
             <section class="view" id="view-explore" data-tab="explore"></section>
@@ -68,29 +70,29 @@
             <section class="view" id="view-profile" data-tab="profile"></section>
           </div>
 
-          <!-- Whisper-Clean Bottom Tab Bar (Locked 5 tabs) -->
+          <!-- Bouncy Tactile Tab Bar -->
           <nav class="tabbar" aria-label="Navigation">
             <div class="tab-pill" id="dockIndicator" aria-hidden="true"></div>
             <button class="tab-btn active" data-nav="home" type="button" aria-label="Home">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M4 10.6L12 4l8 6.6V19a1.5 1.5 0 0 1-1.5 1.5h-4v-5.5h-5v5.5h-4A1.5 1.5 0 0 1 4 19v-8.4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 10.6L12 4l8 6.6V19a1.8 1.8 0 0 1-1.8 1.8H14v-5.6h-4v5.6H5.8A1.8 1.8 0 0 1 4 19v-8.4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
             </button>
             <button class="tab-btn" data-nav="explore" type="button" aria-label="Explore">
-              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M15.4 8.6l-1.9 5-4.9 1.8 1.9-5 4.9-1.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M15.4 8.6l-1.9 5-4.9 1.8 1.9-5 4.9-1.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
             </button>
             <button class="tab-btn" data-nav="trips" type="button" aria-label="Trips">
-              <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="6.5" width="17" height="12" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 6.5V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5" stroke="currentColor" stroke-width="1.7"/></svg>
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="6.5" width="17" height="12" rx="3.2" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 6.5V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5" stroke="currentColor" stroke-width="1.8"/></svg>
             </button>
             <button class="tab-btn" data-nav="chat" type="button" aria-label="Chat">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M4.5 11.8a7.5 7.5 0 1 1 3.1 6.1L4 19.5l1.2-3.4a7.4 7.4 0 0 1-.7-4.3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4.5 11.8a7.5 7.5 0 1 1 3.1 6.1L4 19.5l1.2-3.4a7.4 7.4 0 0 1-.7-4.3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
               <span class="tab-dot hidden" id="chatBadge"></span>
             </button>
             <button class="tab-btn" data-nav="profile" type="button" aria-label="Passport">
-              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.5" r="3.5" stroke="currentColor" stroke-width="1.7"/><path d="M5 19.2c.8-3.3 3.6-5 7-5s6.2 1.7 7 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.5" r="3.6" stroke="currentColor" stroke-width="1.8"/><path d="M5 19.2c.8-3.3 3.6-5 7-5s6.2 1.7 7 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
             </button>
           </nav>
           <div class="home-bar" aria-hidden="true"></div>
 
-          <!-- Focused Interactive Overlays -->
+          <!-- Overlays -->
           <div class="overlay hidden" id="dropOverlay" role="dialog" aria-modal="true"></div>
           <div class="overlay hidden" id="storyOverlay" role="dialog" aria-modal="true"></div>
           <div class="overlay hidden" id="matchOverlay" role="dialog" aria-modal="true"></div>
@@ -99,29 +101,29 @@
           <div class="overlay hidden" id="sosOverlay" role="dialog" aria-modal="true"></div>
           <div class="thread-overlay hidden" id="chatThreadOverlay" role="dialog" aria-modal="true"></div>
 
-          <!-- Clean Minimal Stamp Feedback -->
+          <!-- Joyful Stamp Feedback -->
           <div class="stamp-pop hidden" id="stampSlamLayer" aria-hidden="true">
-            <div class="stamp-circle" id="rubberSlam">
-              <span id="stampWord">Checked In</span>
-              <small id="stampSub">MAA</small>
+            <div class="stamp-ring-fx"></div>
+            <div class="stamp-sticker" id="rubberSlam">
+              <small id="stampSub">CHECKED IN</small>
+              <span id="stampWord">Mahabs</span>
             </div>
           </div>
 
-          <!-- Clean Rank Toast -->
+          <!-- Rank-Up Banner -->
           <div class="rank-toast hidden" id="levelupBanner" role="alert">
-            <span>Rank up</span>
+            <span>New rank unlocked</span>
             <strong id="levelupTitle">Trailblazer</strong>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Quiet single-line hint beneath device -->
-    <p class="stage-hint" id="pulseHint">Double-tap any photo to stamp · Hold the spark icon to seal</p>
+    <p class="stage-hint">Tap anywhere to feel it · Double-tap photos to stamp · Hold the spark</p>
   </main>
 
-  <script src="./audio.js?v=3"></script>
-  <script src="./data.js?v=3"></script>
-  <script src="./app.js?v=3"></script>
+  <script src="./audio.js?v=4"></script>
+  <script src="./data.js?v=4"></script>
+  <script src="./app.js?v=4"></script>
 </body>
 </html>
