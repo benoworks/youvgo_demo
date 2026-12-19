@@ -15,6 +15,10 @@
     back: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     up: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     play: `<svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><path d="M7 5.5v13l11-6.5-11-6.5Z"/></svg>`,
+    bell: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 2H5l1.5-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 18.5a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+    share: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 4v11M8 8l4-4 4 4M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    more: `<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg>`,
+    search: `<svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
   };
 
   const STAMP_WORDS = ['OH YES!', 'SO GOOD', 'STAMPED', 'ON MY WAY', 'ICONIC'];
@@ -24,9 +28,12 @@
     mode: 'all',
     theme: 'dark',
     exploreView: 'map',
-    tripView: 'poll',
+    searchQuery: '',
+    tripView: 'plan',
     selectedZoneId: 'zone-pulicat',
     mysteryRevealed: false,
+    hasUnreadNotif: true,
+    pendingRequest: { id: 'req-1', name: 'Siddharth R.', route: 'Mahabs · Sun dawn', note: 'Hey! Got space for 1 more bike?' },
     xp: D.user.xp,
     level: D.user.level,
     zonesUnlocked: D.user.zonesUnlocked,
@@ -213,11 +220,16 @@
     `;
   }
 
-  function head(titleHtml, withCompose = true) {
+  function head(titleHtml, opts = {}) {
+    const withCompose = opts.compose !== false;
+    const withBell = !!opts.bell;
+    const withMore = !!opts.more;
     return `
       <header class="app-head">
         <h1 class="app-title">${titleHtml}</h1>
         <div class="head-actions">
+          ${withBell ? `<button class="circle-btn js-bell" type="button" style="position:relative" aria-label="Notifications">${ICONS.bell}${state.hasUnreadNotif ? '<i class="notif-dot"></i>' : ''}</button>` : ''}
+          ${withMore ? `<button class="circle-btn js-prof-menu" type="button" aria-label="Account and verification">${ICONS.more}</button>` : ''}
           <button class="sos-pill js-sos" type="button">SOS</button>
           ${withCompose ? `<button class="btn-lip compose-btn js-compose" type="button" aria-label="New check-in">${ICONS.plus}</button>` : ''}
         </div>
@@ -227,6 +239,8 @@
   function bindHead(root) {
     $('.js-sos', root)?.addEventListener('click', openSos);
     $('.js-compose', root)?.addEventListener('click', () => { A.snap(); openComposer(); });
+    $('.js-bell', root)?.addEventListener('click', () => { A.tick(); openNotifs(); });
+    $('.js-prof-menu', root)?.addEventListener('click', () => { A.tick(); openProfileMenu(); });
   }
 
   /* ---------------- 1. HOME ---------------- */
@@ -236,7 +250,7 @@
     const circ = 2 * Math.PI * 12.5;
 
     root.innerHTML = `
-      ${head('You<i>V</i>Go', true)}
+      ${head('You<i>V</i>Go', { compose: true, bell: true })}
 
       <div class="dep-row">
         ${state.departures.map((d) => `
@@ -286,9 +300,13 @@
               </button>
               <button class="plain-act js-cm" data-id="${p.id}" type="button">${ICONS.chat}<span>${p.comments.length}</span></button>
             </div>
-            <button class="plain-act js-sv ${p.saved ? 'saved' : ''}" data-id="${p.id}" type="button" aria-label="Save">
-              ${p.saved ? ICONS.saveFill : ICONS.save}
-            </button>
+            <div style="display:flex; align-items:center; gap:2px;">
+              <button class="plain-act js-share" data-id="${p.id}" type="button" aria-label="Share">${ICONS.share}</button>
+              <button class="plain-act js-sv ${p.saved ? 'saved' : ''}" data-id="${p.id}" type="button" aria-label="Save">
+                ${p.saved ? ICONS.saveFill : ICONS.save}
+              </button>
+              <button class="plain-act js-rep" data-author="${esc(p.author)}" type="button" aria-label="Report or block">${ICONS.more}</button>
+            </div>
           </div>
         </article>
       `).join('')}
@@ -390,6 +408,12 @@
       b.innerHTML = p.saved ? ICONS.saveFill : ICONS.save;
       if (p.saved) { A.snap(); burst(e.clientX, e.clientY, 12); addXp(5, 'Saved!', e.clientX, e.clientY - 16); } else A.tick();
     }));
+    $$('.js-share', root).forEach((b) => b.addEventListener('click', (e) => {
+      A.snap(); burst(e.clientX, e.clientY, 8); toast('Deep link copied');
+    }));
+    $$('.js-rep', root).forEach((b) => b.addEventListener('click', () => {
+      A.tick(); openModerationSheet(b.dataset.author);
+    }));
   }
 
   /* ---------------- Focused Scratch-to-Reveal Sheet ---------------- */
@@ -467,11 +491,50 @@
   function renderExplore() {
     const root = $('#view-explore');
     root.innerHTML = `
-      ${head('Explore', false)}
+      ${head('Explore', { compose: false })}
+      <div class="search-bar">
+        ${ICONS.search}
+        <input id="exSearch" type="search" value="${esc(state.searchQuery)}" placeholder="Search places, people, posts (try “pondi”)" />
+      </div>
+      <div id="exSearchResults"></div>
       ${segHtml([{ id: 'map', label: 'Coast Map' }, { id: 'match', label: 'Crew Match' }], state.exploreView, 'ex')}
       <div id="exBody"></div>
     `;
     bindHead(root);
+
+    const inp = $('#exSearch', root);
+    const drawSearch = () => {
+      const q = state.searchQuery.trim().toLowerCase();
+      const box = $('#exSearchResults', root);
+      if (!q) { box.innerHTML = ''; return; }
+      const alias = q.includes('pondi') ? 'pondy' : q;
+      const hits = [];
+      state.zones.forEach((z) => {
+        if (z.name.toLowerCase().includes(q) || z.vibe.toLowerCase().includes(q)) hits.push({ label: z.name, sub: `${z.km} · Place`, tag: 'Place', kind: 'zone', id: z.id });
+      });
+      state.posts.forEach((p) => {
+        if (p.route.toLowerCase().includes(alias) || p.caption.toLowerCase().includes(q) || p.author.toLowerCase().includes(q)) {
+          hits.push({ label: p.route.replace('MAA → ', ''), sub: `by ${p.author}`, tag: 'Post', kind: 'post' });
+        }
+      });
+      D.matches.forEach((m) => {
+        if (m.name.toLowerCase().includes(q) || m.route.toLowerCase().includes(alias)) hits.push({ label: `${m.name}, ${m.age}`, sub: m.route, tag: 'Traveller', kind: 'match' });
+      });
+      box.innerHTML = `<div class="search-results">${
+        hits.length ? hits.slice(0, 4).map((h) => `<button class="search-hit" data-hk="${h.kind}" data-hid="${h.id || ''}" type="button"><div><strong>${esc(h.label)}</strong><small style="display:block">${esc(h.sub)}</small></div><span class="search-tag">${h.tag}</span></button>`).join('')
+        : `<div class="search-hit" style="cursor:default"><span>No matches for “${esc(state.searchQuery)}”</span></div>`
+      }</div>`;
+      $$('.search-hit[data-hk]', box).forEach((el) => el.addEventListener('click', () => {
+        const k = el.dataset.hk;
+        state.searchQuery = '';
+        if (k === 'zone') { state.selectedZoneId = el.dataset.hid; state.exploreView = 'map'; renderExplore(); }
+        else if (k === 'match') { state.exploreView = 'match'; renderExplore(); }
+        else switchTab('home');
+      }));
+    };
+    inp.addEventListener('input', (e) => { state.searchQuery = e.target.value; drawSearch(); });
+    drawSearch();
+
     $$('[data-ex]', root).forEach((b) => b.addEventListener('click', () => { state.exploreView = b.dataset.ex; A.snap(); renderExplore(); }));
     if (state.exploreView === 'map') renderMap($('#exBody', root));
     else renderMatch($('#exBody', root));
@@ -490,6 +553,7 @@
           <button class="map-dot ${z.unlocked ? '' : 'locked'} ${z.id === active.id ? 'selected' : ''}"
                   style="left:${z.x}%; top:${z.y}%" data-z="${z.id}" type="button" aria-label="${esc(z.name)}"><i></i></button>
         `).join('')}
+        <span class="map-attrib">© OpenStreetMap · OpenFreeMap</span>
       </div>
       <div class="map-card">
         <div>
@@ -500,7 +564,12 @@
           ? `<button class="btn-lip pill-lip js-zgo" type="button">Check in</button>`
           : `<button class="btn-lip pill-lip js-zun" data-z="${active.id}" type="button" style="background:var(--pop); box-shadow:0 4px 0 var(--pop-deep);">Unlock +30</button>`}
       </div>
+      <button class="partner-card js-partner" type="button">
+        <div><strong>Curated Stay · White Town Loft</strong><small>Partner link · No checkout in v1</small></div>
+        <span class="search-tag">Sponsored</span>
+      </button>
     `;
+    $('.js-partner', box)?.addEventListener('click', () => { A.tick(); toast('Tracked affiliate click (v1)'); });
     $$('.map-dot', box).forEach((d) => d.addEventListener('click', () => { state.selectedZoneId = d.dataset.z; A.tick(); renderMap(box); }));
     $('.js-zgo', box)?.addEventListener('click', () => openComposer(active.name));
     $('.js-zun', box)?.addEventListener('click', (e) => {
@@ -534,7 +603,8 @@
               <div class="swipe-badge sb-no">NEXT</div>
               <div class="swipe-meta">
                 <h3>${esc(m.name)}, ${m.age}</h3>
-                <p>${m.compat}% vibe match · ${esc(m.route)}</p>
+                <p>${m.compat}% match · ${esc(m.route)}</p>
+                <div class="reason-row">${m.mutual.map((r) => `<span class="reason-pill">${esc(r)}</span>`).join('')}</div>
               </div>
             </article>
           `;
@@ -598,7 +668,14 @@
     const activeAi = t.aiPrompts.find((x) => x.id === state.aiPick) || t.aiPrompts[0];
 
     let body = '';
-    if (state.tripView === 'poll') {
+    if (state.tripView === 'plan') {
+      body = t.itinerary.map((it) => `
+        <div class="itin-row">
+          <span class="itin-time">${esc(it.day)} · ${esc(it.time)}</span>
+          <span>${esc(it.title)}</span>
+        </div>
+      `).join('');
+    } else if (state.tripView === 'poll') {
       body = `
         <p style="margin:0 0 12px; font-family:var(--font-display); font-size:16px; font-weight:700;">${esc(t.poll.question)}</p>
         ${t.poll.options.map((o) => {
@@ -629,25 +706,31 @@
         </div>
         <div class="guide-card">
           ${esc(activeAi.reply)}
-          <div style="margin-top:14px;"><button class="btn-lip pill-lip js-add-ai" data-ai="${activeAi.id}" type="button">Add to trip</button></div>
+          <div style="margin-top:14px;"><button class="btn-lip pill-lip js-add-ai" data-ai="${activeAi.id}" type="button">Add to plan</button></div>
         </div>
       `;
     }
 
     root.innerHTML = `
-      ${head('Trips', true)}
+      ${head('Trips', { compose: true })}
       <div class="trip-summary">
         <div class="trip-route-line"><h2>MAA → PND</h2><span class="trip-badge">${esc(t.countdown)}</span></div>
         <div class="trip-sub-row">
           <div class="mini-stack">${t.crew.map((c) => `<div>${c.initials}</div>`).join('')}</div>
           <small>${esc(t.dates)} · ${esc(t.budget)}</small>
         </div>
+        <div class="trip-links">
+          <button class="mini-link js-open-sq" type="button">Group chat</button>
+          <button class="mini-link js-open-gal" type="button">Gallery (4)</button>
+        </div>
       </div>
-      ${segHtml([{ id: 'poll', label: 'Poll' }, { id: 'split', label: 'Split' }, { id: 'guide', label: 'Guide' }], state.tripView, 'tv')}
+      ${segHtml([{ id: 'plan', label: 'Plan' }, { id: 'poll', label: 'Poll' }, { id: 'split', label: 'Split' }, { id: 'guide', label: 'Guide' }], state.tripView, 'tv')}
       ${body}
     `;
 
     bindHead(root);
+    $('.js-open-sq', root)?.addEventListener('click', () => { A.snap(); switchTab('chat'); openThread('c-squad'); });
+    $('.js-open-gal', root)?.addEventListener('click', () => { A.tick(); openGallery(); });
     $$('[data-tv]', root).forEach((b) => b.addEventListener('click', () => { state.tripView = b.dataset.tv; A.snap(); renderTrips(); }));
     $$('[data-p]', root).forEach((b) => b.addEventListener('click', (e) => {
       const id = b.dataset.p; if (t.poll.votedId === id) return;
@@ -664,7 +747,17 @@
     }));
     $$('[data-ai]', root).forEach((b) => {
       if (b.classList.contains('js-add-ai')) {
-        b.addEventListener('click', (e) => { A.hype(); burst(e.clientX, e.clientY, 16); addXp(15, 'Added!', e.clientX, e.clientY - 14); });
+        b.addEventListener('click', (e) => {
+          const p = t.aiPrompts.find((x) => x.id === b.dataset.ai);
+          if (p && !t.itinerary.some((i) => i.title === p.itineraryAdd.title)) {
+            t.itinerary.push(p.itineraryAdd);
+            A.hype(); burst(e.clientX, e.clientY, 16);
+            addXp(15, 'Added to Plan!', e.clientX, e.clientY - 14);
+            state.tripView = 'plan'; renderTrips();
+          } else {
+            A.tick(); toast('Already in Plan');
+          }
+        });
         return;
       }
       b.addEventListener('click', () => { state.aiPick = b.dataset.ai; A.tick(); renderTrips(); });
@@ -674,8 +767,18 @@
   /* ---------------- 4. CHAT ---------------- */
   function renderChat() {
     const root = $('#view-chat');
+    const req = state.pendingRequest;
     root.innerHTML = `
-      ${head('Chat', false)}
+      ${head('Chat', { compose: false })}
+      ${req ? `
+        <div class="req-card">
+          <div>
+            <strong>${esc(req.name)} · Travel request</strong>
+            <small>${esc(req.route)} — “${esc(req.note)}”</small>
+          </div>
+          <button class="btn-lip pill-lip js-acc-req" type="button" style="padding:7px 12px; font-size:11.5px;">Accept</button>
+        </div>
+      ` : ''}
       ${state.chats.map((c) => `
         <button class="chat-row" data-c="${c.id}" type="button">
           <div class="chat-av">${esc(c.initials)}</div>
@@ -688,6 +791,11 @@
       `).join('')}
     `;
     bindHead(root);
+    $('.js-acc-req', root)?.addEventListener('click', (e) => {
+      state.chats.unshift({ id: 'c-req', name: req.name, sub: req.note, time: 'now', unread: 1, initials: 'SR', group: false, messages: [{ from: 'them', text: req.note }], replies: ['Awesome, see you at the toll!'] });
+      state.pendingRequest = null;
+      A.hype(); burst(e.clientX, e.clientY, 14); toast('Request accepted'); syncBadge(); renderChat();
+    });
     $$('[data-c]', root).forEach((b) => b.addEventListener('click', () => { A.snap(); openThread(b.dataset.c); }));
   }
 
@@ -714,10 +822,16 @@
       const v = txt.trim(); if (!v) return;
       c.messages.push({ from: 'me', text: v }); c.sub = v; c.time = 'now';
       A.snap(); draw();
+      const box = $('.thread-msgs', ov);
+      const typing = document.createElement('div');
+      typing.className = 'bubble b-them';
+      typing.innerHTML = `<span class="typing-dots"><i></i><i></i><i></i></span>`;
+      box.appendChild(typing); box.scrollTop = box.scrollHeight;
       setTimeout(() => {
+        typing.remove();
         const rep = c.replies[Math.floor(Math.random() * c.replies.length)] || 'Count me in!';
         c.messages.push({ from: 'them', text: rep }); c.sub = rep; draw(); A.hype();
-      }, 800);
+      }, 900);
     };
     $('.js-cl', ov).addEventListener('click', () => { ov.classList.add('hidden'); renderChat(); });
     $('#tSend', ov).addEventListener('click', () => { const i = $('#tIn', ov); send(i.value); i.value = ''; });
@@ -732,7 +846,7 @@
     const circ = 2 * Math.PI * 41, off = circ * (1 - xpPct() / 100);
 
     root.innerHTML = `
-      ${head('Passport', false)}
+      ${head('Profile', { compose: false, more: true })}
       <div class="profile-hero">
         <div class="xp-ring">
           <svg viewBox="0 0 92 92">
@@ -743,8 +857,8 @@
           <div class="xp-ring-in">${esc(D.user.avatarInitials)}</div>
         </div>
         <h2>${esc(D.user.name)}</h2>
-        <p>Level ${r.level} · ${esc(r.title)}</p>
-        <span class="v-pill">Verified Traveller</span>
+        <p>Level ${r.level} · ${esc(r.title)} · 4.9 positive reviews</p>
+        <span class="v-pill">DigiLocker Verified</span>
       </div>
 
       <div class="stat-trio">
@@ -782,25 +896,33 @@
   function openStory(id) {
     const d = state.departures.find((x) => x.id === id); if (!d) return;
     const ov = $('#storyOverlay');
-    ov.innerHTML = `
-      <div class="story-view" style="background-image:url('${d.image}'), ${d.fallbackGrad}">
-        <div>
-          <div class="story-line"><i></i></div>
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong style="font-family:var(--font-display); font-size:16px">${esc(d.host)}</strong>
-            <button class="circle-btn js-cl" type="button" style="background:rgba(0,0,0,0.4); color:#fff; border-color:transparent">${ICONS.x}</button>
+    let kind = 'story';
+    const draw = () => {
+      ov.innerHTML = `
+        <div class="story-view" style="background-image:url('${d.image}'), ${d.fallbackGrad}">
+          <div>
+            <div class="story-line"><i></i></div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-family:var(--font-display); font-size:16px">${esc(d.host)} · ${kind === 'reel' ? 'Reel 0:18' : 'Story'}</strong>
+              <div style="display:flex; gap:6px;">
+                <button class="mini-link js-sk" type="button" style="background:rgba(0,0,0,0.45); color:#fff; border-color:rgba(255,255,255,0.25); padding:5px 10px;">${kind === 'story' ? 'Reel' : 'Story'}</button>
+                <button class="circle-btn js-cl" type="button" style="background:rgba(0,0,0,0.4); color:#fff; border-color:transparent">${ICONS.x}</button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h2 style="margin:0 0 6px; font-family:var(--font-display); font-size:32px; font-weight:800; letter-spacing:-0.03em">${esc(d.label)}</h2>
+            <p style="margin:0 0 18px; font-size:13.5px; opacity:0.88">${esc(d.note)}</p>
+            <button class="btn-lip cta js-req" type="button">Request seat (+15 XP)</button>
           </div>
         </div>
-        <div>
-          <h2 style="margin:0 0 6px; font-family:var(--font-display); font-size:32px; font-weight:800; letter-spacing:-0.03em">${esc(d.label)}</h2>
-          <p style="margin:0 0 18px; font-size:13.5px; opacity:0.88">${esc(d.note)}</p>
-          <button class="btn-lip cta js-req" type="button">Request seat (+15 XP)</button>
-        </div>
-      </div>
-    `;
+      `;
+      $('.js-cl', ov).addEventListener('click', () => ov.classList.add('hidden'));
+      $('.js-sk', ov).addEventListener('click', () => { kind = kind === 'story' ? 'reel' : 'story'; A.tick(); draw(); });
+      $('.js-req', ov).addEventListener('click', (e) => { A.hype(); burst(e.clientX, e.clientY, 22); addXp(15, 'Seat requested!'); ov.classList.add('hidden'); });
+    };
+    draw();
     ov.classList.remove('hidden');
-    $('.js-cl', ov).addEventListener('click', () => ov.classList.add('hidden'));
-    $('.js-req', ov).addEventListener('click', (e) => { A.hype(); burst(e.clientX, e.clientY, 22); addXp(15, 'Seat requested!'); ov.classList.add('hidden'); });
   }
 
   function openMatchModal(m) {
@@ -910,8 +1032,11 @@
           <div class="sheet-head"><h3>Safety</h3><button class="circle-btn js-cl" type="button">${ICONS.x}</button></div>
           <button class="sos-hold ${state.sosTriggered ? 'active' : ''}" id="sHold" type="button"><div class="sos-fill" id="sFill"></div><span>${state.sosTriggered ? 'Alert preview active · Tap to reset' : 'Hold to preview SOS'}</span></button>
           <div class="sos-row"><span>Live location share</span><button class="sw ${state.sosSharing ? 'on' : ''}" id="sSh" type="button"><i></i></button></div>
+          ${state.sosSharing ? `<div class="sos-row"><span style="font-size:12px; color:var(--ink-2)">Private tracking link · no-store</span><span class="search-tag">Active</span></div>` : ''}
           <div class="sos-row"><span>Check-in timer</span><button class="sw ${state.sosTimer ? 'on' : ''}" id="sTm" type="button"><i></i></button></div>
+          <div class="sos-row"><span>Emergency contacts</span><small style="color:var(--ink-2)">Amma · Karthik</small></div>
           <div class="sos-row" style="border-bottom:none"><span>Emergency hotline</span><strong style="color:var(--sos)">112</strong></div>
+          <p class="util-note">Sends push + SMS + 112 dialer together. Never blocked by maintenance mode or remote config.</p>
         </div>
       `;
       $('.js-cl', ov).addEventListener('click', () => ov.classList.add('hidden'));
@@ -936,6 +1061,72 @@
       hb.addEventListener('pointerleave', stop);
     };
     draw(); ov.classList.remove('hidden');
+  }
+
+  /* ---------------- Utility Sheets (Spec Completeness without Clutter) ---------------- */
+  function openUtil(title, bodyHtml, onBind = null) {
+    const ov = $('#utilOverlay');
+    ov.classList.remove('overlay-center');
+    ov.innerHTML = `<div class="sheet"><div class="grab"></div><div class="sheet-head"><h3>${title}</h3><button class="circle-btn js-cl" type="button">${ICONS.x}</button></div>${bodyHtml}</div>`;
+    ov.classList.remove('hidden');
+    $('.js-cl', ov).addEventListener('click', () => ov.classList.add('hidden'));
+    if (onBind) onBind(ov);
+  }
+
+  function openNotifs() {
+    state.hasUnreadNotif = false;
+    openUtil('Notifications', `
+      <div class="util-row"><div>Ananya matched your route<small>MAA → PND · 4m ago</small></div><span class="search-tag">Match</span></div>
+      <div class="util-row"><div>Karthik voted on Sunday sunrise<small>Pondy Dawn Ride · 22m ago</small></div></div>
+      <div class="util-row"><div>Daily Secret Spot is ready<small>Pulicat region · +50 XP</small></div></div>
+    `, () => renderHome());
+  }
+
+  function openModerationSheet(author) {
+    openUtil(`Options · ${esc(author)}`, `
+      <button class="util-row js-act" data-msg="Report sent to moderation queue" type="button"><div>Report content<small>Reviewed in admin panel</small></div></button>
+      <button class="util-row js-act" data-msg="Blocked ${esc(author)}" type="button"><div>Block traveller<small>Hides posts, matches &amp; chats</small></div></button>
+    `, (ov) => {
+      $$('.js-act', ov).forEach((b) => b.addEventListener('click', () => { A.tick(); toast(b.dataset.msg); ov.classList.add('hidden'); }));
+    });
+  }
+
+  function openGallery() {
+    openUtil('Shared Gallery', `
+      <div class="gal-grid">
+        <div class="gal-tile" style="background-image:url('./assets/post_ecr.jpg')"></div>
+        <div class="gal-tile" style="background-image:url('./assets/post_pondy.jpg')"></div>
+        <div class="gal-tile" style="background-image:url('./assets/post_camp.jpg')"></div>
+        <div class="gal-tile" style="background-image:url('./assets/post_cafe.jpg')"></div>
+      </div>
+      <p class="util-note">Private to trip members · EXIF GPS stripped on upload.</p>
+    `);
+  }
+
+  function openAuthPreview() {
+    openUtil('Sign in &amp; 18+ Gate', `
+      <p class="util-note" style="margin-top:0; margin-bottom:14px;">Known the Unknown — Chennai launch, 18+ verified community. Own NestJS auth with rotating sessions.</p>
+      <button class="btn-lip cta js-auth-go" type="button" style="margin-bottom:9px;">Continue with Phone OTP</button>
+      <button class="mini-link js-auth-go" type="button" style="width:100%; padding:12px; margin-bottom:8px;">Continue with Google</button>
+      <button class="mini-link js-auth-go" type="button" style="width:100%; padding:12px;">Continue with Email OTP</button>
+      <p class="util-note">By continuing you confirm you are 18+ and accept DPDP 2023 per-purpose consent.</p>
+    `, (ov) => {
+      $$('.js-auth-go', ov).forEach((b) => b.addEventListener('click', () => { A.hype(); toast('Session restored'); ov.classList.add('hidden'); }));
+    });
+  }
+
+  function openProfileMenu() {
+    openUtil('Account &amp; Trust', `
+      <button class="util-row js-m-auth" type="button"><div>Sign in &amp; 18+ Onboarding<small>Phone OTP, Email OTP, Google</small></div><span>→</span></button>
+      <button class="util-row js-m-kyc" type="button"><div>DigiLocker Verification<small>Aadhaar never stored · selfie purged</small></div><span class="search-tag">Verified</span></button>
+      <button class="util-row js-m-rev" type="button"><div>Positive-Only Reviews (6)<small>4.9★ · No public safety score</small></div><span>→</span></button>
+      <button class="util-row js-m-priv" type="button"><div>Privacy &amp; Data Deletion<small>DPDP 2023 export &amp; purge</small></div><span>→</span></button>
+    `, (ov) => {
+      $('.js-m-auth', ov).addEventListener('click', openAuthPreview);
+      $('.js-m-kyc', ov).addEventListener('click', () => { A.tick(); toast('Verified via DigiLocker + liveness'); });
+      $('.js-m-rev', ov).addEventListener('click', () => openUtil('Reviews', `<div class="util-row"><div>“Always on time &amp; super chill rider.”<small>Karthik M. · Pondy Ride</small></div></div><div class="util-row"><div>“Best sunrise coffee picks in Chennai.”<small>Diya S. · Besant Dusk</small></div></div><p class="util-note">Double-blind after trips · positive-only public display.</p>`));
+      $('.js-m-priv', ov).addEventListener('click', () => { A.tick(); toast('DPDP export & deletion ready'); });
+    });
   }
 
   /* ---------------- Nav & Boot ---------------- */
@@ -963,6 +1154,7 @@
     $$('[data-jump]').forEach((b) => b.addEventListener('click', () => {
       A.unlock(); A.snap();
       const j = b.dataset.jump;
+      if (j === 'auth') openAuthPreview();
       if (j === 'drop') openDailyDrop();
       if (j === 'match') { state.exploreView = 'match'; switchTab('explore'); }
       if (j === 'checkin') openComposer();
@@ -984,7 +1176,7 @@
       if (on) A.hype();
     });
 
-    ['#dropOverlay', '#storyOverlay', '#matchOverlay', '#composerOverlay', '#commentsOverlay', '#sosOverlay'].forEach((id) => {
+    ['#dropOverlay', '#storyOverlay', '#matchOverlay', '#composerOverlay', '#commentsOverlay', '#sosOverlay', '#utilOverlay'].forEach((id) => {
       $(id).addEventListener('click', (e) => { if (e.target.id === id.slice(1)) $(id).classList.add('hidden'); });
     });
 
