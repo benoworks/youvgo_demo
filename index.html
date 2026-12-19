@@ -10,7 +10,7 @@
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles.css?v=9" />
+  <link rel="stylesheet" href="./styles.css?v=10" />
 </head>
 <body>
   <main class="stage">
@@ -45,6 +45,18 @@
     <section class="device-wrap" aria-label="YouVGo App Demo">
       <div class="phone" id="phoneFrame">
         <div class="screen" id="phoneScreen">
+          <!-- Playful Branded Splash Curtain (tap to skip; honors Phase 1 splash requirement!) -->
+          <div class="splash" id="splash" aria-hidden="true">
+            <div class="splash-ring"></div>
+            <div class="splash-mark">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2.5L20 12l-8 9.5L4 12 12 2.5Z" fill="currentColor"/>
+              </svg>
+            </div>
+            <strong class="splash-word">YouVGo</strong>
+            <span class="splash-tag">Known the Unknown</span>
+          </div>
+
           <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
           <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
@@ -126,8 +138,8 @@
     <p class="stage-hint">Tap anywhere to feel it · Double-tap photos to stamp · Hold the spark</p>
   </main>
 
-  <script src="./audio.js?v=9"></script>
-  <script src="./data.js?v=9"></script>
-  <script src="./app.js?v=9"></script>
+  <script src="./audio.js?v=10"></script>
+  <script src="./data.js?v=10"></script>
+  <script src="./app.js?v=10"></script>
 </body>
 </html>

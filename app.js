@@ -440,6 +440,14 @@
     $$('.js-photo', root).forEach((ph) => {
       let last = 0;
       ph.addEventListener('click', (e) => {
+        const pr = ph.getBoundingClientRect();
+        const rip = document.createElement('span');
+        rip.className = 'tap-ripple';
+        rip.style.left = `${e.clientX - pr.left}px`;
+        rip.style.top = `${e.clientY - pr.top}px`;
+        ph.appendChild(rip);
+        setTimeout(() => rip.remove(), 560);
+
         const now = performance.now();
         if (now - last < 330) {
           const p = state.posts.find((x) => x.id === ph.dataset.id);
@@ -787,10 +795,12 @@
     }
 
     let raf = null, t0 = 0, down = false, lastTick = 0;
+    const syncCard = $('.sync-card', box);
     const cancel = (wasQuick = false) => {
       if (raf) cancelAnimationFrame(raf);
       raf = null; down = false;
       btn.classList.remove('charging');
+      syncCard?.classList.remove('focusing');
       fill.style.width = '0%';
       if (!state.revealedIds[m.id]) {
         photo.style.filter = 'blur(22px) saturate(1.1)';
@@ -822,6 +832,7 @@
     btn.addEventListener('pointerdown', (e) => {
       e.preventDefault(); A.unlock();
       down = true; t0 = performance.now(); lastTick = 0; btn.classList.add('charging');
+      syncCard?.classList.add('focusing');
       const cx = e.clientX, cy = e.clientY;
       raf = requestAnimationFrame(() => step(cx, cy));
     });
@@ -1510,6 +1521,18 @@
     sizeFx();
     syncBadge();
     switchTab('home');
+
+    // Branded spring splash curtain (auto-lifts after 1.15s or on tap)
+    const splash = $('#splash');
+    if (splash) {
+      const dismiss = () => {
+        if (splash.classList.contains('leave')) return;
+        splash.classList.add('leave');
+        setTimeout(() => splash.remove(), 560);
+      };
+      splash.addEventListener('click', dismiss);
+      setTimeout(dismiss, 1150);
+    }
   }
 
   init();
