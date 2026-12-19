@@ -591,7 +591,7 @@
           const d = ctx.getImageData(0, 0, cv.width, cv.height).data;
           let g0 = 0, t = 0;
           for (let i = 3; i < d.length; i += 180) { t++; if (d[i] < 120) g0++; }
-          if (t && g0 / t > 0.3) reveal();
+          if (t && g0 / t > 0.22) reveal();
         }
       };
       cv.addEventListener('pointerdown', (e) => { e.preventDefault(); A.unlock(); down = true; cv.setPointerCapture(e.pointerId); rub(e.clientX, e.clientY); });
@@ -728,16 +728,12 @@
   };
 
   function renderMatch(box) {
-    // 1. Sub-mode header (shown after quiz or anytime to jump to 4-Seat Ride)
     const pills = `
       <div class="match-sub-row">
         <div class="match-pills">
-          <button class="mp-btn ${state.matchMode === 'twins' ? 'active' : ''}" data-mm="twins" type="button">Route Sync</button>
-          <button class="mp-btn ${state.matchMode === 'ride' ? 'active' : ''}" data-mm="ride" type="button">4-Seat Ride</button>
+          <button class="mp-btn ${state.matchMode === 'twins' ? 'active' : ''}" data-mm="twins" type="button">Solo Twin</button>
+          <button class="mp-btn ${state.matchMode === 'ride' ? 'active' : ''}" data-mm="ride" type="button">Fill a Ride</button>
         </div>
-        ${state.matchMode === 'twins' && state.quizDone
-          ? `<button class="quiz-skip js-rq" style="margin:0" type="button">Redo vibe</button>`
-          : `<span style="font-size:11px; font-weight:700; color:var(--accent)">${TWIN_COUNTS[Math.min(state.quizStep, 3)]} match</span>`}
       </div>
     `;
 
@@ -746,100 +742,39 @@
       return;
     }
 
-    // 2. Step 1: 3-Tap "Pick Your Sunday" Micro-Scenario Quiz
-    if (!state.quizDone) {
-      const q = SUNDAY_QUIZ[state.quizStep];
-      box.innerHTML = `
-        ${pills}
-        <div class="quiz-wrap">
-          <div class="quiz-top">
-            <span class="twin-counter pop">${TWIN_COUNTS[state.quizStep]} nearby</span>
-            <div class="quiz-dots">${SUNDAY_QUIZ.map((_, i) => `<i class="${i <= state.quizStep ? 'on' : ''}"></i>`).join('')}</div>
-          </div>
-          <h3 class="quiz-q">${esc(q.q)}</h3>
-          <div class="quiz-choices">
-            <button class="choice-card js-qch" data-tag="${esc(q.a.tag)}" type="button">
-              <strong>${esc(q.a.label)}</strong><small>${esc(q.a.sub)}</small>
-            </button>
-            <button class="choice-card js-qch" data-tag="${esc(q.b.tag)}" type="button">
-              <strong>${esc(q.b.label)}</strong><small>${esc(q.b.sub)}</small>
-            </button>
-          </div>
-          <button class="quiz-skip js-qskip" type="button">Skip to Route Sync →</button>
-        </div>
-      `;
-      bindMatchPills(box);
-      $('.js-qskip', box).addEventListener('click', () => { state.quizDone = true; A.tick(); renderMatch(box); });
-      $$('.js-qch', box).forEach((b) => b.addEventListener('click', (e) => {
-        state.quizPicks.push(b.dataset.tag);
-        haptic(12); A.hype(); burst(e.clientX, e.clientY, 14);
-        if (state.quizStep < SUNDAY_QUIZ.length - 1) {
-          state.quizStep += 1;
-        } else {
-          state.quizDone = true;
-          addXp(15, '3 Trip Twins found!');
-        }
-        renderMatch(box);
-      }));
-      return;
-    }
-
-    // 3. Step 2: Route Sync + Vibe-First Hold-to-Unblur Card
     const m = D.matches[state.matchIndex % D.matches.length];
     const isRev = !!state.revealedIds[m.id];
-    const sharedTags = [...new Set([...state.quizPicks.slice(0, 2), ...m.mutual])].slice(0, 3);
-    const origin = m.name === 'Ananya' ? 'Thiruvanmiyur' : m.name === 'Meera' ? 'OMR' : 'Nungambakkam';
     const dest = m.route.includes('PONDY') ? 'Pondy' : m.route.includes('COVELONG') ? 'Covelong' : 'Yelagiri';
 
     box.innerHTML = `
       ${pills}
       <article class="sync-card">
-        <div class="sync-photo-box ${isRev ? 'unblurred' : ''}" id="syncPhotoBox">
+        <div class="sync-photo-box ${isRev ? 'unblurred' : ''}" id="syncPhotoBox" style="height:316px;">
           <div class="sync-photo" style="background-image:url('${m.image}'), ${m.fallbackGrad}"></div>
           <div class="sync-top">
-            <span class="overlap-badge">${m.compat}% route overlap</span>
-            <span class="overlap-badge" style="color:#fff">Verified</span>
+            <span class="overlap-badge">${m.compat}% match</span>
+            <span class="overlap-badge" style="color:#fff">Adyar → ${dest}</span>
           </div>
           <div class="frosted-pitch">
             <p>“${esc(m.bio)}”</p>
-            <span class="frosted-name">${isRev ? `${esc(m.name)}, ${m.age} · ${esc(m.city)}` : `${esc(m.rank)} · Hold below to unblur`}</span>
+            <span class="frosted-name">${isRev ? `${esc(m.name)}, ${m.age} · Verified` : `Verified traveller · ${esc(m.rank)}`}</span>
           </div>
         </div>
 
-        <div class="route-svg-wrap">
-          <div class="route-labels">
-            <span>You: Adyar → <b>${dest}</b></span>
-            <span>${esc(m.name)}: ${origin} → <b>${dest}</b></span>
-          </div>
-          <svg viewBox="0 0 300 42" width="100%" height="42" aria-hidden="true">
-            <path id="rtA" d="M12 10 Q150 ${isRev ? 21 : 6} 288 21" fill="none" stroke="var(--accent)" stroke-width="${isRev ? 2.6 : 1.8}" ${isRev ? '' : 'stroke-dasharray="5 5"'}/>
-            <path id="rtB" d="M12 32 Q150 ${isRev ? 21 : 36} 288 21" fill="none" stroke="${isRev ? 'var(--accent)' : 'var(--pop)'}" stroke-width="${isRev ? 2.6 : 1.8}" ${isRev ? '' : 'stroke-dasharray="5 5"'}/>
-            <circle cx="12" cy="10" r="4" fill="var(--accent)"/>
-            <circle cx="12" cy="32" r="4" fill="${isRev ? 'var(--accent)' : 'var(--pop)'}"/>
-            <circle cx="288" cy="21" r="6" fill="var(--accent)"/>
-          </svg>
-        </div>
-
-        <div class="sync-body">
-          <div class="sync-shared">
-            ${sharedTags.map((t) => `<span class="shared-pill">${esc(t)}</span>`).join('')}
-          </div>
+        <div class="sync-body" style="padding-top:16px;">
           <button class="hold-sync-btn ${isRev ? 'done' : ''}" id="holdSyncBtn" type="button">
             <div class="hold-sync-fill" id="holdSyncFill"></div>
-            <span>${isRev ? `Routes synced with ${esc(m.name)} — Say hey →` : 'Hold to unblur & sync routes'}</span>
+            <span>${isRev ? `Say hey to ${esc(m.name)} →` : 'Hold to reveal & match'}</span>
           </button>
-          <div class="sync-foot-btns">
-            <button class="quiz-skip js-snext" style="margin:0" type="button">Skip → next twin</button>
-            <button class="quiz-skip js-sprev" style="margin:0" type="button">← Previous</button>
+          <div class="sync-foot-btns" style="justify-content:center;">
+            <button class="quiz-skip js-snext" style="margin:2px 0 0" type="button">Next traveller →</button>
           </div>
         </div>
       </article>
     `;
 
     bindMatchPills(box);
-    $('.js-rq', box)?.addEventListener('click', () => { state.quizDone = false; state.quizStep = 0; state.quizPicks = []; A.tick(); renderMatch(box); });
     $('.js-snext', box).addEventListener('click', () => { state.matchIndex = (state.matchIndex + 1) % D.matches.length; A.swipe(1); renderMatch(box); });
-    $('.js-sprev', box).addEventListener('click', () => { state.matchIndex = (state.matchIndex - 1 + D.matches.length) % D.matches.length; A.swipe(-1); renderMatch(box); });
 
     const btn = $('#holdSyncBtn', box);
     const fill = $('#holdSyncFill', box);
@@ -852,18 +787,21 @@
     }
 
     let raf = null, t0 = 0, down = false, lastTick = 0;
-    const cancel = () => {
+    const cancel = (wasQuick = false) => {
       if (raf) cancelAnimationFrame(raf);
       raf = null; down = false;
       btn.classList.remove('charging');
       fill.style.width = '0%';
-      if (!state.revealedIds[m.id]) photo.style.filter = 'blur(22px) saturate(1.1)';
+      if (!state.revealedIds[m.id]) {
+        photo.style.filter = 'blur(22px) saturate(1.1)';
+        if (wasQuick) { A.tick(); toast('Keep holding to reveal!'); }
+      }
     };
     const step = (cx, cy) => {
-      const pct = Math.min(1, (performance.now() - t0) / 680);
+      const pct = Math.min(1, (performance.now() - t0) / 560);
       fill.style.width = `${pct * 100}%`;
       photo.style.filter = `blur(${Math.round(22 * (1 - pct))}px) saturate(${1.1 - pct * 0.05})`;
-      if (performance.now() - lastTick > 110) { A.chargeTick(pct); lastTick = performance.now(); }
+      if (performance.now() - lastTick > 105) { A.chargeTick(pct); lastTick = performance.now(); }
       if (pct >= 1) {
         down = false; cancelAnimationFrame(raf); raf = null;
         state.revealedIds[m.id] = true;
@@ -872,9 +810,9 @@
         burst(cx, cy, 30);
         if (m.willMatch) {
           renderMatch(box);
-          setTimeout(() => openMatchModal(m), 380);
+          setTimeout(() => openMatchModal(m), 340);
         } else {
-          addXp(15, `Route invite sent to ${m.name}`);
+          addXp(15, `Invited ${m.name}`);
           renderMatch(box);
         }
         return;
@@ -887,9 +825,12 @@
       const cx = e.clientX, cy = e.clientY;
       raf = requestAnimationFrame(() => step(cx, cy));
     });
-    btn.addEventListener('pointerup', cancel);
-    btn.addEventListener('pointercancel', cancel);
-    btn.addEventListener('pointerleave', cancel);
+    btn.addEventListener('pointerup', () => {
+      if (!down) return;
+      cancel(performance.now() - t0 < 520);
+    });
+    btn.addEventListener('pointercancel', () => cancel(false));
+    btn.addEventListener('pointerleave', () => cancel(false));
   }
 
   function renderRidePuzzle(box, pills) {
