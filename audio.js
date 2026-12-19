@@ -1,8 +1,8 @@
-/* Web Audio API micro-sound engine — zero external assets, crisp tactile feedback */
+/* Subtle, warm, physical micro-sound engine (Leica click + ink stamp + warm marimba chimes) */
 window.YvAudio = (() => {
   let ctx = null;
   let enabled = true;
-  let lastScratchTime = 0;
+  let lastScratch = 0;
 
   function ensure() {
     if (!enabled) return null;
@@ -11,13 +11,11 @@ window.YvAudio = (() => {
       if (!AC) return null;
       ctx = new AC();
     }
-    if (ctx.state === 'suspended') {
-      ctx.resume().catch(() => {});
-    }
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
     return ctx;
   }
 
-  function tone(freq, dur = 0.08, type = 'sine', gainVal = 0.08, slideTo = null, delay = 0) {
+  function tone(freq, dur = 0.08, type = 'sine', gainVal = 0.055, slideTo = null, delay = 0) {
     const c = ensure();
     if (!c) return;
     const t0 = c.currentTime + delay;
@@ -25,11 +23,9 @@ window.YvAudio = (() => {
     const g = c.createGain();
     osc.type = type;
     osc.frequency.setValueAtTime(freq, t0);
-    if (slideTo) {
-      osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), t0 + dur);
-    }
+    if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(24, slideTo), t0 + dur);
     g.gain.setValueAtTime(0.0001, t0);
-    g.gain.linearRampToValueAtTime(gainVal, t0 + 0.01);
+    g.gain.linearRampToValueAtTime(gainVal, t0 + 0.009);
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
     osc.connect(g);
     g.connect(c.destination);
@@ -37,100 +33,104 @@ window.YvAudio = (() => {
     osc.stop(t0 + dur + 0.02);
   }
 
-  function noiseBurst(dur = 0.09, freq = 1200, gainVal = 0.05) {
+  function noise(dur = 0.06, freq = 1400, gainVal = 0.032, q = 1.8) {
     const c = ensure();
     if (!c) return;
-    const bufferSize = Math.max(1, Math.floor(c.sampleRate * dur));
-    const buffer = c.createBuffer(1, bufferSize, c.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < bufferSize; i++) {
-      data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
-    }
+    const len = Math.max(1, Math.floor(c.sampleRate * dur));
+    const buf = c.createBuffer(1, len, c.sampleRate);
+    const ch = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / len);
     const src = c.createBufferSource();
-    src.buffer = buffer;
-    const filter = c.createBiquadFilter();
-    filter.type = 'bandpass';
-    filter.frequency.value = freq;
-    filter.Q.value = 1.6;
+    src.buffer = buf;
+    const f = c.createBiquadFilter();
+    f.type = 'bandpass';
+    f.frequency.value = freq;
+    f.Q.value = q;
     const g = c.createGain();
     g.gain.value = gainVal;
-    src.connect(filter);
-    filter.connect(g);
+    src.connect(f);
+    f.connect(g);
     g.connect(c.destination);
     src.start();
   }
 
   return {
-    setEnabled(val) { enabled = !!val; },
+    setEnabled(v) { enabled = !!v; },
     isEnabled() { return enabled; },
     unlock() { ensure(); },
 
     tick() {
-      tone(620, 0.038, 'triangle', 0.05, 420);
+      // Crisp mechanical camera detent
+      noise(0.025, 2400, 0.028, 2.5);
+      tone(520, 0.03, 'triangle', 0.03, 360);
     },
 
     snap() {
-      tone(340, 0.045, 'triangle', 0.06, 560);
-      tone(680, 0.04, 'sine', 0.03, 760, 0.025);
+      tone(380, 0.04, 'triangle', 0.045, 590);
+      noise(0.028, 1900, 0.02, 2.2);
     },
 
     hype() {
-      tone(523.25, 0.09, 'triangle', 0.075, 659.25, 0);
-      tone(783.99, 0.14, 'sine', 0.07, 1046.5, 0.05);
+      // Warm woody chime
+      tone(493.88, 0.14, 'sine', 0.065, 587.33, 0);
+      tone(739.99, 0.18, 'sine', 0.048, 739.99, 0.045);
     },
 
     overhype() {
-      tone(440, 0.1, 'triangle', 0.09, 660, 0);
-      tone(659.25, 0.14, 'triangle', 0.08, 880, 0.06);
-      tone(1046.5, 0.24, 'sine', 0.09, 1318.5, 0.12);
-      noiseBurst(0.12, 2600, 0.04);
+      // Rich warm chord bloom
+      tone(392.0, 0.22, 'triangle', 0.06, 392.0, 0);
+      tone(587.33, 0.26, 'sine', 0.06, 587.33, 0.04);
+      tone(880.0, 0.34, 'sine', 0.06, 880.0, 0.08);
+      noise(0.09, 2800, 0.026, 2.0);
     },
 
     chargeTick(pct) {
-      tone(280 + pct * 520, 0.045, 'sine', 0.035);
+      tone(290 + pct * 380, 0.035, 'sine', 0.024);
     },
 
     scratch() {
       const now = performance.now();
-      if (now - lastScratchTime < 65) return;
-      lastScratchTime = now;
-      noiseBurst(0.05, 2200 + Math.random() * 1400, 0.028);
+      if (now - lastScratch < 70) return;
+      lastScratch = now;
+      noise(0.045, 2600 + Math.random() * 1100, 0.022, 1.5);
     },
 
     reveal() {
-      const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
-      notes.forEach((n, idx) => tone(n, 0.28, 'sine', 0.075, n * 1.01, idx * 0.055));
-      noiseBurst(0.14, 3400, 0.035);
+      // Soft shutter + warm major-9th swell
+      noise(0.055, 1600, 0.04, 1.4);
+      [392, 493.88, 587.33, 739.99, 880].forEach((n, i) => {
+        tone(n, 0.38, 'sine', 0.048, n, 0.04 + i * 0.055);
+      });
     },
 
     stamp() {
-      // Heavy rubber ink stamp thud + subtle paper slap
-      tone(135, 0.19, 'sine', 0.2, 42, 0);
-      tone(220, 0.08, 'triangle', 0.11, 70, 0);
-      noiseBurst(0.11, 700, 0.11);
-      // Confirm shimmer right after impact
-      tone(784, 0.16, 'sine', 0.06, 1046.5, 0.16);
+      // Tactile wooden ink-stamp thump on heavy cotton paper
+      tone(118, 0.2, 'sine', 0.18, 42, 0);
+      tone(195, 0.08, 'triangle', 0.09, 68, 0);
+      noise(0.09, 680, 0.095, 1.1);
+      tone(587.33, 0.22, 'sine', 0.042, 783.99, 0.14);
     },
 
     swipe(dir = 1) {
-      tone(dir > 0 ? 320 : 280, 0.12, 'triangle', 0.06, dir > 0 ? 640 : 160);
-      noiseBurst(0.08, dir > 0 ? 1800 : 900, 0.03);
+      noise(0.075, dir > 0 ? 1800 : 950, 0.026, 1.3);
+      tone(dir > 0 ? 310 : 250, 0.09, 'sine', 0.032, dir > 0 ? 520 : 170);
     },
 
     match() {
-      // Dramatic ticket-tear rip + celebratory chord
-      noiseBurst(0.16, 2100, 0.07);
-      const chord = [523.25, 659.25, 783.99, 987.77, 1318.5];
-      chord.forEach((n, i) => tone(n, 0.42, 'triangle', 0.075, n, 0.08 + i * 0.06));
+      noise(0.11, 1900, 0.045, 1.6);
+      [392, 493.88, 587.33, 739.99, 987.77].forEach((n, i) => {
+        tone(n, 0.48, 'sine', 0.055, n, 0.06 + i * 0.065);
+      });
     },
 
     levelUp() {
-      const fanfare = [392, 523.25, 659.25, 783.99, 1046.5];
-      fanfare.forEach((n, i) => tone(n, 0.36, 'triangle', 0.085, n * 1.005, i * 0.075));
+      [392, 493.88, 659.25, 783.99, 987.77].forEach((n, i) => {
+        tone(n, 0.42, 'triangle', 0.055, n, i * 0.075);
+      });
     },
 
     sos() {
-      tone(520, 0.16, 'sine', 0.09, 440, 0);
+      tone(440, 0.16, 'sine', 0.065, 392, 0);
     },
   };
 })();

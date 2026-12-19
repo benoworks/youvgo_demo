@@ -3,106 +3,113 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>YouVGo — Known the Unknown | Interactive Client Demo</title>
+  <title>YouVGo — Known the Unknown</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Ambient Atlas Backdrop -->
+  <!-- Subtle matte tactile backdrop with film grain -->
   <div class="stage-bg" aria-hidden="true">
-    <div class="stage-glow stage-glow-1"></div>
-    <div class="stage-glow stage-glow-2"></div>
-    <div class="stage-grid"></div>
+    <div class="stage-vignette"></div>
+    <div class="stage-aura"></div>
+    <div class="film-grain"></div>
   </div>
 
   <main class="stage">
-    <!-- Left Presenter Rail (Hidden on narrow mobile viewports) -->
-    <aside class="pitch-rail pitch-rail-left">
-      <div class="pitch-brand">
-        <div class="pitch-logo-mark">
-          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <path d="M16 3L27 9.5V22.5L16 29L5 22.5V9.5L16 3Z" stroke="currentColor" stroke-width="2.2" />
-            <path d="M16 8.5L21 20L16 17.2L11 20L16 8.5Z" fill="currentColor" />
+    <!-- Left Editorial Index Column -->
+    <aside class="studio-col studio-left">
+      <div class="studio-mark">
+        <div class="yv-emblem" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="12.5" stroke="currentColor" stroke-width="1.4" opacity="0.5"/>
+            <path d="M16 5.5L20.4 16L16 26.5L11.6 16L16 5.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <circle cx="16" cy="16" r="2.2" fill="currentColor"/>
           </svg>
         </div>
-        <div>
-          <div class="pitch-wordmark">YouVGo</div>
-          <div class="pitch-tagline">KNOWN THE UNKNOWN • CHENNAI v1</div>
+        <div class="studio-meta">
+          <span class="studio-name">YouVGo</span>
+          <span class="studio-edition">Chennai Edition · Concept v2</span>
         </div>
       </div>
 
-      <h1 class="pitch-headline">
-        Not another social feed.<br />
-        <span>A living travel passport.</span>
-      </h1>
-      <p class="pitch-desc">
-        Every tap fires a tactile reward: boarding-pass ticket cards, hold-to-charge hype, scratch-to-reveal secret spots, spring-physics crew matching, and passport ink stamps.
-      </p>
+      <div class="studio-hero">
+        <h1 class="studio-title">
+          Known the<br />
+          <em>Unknown.</em>
+        </h1>
+        <p class="studio-copy">
+          A tactile travel journal built to replace passive scrolling with collectible stamps, quiet route precision, and real-world momentum.
+        </p>
+      </div>
 
-      <div class="pitch-stats-card">
-        <div class="pitch-stat">
-          <span class="mono-label">RANK &amp; XP</span>
-          <strong id="railXp">LVL 4 · 340 XP</strong>
-          <div class="rail-xp-bar"><div id="railXpFill" style="width: 68%"></div></div>
+      <!-- Quiet Telemetry Strip -->
+      <div class="studio-ledger">
+        <div class="ledger-row">
+          <span class="ledger-key">Explorer</span>
+          <span class="ledger-val" id="railXp">Lv. 4 — 340 XP</span>
         </div>
-        <div class="pitch-stat-row">
+        <div class="ledger-track"><div id="railXpFill" style="width: 68%"></div></div>
+        <div class="ledger-grid">
           <div>
-            <span class="mono-label">STREAK</span>
-            <strong id="railStreak">7 DAYS 🔥</strong>
+            <span class="ledger-key">Streak</span>
+            <strong id="railStreak">07 days</strong>
           </div>
           <div>
-            <span class="mono-label">STAMPS</span>
-            <strong id="railStamps">4 / 9</strong>
+            <span class="ledger-key">Stamps</span>
+            <strong id="railStamps">4 of 9</strong>
           </div>
           <div>
-            <span class="mono-label">ZONES</span>
-            <strong id="railZones">5 / 8</strong>
+            <span class="ledger-key">Coast</span>
+            <strong id="railZones">5 of 8</strong>
           </div>
         </div>
       </div>
 
-      <div class="pitch-controls">
-        <button class="pitch-btn" id="themeToggleBtn" type="button">
-          <span class="pitch-btn-dot"></span>
-          <span id="themeToggleLabel">Switch to Sun-Zine Light</span>
+      <!-- Minimal Controls -->
+      <div class="studio-toggles">
+        <button class="studio-pill" id="themeToggleBtn" type="button" aria-label="Toggle color theme">
+          <span class="pill-swatch"></span>
+          <span id="themeToggleLabel">Archival Linen</span>
         </button>
-        <button class="pitch-btn" id="soundToggleBtn" type="button" data-on="true">
-          <span id="soundToggleIcon">🔊</span>
-          <span id="soundToggleLabel">Sound FX: On</span>
+        <button class="studio-pill" id="soundToggleBtn" type="button" data-on="true" aria-label="Toggle sound effects">
+          <svg id="soundIconOn" viewBox="0 0 24 24" fill="none"><path d="M11 5L6 9H3v6h3l5 4V5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.6 5.4a9.2 9.2 0 0 1 0 13.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <svg id="soundIconOff" class="hidden" viewBox="0 0 24 24" fill="none"><path d="M11 5L6 9H3v6h3l5 4V5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M21 9l-6 6M15 9l6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span id="soundToggleLabel">Haptics &amp; Audio</span>
         </button>
       </div>
     </aside>
 
-    <!-- Interactive Phone Chassis -->
-    <section class="phone-wrap" aria-label="YouVGo Mobile Prototype">
-      <div class="phone-frame" id="phoneFrame">
-        <!-- Hardware side buttons -->
+    <!-- Center Physical Device Frame -->
+    <section class="device-stage" aria-label="YouVGo Mobile Experience">
+      <div class="device-chassis" id="phoneFrame">
         <div class="hw-btn hw-mute" aria-hidden="true"></div>
         <div class="hw-btn hw-vol-up" aria-hidden="true"></div>
         <div class="hw-btn hw-vol-down" aria-hidden="true"></div>
         <div class="hw-btn hw-power" aria-hidden="true"></div>
 
-        <!-- Screen viewport -->
-        <div class="phone-screen" id="phoneScreen">
-          <!-- FX Particle Layer -->
+        <div class="device-screen" id="phoneScreen">
+          <!-- Subtle screen paper grain -->
+          <div class="screen-grain" aria-hidden="true"></div>
+
+          <!-- Fine tactile spark canvas -->
           <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
 
           <!-- Status Bar & Dynamic Island -->
           <header class="status-bar">
-            <span class="status-time" id="statusTime">19:58</span>
+            <span class="status-time" id="statusTime">20:34</span>
             <div class="dynamic-island" id="dynamicIsland" role="status" aria-live="polite">
               <div class="island-idle">
-                <span class="island-pulse"></span>
-                <span class="island-camera"></span>
+                <span class="island-dot"></span>
+                <span class="island-lens"></span>
               </div>
-              <div class="island-toast" id="islandToast">
-                <span class="island-toast-icon" id="islandIcon">✦</span>
-                <span class="island-toast-text" id="islandText">+15 XP</span>
+              <div class="island-toast">
+                <span class="island-toast-dot"></span>
+                <span class="island-toast-text" id="islandText">Stamped +40 XP</span>
               </div>
             </div>
             <div class="status-icons" aria-hidden="true">
@@ -111,133 +118,127 @@
             </div>
           </header>
 
-          <!-- Persistent App Top Utility Strip (contextual inside tabs) -->
+          <!-- Scrollable Views -->
           <div class="app-scroll" id="appScroll">
-            <!-- TAB 1: HOME -->
             <section class="tab-view active" id="view-home" data-tab="home"></section>
-
-            <!-- TAB 2: EXPLORE -->
             <section class="tab-view" id="view-explore" data-tab="explore"></section>
-
-            <!-- TAB 3: TRIPS -->
             <section class="tab-view" id="view-trips" data-tab="trips"></section>
-
-            <!-- TAB 4: CHAT -->
             <section class="tab-view" id="view-chat" data-tab="chat"></section>
-
-            <!-- TAB 5: PROFILE (PASSPORT) -->
             <section class="tab-view" id="view-profile" data-tab="profile"></section>
           </div>
 
-          <!-- Floating Tactile Bottom Dock (Locked nav: Home | Explore | Trips | Chat | Profile) -->
+          <!-- Refined Floating Glass Dock (Locked 5 tabs: Home | Explore | Trips | Chat | Passport) -->
           <nav class="dock" aria-label="Primary navigation">
             <div class="dock-indicator" id="dockIndicator" aria-hidden="true"></div>
             <button class="dock-btn active" data-nav="home" type="button" aria-label="Home">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M4 10.6L12 4l8 6.6V19a1.5 1.5 0 0 1-1.5 1.5h-4v-5.5h-5v5.5h-4A1.5 1.5 0 0 1 4 19v-8.4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-              <span>Home</span>
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 10.6L12 4l8 6.6V19a1.5 1.5 0 0 1-1.5 1.5h-4v-5.5h-5v5.5h-4A1.5 1.5 0 0 1 4 19v-8.4Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/></svg>
+              <span>Journal</span>
             </button>
             <button class="dock-btn" data-nav="explore" type="button" aria-label="Explore">
-              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2"/><path d="M15.4 8.6l-1.9 5-4.9 1.8 1.9-5 4.9-1.8Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.65"/><path d="M15.4 8.6l-1.9 5-4.9 1.8 1.9-5 4.9-1.8Z" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/></svg>
               <span>Explore</span>
             </button>
             <button class="dock-btn" data-nav="trips" type="button" aria-label="Trips">
-              <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="6.5" width="17" height="12" rx="3" stroke="currentColor" stroke-width="2"/><path d="M8.5 6.5V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5M3.5 12h17" stroke="currentColor" stroke-width="2"/></svg>
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4.5 7.5A2.5 2.5 0 0 1 7 5h10a2.5 2.5 0 0 1 2.5 2.5v2.2a2.1 2.1 0 0 0 0 4.6v2.2A2.5 2.5 0 0 1 17 19H7a2.5 2.5 0 0 1-2.5-2.5v-2.2a2.1 2.1 0 0 0 0-4.6V7.5Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/><path d="M10 5v14" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 2.4"/></svg>
               <span>Trips</span>
             </button>
             <button class="dock-btn" data-nav="chat" type="button" aria-label="Chat">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M4.5 12a7.5 7.5 0 1 1 3.1 6.1L4 19.5l1.2-3.4A7.4 7.4 0 0 1 4.5 12Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-              <span class="dock-badge" id="chatBadge">2</span>
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4.5 11.8a7.5 7.5 0 1 1 3.1 6.1L4 19.5l1.2-3.4a7.4 7.4 0 0 1-.7-4.3Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/></svg>
+              <span class="dock-dot hidden" id="chatBadge">2</span>
               <span>Chat</span>
             </button>
-            <button class="dock-btn" data-nav="profile" type="button" aria-label="Profile">
-              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.5" r="3.6" stroke="currentColor" stroke-width="2"/><path d="M5 19.2c.8-3.4 3.6-5.2 7-5.2s6.2 1.8 7 5.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <button class="dock-btn" data-nav="profile" type="button" aria-label="Passport">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="5" y="3.5" width="14" height="17" rx="2.5" stroke="currentColor" stroke-width="1.65"/><circle cx="12" cy="11" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M8.5 17h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
               <span>Passport</span>
             </button>
           </nav>
 
-          <!-- Home Bar -->
           <div class="home-bar" aria-hidden="true"></div>
 
-          <!-- OVERLAY: Departure Story Viewer -->
-          <div class="overlay hidden" id="storyOverlay" role="dialog" aria-modal="true" aria-label="Live departure update"></div>
+          <!-- Overlays -->
+          <div class="overlay hidden" id="storyOverlay" role="dialog" aria-modal="true"></div>
+          <div class="overlay hidden" id="matchOverlay" role="dialog" aria-modal="true"></div>
+          <div class="overlay hidden" id="composerOverlay" role="dialog" aria-modal="true"></div>
+          <div class="overlay hidden" id="commentsOverlay" role="dialog" aria-modal="true"></div>
+          <div class="overlay hidden" id="sosOverlay" role="dialog" aria-modal="true"></div>
+          <div class="chat-thread-overlay hidden" id="chatThreadOverlay" role="dialog" aria-modal="true"></div>
 
-          <!-- OVERLAY: Mutual Boarding Match Reveal -->
-          <div class="overlay hidden" id="matchOverlay" role="dialog" aria-modal="true" aria-label="Boarding match unlocked"></div>
-
-          <!-- OVERLAY: Create Post / Check-In Composer -->
-          <div class="overlay hidden" id="composerOverlay" role="dialog" aria-modal="true" aria-label="Drop a travel check-in"></div>
-
-          <!-- OVERLAY: Ink Stamp Slam Celebration -->
+          <!-- Authentic Rubber Passport Stamp Slam -->
           <div class="stamp-slam-layer hidden" id="stampSlamLayer" aria-hidden="true">
-            <div class="stamp-shockwave"></div>
-            <div class="stamp-ink" id="stampInk">
-              <span class="stamp-top">YOUVGO · CHENNAI</span>
-              <strong id="stampWord">CHECKED IN</strong>
-              <span class="stamp-sub" id="stampSub">12.97° N · 80.25° E</span>
+            <div class="stamp-ring-pulse"></div>
+            <div class="rubber-slam" id="rubberSlam">
+              <svg viewBox="0 0 200 200" class="rubber-slam-svg">
+                <circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="6 3"/>
+                <circle cx="100" cy="100" r="78" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <line x1="28" y1="74" x2="172" y2="74" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+                <line x1="28" y1="126" x2="172" y2="126" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+              </svg>
+              <div class="rubber-slam-copy">
+                <span class="r-top">YOUVGO · CHENNAI</span>
+                <strong id="stampWord">CHECKED IN</strong>
+                <span class="r-sub" id="stampSub">12.97° N · 80.25° E</span>
+              </div>
             </div>
-            <div class="stamp-xp-tag" id="stampXpTag">+40 XP · STAMP UNLOCKED</div>
+            <div class="stamp-caption" id="stampXpTag">+40 XP · Added to Passport</div>
           </div>
 
-          <!-- OVERLAY: Level Up Banner -->
-          <div class="levelup-banner hidden" id="levelupBanner" role="alert">
-            <div class="levelup-glow"></div>
-            <span class="mono-label">RANK UP UNLOCKED</span>
-            <strong id="levelupTitle">LVL 5 · TRAILBLAZER</strong>
-            <p id="levelupDesc">New holographic stamp ring unlocked on your Passport.</p>
+          <!-- Refined Rank-Up Toast -->
+          <div class="rankup-card hidden" id="levelupBanner" role="alert">
+            <span class="mono-kicker">Explorer Rank Advanced</span>
+            <strong id="levelupTitle">Trailblazer</strong>
+            <p>Level 5 stamp ring unlocked in your Passport booklet.</p>
           </div>
-
-          <!-- OVERLAY: Calm Dedicated SOS Safety Sheet (Pure Red, zero gamification) -->
-          <div class="overlay hidden" id="sosOverlay" role="dialog" aria-modal="true" aria-label="Safety and SOS controls"></div>
-
-          <!-- OVERLAY: Comments Sheet -->
-          <div class="overlay hidden" id="commentsOverlay" role="dialog" aria-modal="true" aria-label="Post comments"></div>
-
-          <!-- OVERLAY: Active Chat Thread -->
-          <div class="chat-thread-overlay hidden" id="chatThreadOverlay" role="dialog" aria-modal="true" aria-label="Conversation"></div>
         </div>
       </div>
     </section>
 
-    <!-- Right Quick-Jump Presenter Rail -->
-    <aside class="pitch-rail pitch-rail-right">
-      <div class="rail-section">
-        <span class="mono-label">ONE-CLICK WOW FLOWS</span>
-        <div class="jump-grid">
-          <button class="jump-btn" data-jump="mystery" type="button">
-            <span>✦</span>
-            <div><strong>Mystery Scratch Card</strong><small>Daily "Unknown Spot" reveal</small></div>
+    <!-- Right Curated Chapter Index -->
+    <aside class="studio-col studio-right">
+      <div class="chapters-block">
+        <span class="ledger-key">Walkthrough Chapters</span>
+        <nav class="chapter-list" aria-label="Demo chapters">
+          <button class="chapter-btn" data-jump="mystery" type="button">
+            <span class="ch-num">01</span>
+            <span class="ch-copy"><strong>Daily Field Drop</strong><small>Scratch-foil secret spot reveal</small></span>
+            <span class="ch-arrow">→</span>
           </button>
-          <button class="jump-btn" data-jump="match" type="button">
-            <span>⇄</span>
-            <div><strong>Crew Match Deck</strong><small>Physics swipe + ticket tear</small></div>
+          <button class="chapter-btn" data-jump="match" type="button">
+            <span class="ch-num">02</span>
+            <span class="ch-copy"><strong>Crew Match Deck</strong><small>Editorial swipe &amp; dual stub</small></span>
+            <span class="ch-arrow">→</span>
           </button>
-          <button class="jump-btn" data-jump="checkin" type="button">
-            <span>⬡</span>
-            <div><strong>Stamp Slam Check-in</strong><small>Screen shake + ink drop + XP</small></div>
+          <button class="chapter-btn" data-jump="checkin" type="button">
+            <span class="ch-num">03</span>
+            <span class="ch-copy"><strong>Rubber Stamp Check-in</strong><small>Post live with ink impact</small></span>
+            <span class="ch-arrow">→</span>
           </button>
-          <button class="jump-btn" data-jump="radar" type="button">
-            <span>◎</span>
-            <div><strong>Fog-of-War Radar</strong><small>Tap zones to light up map</small></div>
+          <button class="chapter-btn" data-jump="radar" type="button">
+            <span class="ch-num">04</span>
+            <span class="ch-copy"><strong>Coastal Atlas</strong><small>Clear unexplored map fog</small></span>
+            <span class="ch-arrow">→</span>
           </button>
-          <button class="jump-btn" data-jump="trips" type="button">
-            <span>⚡</span>
-            <div><strong>Squad Poll &amp; AI Plan</strong><small>Live bars + settle-up stamp</small></div>
+          <button class="chapter-btn" data-jump="trips" type="button">
+            <span class="ch-num">05</span>
+            <span class="ch-copy"><strong>Trip Desk &amp; Guide</strong><small>Squad poll, ledger &amp; AI</small></span>
+            <span class="ch-arrow">→</span>
           </button>
-          <button class="jump-btn" data-jump="passport" type="button">
-            <span>◈</span>
-            <div><strong>Holo Verified Passport</strong><small>3D foil card + stamp book</small></div>
+          <button class="chapter-btn" data-jump="passport" type="button">
+            <span class="ch-num">06</span>
+            <span class="ch-copy"><strong>Passport Booklet</strong><small>Foil ID &amp; ink stamp grid</small></span>
+            <span class="ch-arrow">→</span>
           </button>
-          <button class="jump-btn jump-btn-sos" data-jump="sos" type="button">
-            <span>!</span>
-            <div><strong>SOS Safety Sheet</strong><small>Calm red — zero gamification</small></div>
+          <button class="chapter-btn chapter-sos" data-jump="sos" type="button">
+            <span class="ch-num">07</span>
+            <span class="ch-copy"><strong>Safety &amp; SOS</strong><small>Calm isolated red utility</small></span>
+            <span class="ch-arrow">→</span>
           </button>
-        </div>
+        </nav>
       </div>
 
-      <div class="rail-section">
-        <span class="mono-label">LIVE DOPAMINE PULSE</span>
-        <ul class="pulse-log" id="pulseLog">
-          <li class="pulse-item"><span>●</span> Demo ready — tap or hold Hype on a ticket</li>
+      <div class="activity-block">
+        <span class="ledger-key">Session Activity</span>
+        <ul class="activity-feed" id="pulseLog">
+          <li>Tap or hold the seal on any ticket to interact.</li>
         </ul>
       </div>
     </aside>
