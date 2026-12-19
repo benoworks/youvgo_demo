@@ -84,6 +84,18 @@
     mode: 'all',
     theme: 'dark',
     exploreView: 'map',
+    matchMode: 'twins',
+    quizStep: 0,
+    quizPicks: [],
+    quizDone: false,
+    revealedIds: {},
+    pickedSeat: null,
+    rideSeats: [
+      { id: 's1', role: 'Host / Driver', who: 'You', filled: true, initial: true },
+      { id: 's2', role: 'Navigator', who: 'Karthik M.', filled: true, initial: true },
+      { id: 's3', role: 'Photographer', who: null, filled: false },
+      { id: 's4', role: 'Playlist / Chai', who: null, filled: false },
+    ],
     searchQuery: '',
     tripView: 'plan',
     selectedZoneId: 'zone-pulicat',
@@ -686,81 +698,261 @@
     });
   }
 
+  const SUNDAY_QUIZ = [
+    {
+      q: 'Your ideal Sunday starts with…',
+      a: { label: '05:00 AM sunrise', sub: 'Empty roads & salt air', tag: 'Early riser' },
+      b: { label: '08:00 AM slow café', sub: 'Cold brew & zero rush', tag: 'Slow morning' },
+    },
+    {
+      q: 'How are we getting there?',
+      a: { label: 'Motorbike wind', sub: 'Helmet & ECR highway', tag: 'Two-wheel crew' },
+      b: { label: 'Window-seat playlist', sub: 'Aux cord & road snacks', tag: 'Road-trip van' },
+    },
+    {
+      q: 'The trip plan looks like…',
+      a: { label: 'Zero itinerary', sub: 'Pull over where it feels right', tag: 'Spontaneous' },
+      b: { label: 'Loose checklist', sub: '3 anchors & free afternoons', tag: 'Balanced plan' },
+    },
+  ];
+  const TWIN_COUNTS = [24, 11, 5, 3];
+  const SEAT_CANDIDATES = {
+    s3: [
+      { name: 'Ananya I.', meta: '35mm film · Adyar · 94%', tag: 'Photo' },
+      { name: 'Kabir S.', meta: 'Drone & stills · OMR · 88%', tag: 'Drone' },
+    ],
+    s4: [
+      { name: 'Meera R.', meta: 'Indies & filter coffee · 91%', tag: 'Vibes' },
+      { name: 'Diya S.', meta: 'Acoustic & bakery maps · 89%', tag: 'Chai' },
+    ],
+  };
+
   function renderMatch(box) {
-    const rem = D.matches.slice(state.matchIndex);
-    if (!rem.length) {
-      box.innerHTML = `<div class="deck"><div class="deck-done"><div><h3 style="margin:0 0 8px; font-family:var(--font-display); font-size:24px;">That’s everyone!</h3><p style="margin:0 0 18px; font-size:13px; color:var(--ink-2)">Fresh faces drop tomorrow morning.</p><button class="btn-lip pill-lip js-re" type="button">Replay deck</button></div></div></div>`;
-      $('.js-re', box).addEventListener('click', () => { state.matchIndex = 0; A.snap(); renderMatch(box); });
-      return;
-    }
-    box.innerHTML = `
-      <div class="deck">
-        ${rem.slice(0, 2).reverse().map((m, i, arr) => {
-          const top = i === arr.length - 1;
-          return `
-            <article class="swipe-card ${top ? 'js-top' : ''}" style="transform:translateY(${top ? 0 : 12}px) scale(${top ? 1 : 0.95}); opacity:${top ? 1 : 0.55}">
-              <div class="swipe-img" style="background-image:url('${m.image}'), ${m.fallbackGrad}"></div>
-              <div class="swipe-tint st-yes"></div>
-              <div class="swipe-tint st-no"></div>
-              <div class="swipe-badge sb-yes">LET’S GO</div>
-              <div class="swipe-badge sb-no">NEXT</div>
-              <div class="swipe-meta">
-                <h3>${esc(m.name)}, ${m.age}</h3>
-                <p>${m.compat}% match · ${esc(m.route)}</p>
-                <div class="reason-row">${m.mutual.map((r) => `<span class="reason-pill">${esc(r)}</span>`).join('')}</div>
-              </div>
-            </article>
-          `;
-        }).join('')}
-      </div>
-      <div class="deck-btns">
-        <button class="d-btn d-btn-sm js-undo" type="button" aria-label="Undo">${ICONS.undo}</button>
-        <button class="d-btn js-no" type="button" aria-label="Skip">${ICONS.x}</button>
-        <button class="d-btn d-btn-main js-yes" type="button" aria-label="Let's go">${ICONS.check}</button>
+    // 1. Sub-mode header (shown after quiz or anytime to jump to 4-Seat Ride)
+    const pills = `
+      <div class="match-sub-row">
+        <div class="match-pills">
+          <button class="mp-btn ${state.matchMode === 'twins' ? 'active' : ''}" data-mm="twins" type="button">Route Sync</button>
+          <button class="mp-btn ${state.matchMode === 'ride' ? 'active' : ''}" data-mm="ride" type="button">4-Seat Ride</button>
+        </div>
+        ${state.matchMode === 'twins' && state.quizDone
+          ? `<button class="quiz-skip js-rq" style="margin:0" type="button">Redo vibe</button>`
+          : `<span style="font-size:11px; font-weight:700; color:var(--accent)">${TWIN_COUNTS[Math.min(state.quizStep, 3)]} match</span>`}
       </div>
     `;
-    const top = $('.js-top', box);
-    if (top) attachSwipe(top, rem[0], box);
-    $('.js-no', box).addEventListener('click', () => fling(top, -1, rem[0], box));
-    $('.js-yes', box).addEventListener('click', () => fling(top, 1, rem[0], box));
-    $('.js-undo', box).addEventListener('click', () => { if (state.matchIndex > 0) { state.matchIndex--; A.swipe(-1); toast('Rewound'); renderMatch(box); } });
-  }
 
-  function attachSwipe(card, m, box) {
-    let drag = false, sx = 0, dx = 0;
-    const yes = $('.sb-yes', card), no = $('.sb-no', card);
-    const ty = $('.st-yes', card), tn = $('.st-no', card);
-    card.addEventListener('pointerdown', (e) => { A.unlock(); drag = true; sx = e.clientX; card.classList.add('dragging'); card.setPointerCapture(e.pointerId); });
-    card.addEventListener('pointermove', (e) => {
-      if (!drag) return;
-      dx = e.clientX - sx;
-      card.style.transform = `translate(${dx}px, ${Math.abs(dx) * 0.05}px) rotate(${dx * 0.06}deg)`;
-      const p = Math.min(1, Math.abs(dx) / 80);
-      yes.style.opacity = dx > 14 ? p : 0; ty.style.opacity = dx > 10 ? p : 0;
-      no.style.opacity = dx < -14 ? p : 0; tn.style.opacity = dx < -10 ? p : 0;
-    });
-    const end = () => {
-      if (!drag) return; drag = false; card.classList.remove('dragging');
-      if (Math.abs(dx) > 78) fling(card, dx > 0 ? 1 : -1, m, box);
-      else { card.style.transform = ''; yes.style.opacity = 0; no.style.opacity = 0; ty.style.opacity = 0; tn.style.opacity = 0; }
-      dx = 0;
+    if (state.matchMode === 'ride') {
+      renderRidePuzzle(box, pills);
+      return;
+    }
+
+    // 2. Step 1: 3-Tap "Pick Your Sunday" Micro-Scenario Quiz
+    if (!state.quizDone) {
+      const q = SUNDAY_QUIZ[state.quizStep];
+      box.innerHTML = `
+        ${pills}
+        <div class="quiz-wrap">
+          <div class="quiz-top">
+            <span class="twin-counter pop">${TWIN_COUNTS[state.quizStep]} nearby</span>
+            <div class="quiz-dots">${SUNDAY_QUIZ.map((_, i) => `<i class="${i <= state.quizStep ? 'on' : ''}"></i>`).join('')}</div>
+          </div>
+          <h3 class="quiz-q">${esc(q.q)}</h3>
+          <div class="quiz-choices">
+            <button class="choice-card js-qch" data-tag="${esc(q.a.tag)}" type="button">
+              <strong>${esc(q.a.label)}</strong><small>${esc(q.a.sub)}</small>
+            </button>
+            <button class="choice-card js-qch" data-tag="${esc(q.b.tag)}" type="button">
+              <strong>${esc(q.b.label)}</strong><small>${esc(q.b.sub)}</small>
+            </button>
+          </div>
+          <button class="quiz-skip js-qskip" type="button">Skip to Route Sync →</button>
+        </div>
+      `;
+      bindMatchPills(box);
+      $('.js-qskip', box).addEventListener('click', () => { state.quizDone = true; A.tick(); renderMatch(box); });
+      $$('.js-qch', box).forEach((b) => b.addEventListener('click', (e) => {
+        state.quizPicks.push(b.dataset.tag);
+        haptic(12); A.hype(); burst(e.clientX, e.clientY, 14);
+        if (state.quizStep < SUNDAY_QUIZ.length - 1) {
+          state.quizStep += 1;
+        } else {
+          state.quizDone = true;
+          addXp(15, '3 Trip Twins found!');
+        }
+        renderMatch(box);
+      }));
+      return;
+    }
+
+    // 3. Step 2: Route Sync + Vibe-First Hold-to-Unblur Card
+    const m = D.matches[state.matchIndex % D.matches.length];
+    const isRev = !!state.revealedIds[m.id];
+    const sharedTags = [...new Set([...state.quizPicks.slice(0, 2), ...m.mutual])].slice(0, 3);
+    const origin = m.name === 'Ananya' ? 'Thiruvanmiyur' : m.name === 'Meera' ? 'OMR' : 'Nungambakkam';
+    const dest = m.route.includes('PONDY') ? 'Pondy' : m.route.includes('COVELONG') ? 'Covelong' : 'Yelagiri';
+
+    box.innerHTML = `
+      ${pills}
+      <article class="sync-card">
+        <div class="sync-photo-box ${isRev ? 'unblurred' : ''}" id="syncPhotoBox">
+          <div class="sync-photo" style="background-image:url('${m.image}'), ${m.fallbackGrad}"></div>
+          <div class="sync-top">
+            <span class="overlap-badge">${m.compat}% route overlap</span>
+            <span class="overlap-badge" style="color:#fff">Verified</span>
+          </div>
+          <div class="frosted-pitch">
+            <p>“${esc(m.bio)}”</p>
+            <span class="frosted-name">${isRev ? `${esc(m.name)}, ${m.age} · ${esc(m.city)}` : `${esc(m.rank)} · Hold below to unblur`}</span>
+          </div>
+        </div>
+
+        <div class="route-svg-wrap">
+          <div class="route-labels">
+            <span>You: Adyar → <b>${dest}</b></span>
+            <span>${esc(m.name)}: ${origin} → <b>${dest}</b></span>
+          </div>
+          <svg viewBox="0 0 300 42" width="100%" height="42" aria-hidden="true">
+            <path id="rtA" d="M12 10 Q150 ${isRev ? 21 : 6} 288 21" fill="none" stroke="var(--accent)" stroke-width="${isRev ? 2.6 : 1.8}" ${isRev ? '' : 'stroke-dasharray="5 5"'}/>
+            <path id="rtB" d="M12 32 Q150 ${isRev ? 21 : 36} 288 21" fill="none" stroke="${isRev ? 'var(--accent)' : 'var(--pop)'}" stroke-width="${isRev ? 2.6 : 1.8}" ${isRev ? '' : 'stroke-dasharray="5 5"'}/>
+            <circle cx="12" cy="10" r="4" fill="var(--accent)"/>
+            <circle cx="12" cy="32" r="4" fill="${isRev ? 'var(--accent)' : 'var(--pop)'}"/>
+            <circle cx="288" cy="21" r="6" fill="var(--accent)"/>
+          </svg>
+        </div>
+
+        <div class="sync-body">
+          <div class="sync-shared">
+            ${sharedTags.map((t) => `<span class="shared-pill">${esc(t)}</span>`).join('')}
+          </div>
+          <button class="hold-sync-btn ${isRev ? 'done' : ''}" id="holdSyncBtn" type="button">
+            <div class="hold-sync-fill" id="holdSyncFill"></div>
+            <span>${isRev ? `Routes synced with ${esc(m.name)} — Say hey →` : 'Hold to unblur & sync routes'}</span>
+          </button>
+          <div class="sync-foot-btns">
+            <button class="quiz-skip js-snext" style="margin:0" type="button">Skip → next twin</button>
+            <button class="quiz-skip js-sprev" style="margin:0" type="button">← Previous</button>
+          </div>
+        </div>
+      </article>
+    `;
+
+    bindMatchPills(box);
+    $('.js-rq', box)?.addEventListener('click', () => { state.quizDone = false; state.quizStep = 0; state.quizPicks = []; A.tick(); renderMatch(box); });
+    $('.js-snext', box).addEventListener('click', () => { state.matchIndex = (state.matchIndex + 1) % D.matches.length; A.swipe(1); renderMatch(box); });
+    $('.js-sprev', box).addEventListener('click', () => { state.matchIndex = (state.matchIndex - 1 + D.matches.length) % D.matches.length; A.swipe(-1); renderMatch(box); });
+
+    const btn = $('#holdSyncBtn', box);
+    const fill = $('#holdSyncFill', box);
+    const photo = $('.sync-photo', box);
+    const pbox = $('#syncPhotoBox', box);
+
+    if (isRev) {
+      btn.addEventListener('click', () => openMatchModal(m));
+      return;
+    }
+
+    let raf = null, t0 = 0, down = false, lastTick = 0;
+    const cancel = () => {
+      if (raf) cancelAnimationFrame(raf);
+      raf = null; down = false;
+      btn.classList.remove('charging');
+      fill.style.width = '0%';
+      if (!state.revealedIds[m.id]) photo.style.filter = 'blur(22px) saturate(1.1)';
     };
-    card.addEventListener('pointerup', end);
-    card.addEventListener('pointercancel', end);
+    const step = (cx, cy) => {
+      const pct = Math.min(1, (performance.now() - t0) / 680);
+      fill.style.width = `${pct * 100}%`;
+      photo.style.filter = `blur(${Math.round(22 * (1 - pct))}px) saturate(${1.1 - pct * 0.05})`;
+      if (performance.now() - lastTick > 110) { A.chargeTick(pct); lastTick = performance.now(); }
+      if (pct >= 1) {
+        down = false; cancelAnimationFrame(raf); raf = null;
+        state.revealedIds[m.id] = true;
+        pbox.classList.add('unblurred');
+        A.reveal(); haptic([16, 28, 22]); nudge();
+        burst(cx, cy, 30);
+        if (m.willMatch) {
+          renderMatch(box);
+          setTimeout(() => openMatchModal(m), 380);
+        } else {
+          addXp(15, `Route invite sent to ${m.name}`);
+          renderMatch(box);
+        }
+        return;
+      }
+      if (down) raf = requestAnimationFrame(() => step(cx, cy));
+    };
+    btn.addEventListener('pointerdown', (e) => {
+      e.preventDefault(); A.unlock();
+      down = true; t0 = performance.now(); lastTick = 0; btn.classList.add('charging');
+      const cx = e.clientX, cy = e.clientY;
+      raf = requestAnimationFrame(() => step(cx, cy));
+    });
+    btn.addEventListener('pointerup', cancel);
+    btn.addEventListener('pointercancel', cancel);
+    btn.addEventListener('pointerleave', cancel);
   }
 
-  function fling(card, dir, m, box) {
-    if (!card) return;
-    card.style.transition = 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease';
-    card.style.transform = `translate(${dir * 420}px, 34px) rotate(${dir * 20}deg)`;
-    card.style.opacity = '0';
-    A.swipe(dir);
-    setTimeout(() => {
-      state.matchIndex++;
-      if (dir > 0 && m.willMatch) openMatchModal(m);
-      else if (dir > 0) addXp(10, `Invited ${m.name}`);
+  function renderRidePuzzle(box, pills) {
+    const filled = state.rideSeats.filter((s) => s.filled).length;
+    const isFull = filled === state.rideSeats.length;
+    const activeSeat = state.rideSeats.find((s) => s.id === state.pickedSeat && !s.filled);
+    const cands = activeSeat ? (SEAT_CANDIDATES[activeSeat.id] || []) : [];
+
+    box.innerHTML = `
+      ${pills}
+      <div class="ride-card">
+        <div class="ride-head">
+          <h4>Pondy Dawn Ride</h4>
+          <small>${filled}/4 seats filled</small>
+        </div>
+        <div class="seat-grid">
+          ${state.rideSeats.map((s) => `
+            <button class="seat-slot ${s.filled ? (s.initial ? '' : 'filled-new') : 'open'} ${state.pickedSeat === s.id ? 'picked' : ''}"
+                    data-seat="${s.id}" type="button">
+              <span class="seat-role">${esc(s.role)}</span>
+              <span class="seat-who">${s.filled ? esc(s.who) : '+ Fill seat'}</span>
+            </button>
+          `).join('')}
+        </div>
+
+        ${activeSeat ? `
+          <div style="margin-top:4px;">
+            <span style="font-size:11.5px; color:var(--ink-2); font-weight:600;">Pick a ${esc(activeSeat.role.toLowerCase())}</span>
+            ${cands.map((c) => `
+              <div class="seat-pick-row">
+                <div><strong>${esc(c.name)}</strong><small>${esc(c.meta)}</small></div>
+                <button class="btn-lip pill-lip js-seat-assign" data-name="${esc(c.name)}" type="button" style="padding:7px 12px; font-size:11.5px;">Seat</button>
+              </div>
+            `).join('')}
+          </div>
+        ` : isFull
+          ? `<div class="squad-full-banner">Squad full — ready to roll Saturday 05:15!</div>`
+          : `<p style="margin:2px 0 0; font-size:12px; color:var(--ink-2); text-align:center;">Tap a dashed open seat to build your crew.</p>`}
+      </div>
+    `;
+
+    bindMatchPills(box);
+    $$('[data-seat]', box).forEach((b) => b.addEventListener('click', () => {
+      const s = state.rideSeats.find((x) => x.id === b.dataset.seat);
+      if (!s || s.filled) { A.tick(); toast(`${s.who} · Locked in`); return; }
+      state.pickedSeat = s.id; A.snap(); renderRidePuzzle(box, pills);
+    }));
+    $$('.js-seat-assign', box).forEach((b) => b.addEventListener('click', (e) => {
+      const s = state.rideSeats.find((x) => x.id === state.pickedSeat);
+      if (!s) return;
+      s.filled = true; s.who = b.dataset.name; state.pickedSeat = null;
+      A.stamp(); haptic([14, 24, 16]); burst(e.clientX, e.clientY, 22);
+      const nowFull = state.rideSeats.every((x) => x.filled);
+      addXp(nowFull ? 40 : 25, nowFull ? 'Squad full!' : `${s.who} seated!`);
+      if (nowFull) unlockStamp('st-mat');
       renderMatch(box);
-    }, 230);
+    }));
+  }
+
+  function bindMatchPills(box) {
+    $$('[data-mm]', box).forEach((b) => b.addEventListener('click', () => {
+      state.matchMode = b.dataset.mm; A.snap(); renderMatch(box);
+    }));
   }
 
   /* ---------------- 3. TRIPS ---------------- */
