@@ -1,22 +1,19 @@
-/* =====================================================================
-   YouVGo — "Known the Unknown" (Editorial Concept v2 Engine)
-   Zero emoji chrome · Bespoke SVG icons · Tactile physical micro-interactions
-   ===================================================================== */
-
+/* YouVGo — Minimal Interactive UI Engine (v3) */
 (() => {
   const { YvData: D, YvAudio: A } = window;
 
   const ICONS = {
     plus: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
-    spark: `<svg class="ring-icon" viewBox="0 0 24 24" fill="none"><path d="M12 3.5l2.2 6.3 6.3 2.2-6.3 2.2-2.2 6.3-2.2-6.3-6.3-2.2 6.3-2.2L12 3.5Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/></svg>`,
-    comment: `<svg viewBox="0 0 24 24" fill="none"><path d="M4.5 11.8a7.4 7.4 0 1 1 3 6L4 19.3l1.2-3.3a7.2 7.2 0 0 1-.7-4.2Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/></svg>`,
-    bookmark: `<svg viewBox="0 0 24 24" fill="none"><path d="M6.5 4.5h11v15l-5.5-3.6-5.5 3.6v-15Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/></svg>`,
-    bookmarkFill: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 4.5h11v15l-5.5-3.6-5.5 3.6v-15Z"/></svg>`,
-    x: `<svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
-    undo: `<svg viewBox="0 0 24 24" fill="none"><path d="M9 14L4 9l5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`,
-    compass: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M15.4 8.6l-1.9 5-4.9 1.8 1.9-5 4.9-1.8Z" fill="currentColor"/></svg>`,
-    back: `<svg viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-    up: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    spark: `<svg class="ico" viewBox="0 0 24 24" fill="none"><path d="M12 3.5l2.1 6.4 6.4 2.1-6.4 2.1L12 20.5l-2.1-6.4L3.5 12l6.4-2.1L12 3.5Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/></svg>`,
+    sparkFill: `<svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5l2.1 6.4 6.4 2.1-6.4 2.1L12 20.5l-2.1-6.4L3.5 12l6.4-2.1L12 3.5Z"/></svg>`,
+    chat: `<svg viewBox="0 0 24 24" fill="none"><path d="M4.5 11.8a7.4 7.4 0 1 1 3 6L4 19.3l1.2-3.3a7.2 7.2 0 0 1-.7-4.2Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/></svg>`,
+    save: `<svg viewBox="0 0 24 24" fill="none"><path d="M6.5 4.5h11v15l-5.5-3.6-5.5 3.6v-15Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/></svg>`,
+    saveFill: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 4.5h11v15l-5.5-3.6-5.5 3.6v-15Z"/></svg>`,
+    x: `<svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>`,
+    undo: `<svg viewBox="0 0 24 24" fill="none"><path d="M9 14L4 9l5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+    check: `<svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.8 4.8L19 7.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    back: `<svg viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    up: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     play: `<svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><path d="M7 5.5v13l11-6.5-11-6.5Z"/></svg>`,
   };
 
@@ -24,22 +21,21 @@
     tab: 'home',
     mode: 'all',
     theme: 'dark',
-    exploreView: 'radar',
-    radarFilter: 'All',
+    exploreView: 'map',
+    tripView: 'poll',
     selectedZoneId: 'zone-pulicat',
     mysteryRevealed: false,
     xp: D.user.xp,
     level: D.user.level,
-    streak: D.user.streak,
     zonesUnlocked: D.user.zonesUnlocked,
     matchIndex: 0,
-    aiActivePrompt: null,
+    aiPick: D.trip.aiPrompts[0].id,
     sosSharing: false,
     sosTimer: false,
     sosTriggered: false,
     posts: D.posts.map((p) => ({ ...p, comments: [...p.comments] })),
     departures: [...D.departures],
-    radarZones: D.radarZones.map((z) => ({ ...z })),
+    zones: D.radarZones.map((z) => ({ ...z })),
     stamps: D.stamps.map((s) => ({ ...s })),
     chats: D.chats.map((c) => ({ ...c, messages: [...c.messages] })),
     trip: {
@@ -50,1273 +46,864 @@
     },
   };
 
-  const tabOrder = ['home', 'explore', 'trips', 'chat', 'profile'];
+  const order = ['home', 'explore', 'trips', 'chat', 'profile'];
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  function esc(str) {
-    return String(str).replace(/[&<>"']/g, (c) => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-    }[c]));
-  }
-
-  function currentRank() {
+  function rank() {
     let best = D.user.ranks[0];
     for (const r of D.user.ranks) if (state.xp >= r.minXp) best = r;
     return best;
   }
-
   function nextRank() {
     return D.user.ranks.find((r) => r.minXp > state.xp) || D.user.ranks[D.user.ranks.length - 1];
   }
-
   function xpPct() {
-    const cur = currentRank();
-    const nxt = nextRank();
-    if (cur.level === nxt.level) return 100;
-    return Math.min(100, Math.round(((state.xp - cur.minXp) / (nxt.minXp - cur.minXp)) * 100));
+    const c = rank(), n = nextRank();
+    return c.level === n.level ? 100 : Math.min(100, Math.round(((state.xp - c.minXp) / (n.minXp - c.minXp)) * 100));
   }
 
-  function logActivity(text) {
-    const ul = $('#pulseLog');
-    if (!ul) return;
-    const li = document.createElement('li');
-    li.textContent = text;
-    ul.prepend(li);
-    while (ul.children.length > 4) ul.removeChild(ul.lastElementChild);
+  /* ---------------- Dynamic Island ---------------- */
+  let islT = null;
+  function toast(msg, ms = 1700) {
+    const el = $('#dynamicIsland');
+    $('#islandText').textContent = msg;
+    el.classList.add('expanded');
+    clearTimeout(islT);
+    islT = setTimeout(() => el.classList.remove('expanded'), ms);
   }
 
-  /* ---------------- Quiet Dynamic Island Notification ---------------- */
-  let islandTimer = null;
-  function showIsland(text, dur = 1900) {
-    const isl = $('#dynamicIsland');
-    $('#islandText').textContent = text;
-    isl.classList.add('expanded');
-    clearTimeout(islandTimer);
-    islandTimer = setTimeout(() => isl.classList.remove('expanded'), dur);
-  }
-
-  /* ---------------- Refined Warm Particle Engine ---------------- */
-  const fxCanvas = $('#fxCanvas');
-  const fxCtx = fxCanvas.getContext('2d');
-  let particles = [];
-  let fxLoop = false;
-
-  const WARM_PALETTE = ['#28BFA9', '#D6B267', '#E09152', '#F5F0E8'];
+  /* ---------------- Subtle Particle Pop ---------------- */
+  const fx = $('#fxCanvas');
+  const fxc = fx.getContext('2d');
+  let pts = [], running = false;
 
   function sizeFx() {
     const r = $('#phoneScreen').getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    fxCanvas.width = Math.max(1, Math.round(r.width * dpr));
-    fxCanvas.height = Math.max(1, Math.round(r.height * dpr));
-    fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    fx.width = Math.max(1, Math.round(r.width * dpr));
+    fx.height = Math.max(1, Math.round(r.height * dpr));
+    fxc.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-
-  function burstClient(cx, cy, count = 18, palette = WARM_PALETTE) {
-    const sr = $('#phoneScreen').getBoundingClientRect();
-    burstLocal(cx - sr.left, cy - sr.top, count, palette);
+  function burst(cx, cy, count = 14) {
+    const r = $('#phoneScreen').getBoundingClientRect();
+    burstLocal(cx - r.left, cy - r.top, count);
   }
-
-  function burstLocal(x, y, count = 18, palette = WARM_PALETTE) {
+  function burstLocal(x, y, count = 16) {
     sizeFx();
+    const col = state.mode === 'group' ? '#f59e0b' : '#14b8a6';
+    const colors = [col, '#ffffff', '#99f6e4'];
     for (let i = 0; i < count; i++) {
-      const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
-      const spd = 1.6 + Math.random() * 4.4;
-      particles.push({
-        x, y,
-        vx: Math.cos(a) * spd,
-        vy: Math.sin(a) * spd - 1.1,
-        g: 0.11 + Math.random() * 0.06,
-        life: 1,
-        decay: 0.02 + Math.random() * 0.022,
-        size: 2.2 + Math.random() * 3.1,
-        color: palette[i % palette.length],
-      });
+      const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+      const spd = 1.6 + Math.random() * 3.8;
+      pts.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 0.9, g: 0.11, l: 1, d: 0.025 + Math.random() * 0.02, sz: 2.5 + Math.random() * 2.5, c: colors[i % colors.length] });
     }
-    if (!fxLoop) { fxLoop = true; requestAnimationFrame(tickFx); }
+    if (!running) { running = true; requestAnimationFrame(stepFx); }
+  }
+  function stepFx() {
+    const r = $('#phoneScreen').getBoundingClientRect();
+    fxc.clearRect(0, 0, r.width, r.height);
+    pts = pts.filter((p) => p.l > 0.03);
+    for (const p of pts) {
+      p.x += p.vx; p.y += p.vy; p.vy += p.g; p.l -= p.d;
+      fxc.globalAlpha = Math.max(0, p.l);
+      fxc.fillStyle = p.c;
+      fxc.beginPath(); fxc.arc(p.x, p.y, p.sz * 0.5, 0, Math.PI * 2); fxc.fill();
+    }
+    fxc.globalAlpha = 1;
+    if (pts.length) requestAnimationFrame(stepFx);
+    else { running = false; fxc.clearRect(0, 0, r.width, r.height); }
   }
 
-  function tickFx() {
-    const sr = $('#phoneScreen').getBoundingClientRect();
-    fxCtx.clearRect(0, 0, sr.width, sr.height);
-    particles = particles.filter((p) => p.life > 0.02);
-    for (const p of particles) {
-      p.x += p.vx; p.y += p.vy; p.vy += p.g; p.vx *= 0.98; p.life -= p.decay;
-      fxCtx.save();
-      fxCtx.globalAlpha = Math.max(0, p.life);
-      fxCtx.fillStyle = p.color;
-      fxCtx.beginPath();
-      fxCtx.arc(p.x, p.y, p.size * 0.5, 0, Math.PI * 2);
-      fxCtx.fill();
-      fxCtx.restore();
-    }
-    if (particles.length > 0) requestAnimationFrame(tickFx);
-    else { fxLoop = false; fxCtx.clearRect(0, 0, sr.width, sr.height); }
-  }
-
-  function whisperXp(cx, cy, label) {
+  function xpPop(cx, cy, text) {
     const el = document.createElement('div');
-    el.className = 'xp-whisper';
-    el.textContent = label;
-    el.style.left = `${cx}px`;
-    el.style.top = `${cy}px`;
+    el.className = 'xp-pop'; el.textContent = text;
+    el.style.left = `${cx}px`; el.style.top = `${cy}px`;
     document.body.appendChild(el);
-    setTimeout(() => el.remove(), 920);
+    setTimeout(() => el.remove(), 820);
+  }
+  function nudge() {
+    const s = $('#phoneScreen');
+    s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake');
   }
 
-  function shakeScreen() {
-    const sc = $('#phoneScreen');
-    sc.classList.remove('shake');
-    void sc.offsetWidth;
-    sc.classList.add('shake');
-  }
-
-  /* ---------------- XP, Ranks & Stamps ---------------- */
-  function awardXp(amount, reason, cx = null, cy = null) {
-    const prev = currentRank();
+  function addXp(amount, label, cx = null, cy = null) {
+    const prev = rank();
     state.xp += amount;
-    const next = currentRank();
-    state.level = next.level;
-
-    if (cx !== null && cy !== null) whisperXp(cx, cy, `+${amount} XP`);
-    showIsland(`${reason} · +${amount} XP`);
-    logActivity(`${reason} (+${amount} XP)`);
-    syncTelemetry();
-
-    if (next.level > prev.level) {
+    const cur = rank();
+    state.level = cur.level;
+    if (cx !== null && cy !== null) xpPop(cx, cy, `+${amount}`);
+    toast(`${label} · +${amount} XP`);
+    if (cur.level > prev.level) {
       setTimeout(() => {
         A.levelUp();
         const b = $('#levelupBanner');
-        $('#levelupTitle').textContent = next.title;
+        $('#levelupTitle').textContent = cur.title;
         b.classList.remove('hidden');
-        const sr = $('#phoneScreen').getBoundingClientRect();
-        burstLocal(sr.width / 2, 130, 28, ['#D6B267', '#28BFA9', '#F5F0E8']);
-        logActivity(`Rank advanced → ${next.title}`);
-        setTimeout(() => b.classList.add('hidden'), 3200);
-      }, 360);
+        setTimeout(() => b.classList.add('hidden'), 2800);
+      }, 300);
     }
   }
-
   function unlockStamp(id) {
-    const st = state.stamps.find((s) => s.id === id);
-    if (!st || st.unlocked) return false;
-    st.unlocked = true;
-    logActivity(`Passport inked: ${st.title}`);
-    syncTelemetry();
+    const s = state.stamps.find((x) => x.id === id);
+    if (!s || s.unlocked) return false;
+    s.unlocked = true;
     return true;
   }
-
-  function syncTelemetry() {
-    const r = currentRank();
-    const n = state.stamps.filter((s) => s.unlocked).length;
-    $('#railXp').textContent = `Lv. ${r.level} — ${state.xp} XP`;
-    $('#railXpFill').style.width = `${xpPct()}%`;
-    $('#railStreak').textContent = `${String(state.streak).padStart(2, '0')} days`;
-    $('#railStamps').textContent = `${n} of ${state.stamps.length}`;
-    $('#railZones').textContent = `${state.zonesUnlocked} of ${D.user.totalZones}`;
-
+  function syncBadge() {
     const unread = state.chats.reduce((a, c) => a + (c.unread || 0), 0);
-    const badge = $('#chatBadge');
-    badge.textContent = unread;
-    badge.classList.toggle('hidden', unread <= 0);
-
-    $$('.js-lvl-btn').forEach((el) => {
-      el.innerHTML = `<i></i>Lv.${r.level}`;
-    });
+    $('#chatBadge').classList.toggle('hidden', unread <= 0);
   }
-
-  function triggerStampSlam(word, sub, caption = '+40 XP · Added to Passport') {
-    const layer = $('#stampSlamLayer');
+  function stampFeedback(word, sub) {
+    const el = $('#stampSlamLayer');
     $('#stampWord').textContent = word;
     $('#stampSub').textContent = sub;
-    $('#stampXpTag').textContent = caption;
-    layer.classList.remove('hidden');
-
-    const slam = $('#rubberSlam');
-    const pulse = $('.stamp-ring-pulse', layer);
-    slam.style.animation = 'none';
-    pulse.style.animation = 'none';
-    void slam.offsetWidth;
-    slam.style.animation = '';
-    pulse.style.animation = '';
-
-    A.stamp();
-    shakeScreen();
-    const sr = $('#phoneScreen').getBoundingClientRect();
-    burstLocal(sr.width / 2, sr.height / 2, 26);
-    setTimeout(() => layer.classList.add('hidden'), 1450);
+    el.classList.remove('hidden');
+    const c = $('#rubberSlam');
+    c.style.animation = 'none'; void c.offsetWidth; c.style.animation = '';
+    A.stamp(); nudge();
+    const r = $('#phoneScreen').getBoundingClientRect();
+    burstLocal(r.width / 2, r.height / 2, 20);
+    setTimeout(() => el.classList.add('hidden'), 1100);
   }
 
   /* ---------------- Shared Top Header ---------------- */
-  function topHeaderHtml(titleHtml, showCompose = true) {
-    const r = currentRank();
+  function head(title, withCompose = true) {
     return `
-      <header class="app-top">
-        <div class="top-brand">
-          <div class="top-wordmark">${titleHtml}</div>
-          <span class="top-city">MAA</span>
-        </div>
-        <div class="top-tools">
-          <button class="lvl-chip js-lvl-btn" type="button" title="Open Passport"><i></i>Lv.${r.level}</button>
-          <button class="sos-pill js-open-sos" type="button">SOS</button>
-          ${showCompose ? `<button class="compose-fab js-open-composer" type="button" aria-label="New check-in">${ICONS.plus}</button>` : ''}
+      <header class="app-head">
+        <h1 class="app-title">${title}</h1>
+        <div class="head-actions">
+          <button class="sos-dot-btn js-sos" type="button">SOS</button>
+          ${withCompose ? `<button class="circle-btn circle-btn-solid js-compose" type="button" aria-label="New check-in">${ICONS.plus}</button>` : ''}
         </div>
       </header>
     `;
   }
+  function bindHead(root) {
+    $('.js-sos', root)?.addEventListener('click', openSos);
+    $('.js-compose', root)?.addEventListener('click', () => { A.tick(); openComposer(); });
+  }
 
-  /* ---------------- VIEW 1: JOURNAL (HOME) ---------------- */
+  /* ---------------- 1. HOME (Pure & Uncluttered) ---------------- */
   function renderHome() {
     const root = $('#view-home');
-    const posts = state.mode === 'all' ? state.posts : state.posts.filter((p) => p.mode === state.mode);
+    const list = state.mode === 'all' ? state.posts : state.posts.filter((p) => p.mode === state.mode);
+    const circ = 2 * Math.PI * 12.5;
 
     root.innerHTML = `
-      ${topHeaderHtml('You<em>V</em>Go', true)}
+      ${head('YouVGo', true)}
 
-      <div class="eyebrow-row">
-        <span class="live-tag">Departing soon</span>
-        <span class="mono-kicker">${state.streak} day streak</span>
-      </div>
-
-      <div class="dep-strip">
+      <div class="dep-row">
         ${state.departures.map((d) => `
-          <button class="dep-slip" type="button" data-dep="${d.id}"
-                  style="background-image:url('${d.image}'), ${d.fallbackGrad}">
-            <span class="slip-code">${d.live ? '<i class="slip-live-dot"></i>' : ''}${esc(d.code)}</span>
-            <div>
-              <div class="slip-title">${esc(d.label)}</div>
-              <div class="slip-sub">${esc(d.slots)}</div>
-            </div>
+          <button class="dep-item" data-dep="${d.id}" type="button">
+            <span class="dep-ring ${d.live ? 'live' : ''}">
+              <span class="dep-pic" style="display:block; background-image:url('${d.image}'), ${d.fallbackGrad}"></span>
+            </span>
+            <span class="dep-name">${esc(d.label.split(' ')[0])}</span>
           </button>
         `).join('')}
       </div>
 
-      <div class="mode-tabs" role="tablist">
-        <button class="mode-tab ${state.mode === 'all' ? 'active' : ''}" data-mode="all" type="button">Everything</button>
-        <button class="mode-tab ${state.mode === 'solo' ? 'active' : ''}" data-mode="solo" type="button">Solo</button>
-        <button class="mode-tab ${state.mode === 'group' ? 'active' : ''}" data-mode="group" type="button">Group</button>
+      <div class="seg" style="--cols:3">
+        <button class="${state.mode === 'all' ? 'active' : ''}" data-m="all" type="button">All</button>
+        <button class="${state.mode === 'solo' ? 'active' : ''}" data-m="solo" type="button">Solo</button>
+        <button class="${state.mode === 'group' ? 'active' : ''}" data-m="group" type="button">Group</button>
       </div>
 
-      <!-- Daily Field Note — Archival Scratch Foil Reveal -->
-      <article class="field-drop" id="mysteryCard">
-        <div class="field-stage">
-          <div class="field-photo" style="background-image:url('${D.mysterySpot.image}'), ${D.mysterySpot.fallbackGrad}"></div>
-          <div class="field-copy">
-            <span class="mono-kicker">Field Note № 047 · ${esc(D.mysterySpot.bestTime)}</span>
-            <h3>${esc(D.mysterySpot.title)}</h3>
-            <p>${esc(D.mysterySpot.coords)}</p>
-          </div>
-          <canvas class="scratch-canvas ${state.mysteryRevealed ? 'done' : ''}" id="scratchCanvas"></canvas>
-        </div>
-        <div class="field-bar">
-          <span>${state.mysteryRevealed ? 'Unlocked and inked to your Passport.' : D.mysterySpot.hint}</span>
-          ${state.mysteryRevealed
-            ? `<button class="text-link-btn js-reset-mystery" type="button">Re-coat foil</button>`
-            : `<button class="text-link-btn js-quick-reveal" type="button">Reveal +${D.mysterySpot.xp}</button>`}
-        </div>
-      </article>
+      <button class="drop-strip js-open-drop" type="button">
+        <span class="drop-strip-left">
+          <span class="drop-dot ${state.mysteryRevealed ? 'done' : ''}"></span>
+          <span>
+            <strong>${state.mysteryRevealed ? esc(D.mysterySpot.title) : 'Today’s Secret Spot'}</strong>
+            <small>${state.mysteryRevealed ? 'Saved to your Passport' : 'Tap to scratch & unlock'}</small>
+          </span>
+        </span>
+        <span class="drop-arrow">→</span>
+      </button>
 
-      <!-- Full-Bleed Journal Cards -->
-      ${posts.map(journalCardHtml).join('')}
-    `;
-
-    bindCommonTop(root);
-    bindHome(root);
-    if (!state.mysteryRevealed) initScratchFoil();
-  }
-
-  function journalCardHtml(p) {
-    const modeColor = p.mode === 'group' ? 'var(--ochre)' : 'var(--jade)';
-    const circ = 2 * Math.PI * 11.5;
-    return `
-      <article class="journal-card ${p.overhyped ? 'sealed' : ''}" data-post-id="${p.id}" style="--post-accent:${modeColor}">
-        <div class="j-photo-wrap js-j-photo" data-post-id="${p.id}" style="background-image:url('${p.image}'), ${p.fallbackGrad}">
-          <div class="j-top-meta">
-            <span class="j-route-badge">${esc(p.route)} · ${esc(p.distance)}</span>
-            <span class="j-mode-badge">${esc(p.mode)}</span>
+      ${list.map((p) => `
+        <article class="post" data-id="${p.id}">
+          <div class="post-photo js-photo" data-id="${p.id}" style="background-image:url('${p.image}'), ${p.fallbackGrad}">
+            <span class="tap-seal" id="seal-${p.id}">Stamped</span>
           </div>
-          <div class="photo-ink-stamp" id="pstamp-${p.id}">
-            <span>YOUVGO SEAL</span>
-            <strong>Stamped</strong>
-            <span>${esc(p.distance)}</span>
+          <div class="post-meta">
+            <div class="post-author">${esc(p.author)} <span>· ${esc(p.route.replace('MAA → ', ''))}</span></div>
+            <div class="post-dist">${esc(p.distance)}</div>
           </div>
-          <div class="j-bottom-meta">
-            <div class="j-author-row">
-              <div class="j-avatar" style="background:${p.avatarGrad}">
-                ${esc(p.initials)}
-                ${p.verified ? `<span class="j-v-tick">✓</span>` : ''}
-              </div>
-              <div>
-                <div class="j-author-name">${esc(p.author)}</div>
-                <div class="j-author-sub">${esc(p.rank)} · ${esc(p.timeAgo)}</div>
-              </div>
+          <p class="post-cap">${esc(p.caption)}</p>
+          <div class="post-actions">
+            <div class="post-act-group">
+              <button class="spark-btn js-spark ${p.hyped ? 'active' : ''}" data-id="${p.id}" type="button" aria-label="Cheer or hold to seal">
+                <span class="ring-wrap">
+                  <svg class="ring" viewBox="0 0 28 28">
+                    <circle cx="14" cy="14" r="12.5" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.14"/>
+                    <circle class="js-prg" cx="14" cy="14" r="12.5" fill="none" stroke="var(--accent)" stroke-width="2"
+                            stroke-dasharray="${circ}" stroke-dashoffset="${p.overhyped ? 0 : circ}" stroke-linecap="round"/>
+                  </svg>
+                  ${p.hyped ? ICONS.sparkFill : ICONS.spark}
+                </span>
+                <span class="js-cnt">${p.hypes}</span>
+              </button>
+              <button class="plain-act js-cm" data-id="${p.id}" type="button">${ICONS.chat}<span>${p.comments.length}</span></button>
             </div>
-            <div class="j-coords">${esc(p.weather)}<br/>${esc(p.coords.split('·')[0].trim())}</div>
-          </div>
-        </div>
-
-        <div class="j-body">
-          <p class="j-caption">${esc(p.caption)}</p>
-        </div>
-
-        <div class="stub-perf"><i></i></div>
-
-        <div class="j-footer">
-          <button class="seal-btn js-seal-btn ${p.hyped ? 'active' : ''}" data-post-id="${p.id}" type="button">
-            <span class="seal-ring">
-              <svg class="ring-svg" viewBox="0 0 26 26">
-                <circle cx="13" cy="13" r="11.5" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.16"/>
-                <circle class="js-ring-prog" cx="13" cy="13" r="11.5" fill="none" stroke="var(--accent)" stroke-width="2"
-                        stroke-dasharray="${circ}" stroke-dashoffset="${p.overhyped ? 0 : circ}" stroke-linecap="round"/>
-              </svg>
-              ${ICONS.spark}
-            </span>
-            <span class="seal-count js-seal-num">${p.hypes}</span>
-            ${p.overhyped ? `<span class="seal-hint" style="color:var(--accent)">SEALED</span>` : `<span class="seal-hint">HOLD</span>`}
-          </button>
-
-          <div class="j-right-tools">
-            <button class="quiet-act js-open-comments" data-post-id="${p.id}" type="button">
-              ${ICONS.comment}<span>${p.comments.length}</span>
-            </button>
-            <button class="quiet-act js-save-post ${p.saved ? 'saved' : ''}" data-post-id="${p.id}" type="button">
-              ${p.saved ? ICONS.bookmarkFill : ICONS.bookmark}<span>${p.stampCount}</span>
+            <button class="plain-act js-sv ${p.saved ? 'saved' : ''}" data-id="${p.id}" type="button" aria-label="Save">
+              ${p.saved ? ICONS.saveFill : ICONS.save}
             </button>
           </div>
-        </div>
-      </article>
+        </article>
+      `).join('')}
     `;
-  }
 
-  function bindHome(root) {
-    $$('.dep-slip', root).forEach((el) => {
-      el.addEventListener('click', () => { A.snap(); openDeparture(el.dataset.dep); });
-    });
+    bindHead(root);
+    $$('.dep-item', root).forEach((b) => b.addEventListener('click', () => { A.tick(); openStory(b.dataset.dep); }));
+    $$('[data-m]', root).forEach((b) => b.addEventListener('click', () => {
+      state.mode = b.dataset.m;
+      document.documentElement.setAttribute('data-mode', state.mode === 'group' ? 'group' : 'solo');
+      A.tick(); renderHome();
+    }));
+    $('.js-open-drop', root).addEventListener('click', () => { A.snap(); openDailyDrop(); });
 
-    $$('[data-mode]', root).forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const next = tab.dataset.mode;
-        if (next === state.mode) return;
-        state.mode = next;
-        document.documentElement.setAttribute('data-mode', next === 'group' ? 'group' : 'solo');
-        A.tick();
-        logActivity(`Journal view: ${next}`);
-        renderHome();
-      });
-    });
-
-    $('.js-quick-reveal', root)?.addEventListener('click', () => finishMysteryReveal());
-    $('.js-reset-mystery', root)?.addEventListener('click', () => { state.mysteryRevealed = false; renderHome(); });
-
-    // Double-tap circular rubber stamp on photo
-    $$('.js-j-photo', root).forEach((ph) => {
+    // Double-tap photo to stamp
+    $$('.js-photo', root).forEach((ph) => {
       let last = 0;
       ph.addEventListener('click', (e) => {
         const now = performance.now();
-        if (now - last < 330) {
-          const id = ph.dataset.postId;
-          const post = state.posts.find((x) => x.id === id);
-          if (!post) return;
-          const st = $(`#pstamp-${id}`);
-          st.classList.remove('slam'); void st.offsetWidth; st.classList.add('slam');
-          A.stamp();
-          burstClient(e.clientX, e.clientY, 18);
-          if (!post.hyped) {
-            post.hyped = true;
-            post.hypes += 1;
-            const b = $(`.js-seal-btn[data-post-id="${id}"]`, root);
-            if (b) { b.classList.add('active'); $('.js-seal-num', b).textContent = post.hypes; }
-            awardXp(10, 'Photo stamped', e.clientX, e.clientY - 14);
-          } else {
-            showIsland('Already stamped');
+        if (now - last < 320) {
+          const p = state.posts.find((x) => x.id === ph.dataset.id);
+          if (!p) return;
+          const s = $(`#seal-${p.id}`);
+          s.classList.remove('show'); void s.offsetWidth; s.classList.add('show');
+          A.stamp(); burst(e.clientX, e.clientY, 14);
+          if (!p.hyped) {
+            p.hyped = true; p.hypes += 1;
+            const b = $(`.js-spark[data-id="${p.id}"]`, root);
+            if (b) { b.classList.add('active'); $('.js-cnt', b).textContent = p.hypes; }
+            addXp(10, 'Stamped', e.clientX, e.clientY - 12);
           }
         }
         last = now;
       });
     });
 
-    // Tap OR Hold-to-Seal with silky SVG progress ring
-    const circ = 2 * Math.PI * 11.5;
-    $$('.js-seal-btn', root).forEach((btn) => {
-      const id = btn.dataset.postId;
-      const prog = $('.js-ring-prog', btn);
-      let raf = null, t0 = 0, holding = false, lastTick = 0;
-
-      const cancel = () => {
-        if (raf) cancelAnimationFrame(raf);
-        raf = null; holding = false;
+    // Tap or hold-to-seal spark button
+    $$('.js-spark', root).forEach((btn) => {
+      const id = btn.dataset.id;
+      const prg = $('.js-prg', btn);
+      let raf = null, t0 = 0, down = false;
+      const reset = () => {
+        if (raf) cancelAnimationFrame(raf); raf = null; down = false;
         const p = state.posts.find((x) => x.id === id);
-        prog.style.strokeDashoffset = p && p.overhyped ? '0' : String(circ);
+        prg.style.strokeDashoffset = p && p.overhyped ? '0' : String(circ);
       };
-
-      const step = (cx, cy) => {
-        const pct = Math.min(1, (performance.now() - t0) / 650);
-        prog.style.strokeDashoffset = String(circ * (1 - pct));
-        if (performance.now() - lastTick > 115) { A.chargeTick(pct); lastTick = performance.now(); }
+      const tick = (cx, cy) => {
+        const pct = Math.min(1, (performance.now() - t0) / 620);
+        prg.style.strokeDashoffset = String(circ * (1 - pct));
         if (pct >= 1) {
-          cancel();
-          const post = state.posts.find((x) => x.id === id);
-          if (post) {
-            post.hyped = true;
-            post.overhyped = true;
-            post.hypes += 5;
+          reset();
+          const p = state.posts.find((x) => x.id === id);
+          if (p) {
+            p.hyped = true; p.overhyped = true; p.hypes += 5;
             btn.classList.add('active');
-            btn.closest('.journal-card').classList.add('sealed');
-            $('.js-seal-num', btn).textContent = post.hypes;
-            const h = $('.seal-hint', btn);
-            if (h) { h.textContent = 'SEALED'; h.style.color = 'var(--accent)'; }
-            prog.style.strokeDashoffset = '0';
-            A.overhype();
-            shakeScreen();
-            burstClient(cx, cy, 26);
-            awardXp(20, 'Golden seal applied', cx, cy - 16);
+            $('.js-cnt', btn).textContent = p.hypes;
+            prg.style.strokeDashoffset = '0';
+            A.overhype(); nudge(); burst(cx, cy, 22);
+            addXp(20, 'Sealed', cx, cy - 14);
           }
           return;
         }
-        if (holding) raf = requestAnimationFrame(() => step(cx, cy));
+        if (down) raf = requestAnimationFrame(() => tick(cx, cy));
       };
-
       btn.addEventListener('pointerdown', (e) => {
         e.preventDefault(); A.unlock();
-        const post = state.posts.find((x) => x.id === id);
-        if (!post || post.overhyped) return;
-        holding = true; t0 = performance.now(); lastTick = 0;
+        const p = state.posts.find((x) => x.id === id);
+        if (!p || p.overhyped) return;
+        down = true; t0 = performance.now();
         const cx = e.clientX, cy = e.clientY;
-        raf = requestAnimationFrame(() => step(cx, cy));
+        raf = requestAnimationFrame(() => tick(cx, cy));
       });
-
-      const release = (e) => {
-        if (!holding) return;
-        const dt = performance.now() - t0;
-        cancel();
-        if (dt < 620) {
-          const post = state.posts.find((x) => x.id === id);
-          if (!post) return;
-          post.hyped = !post.hyped;
-          post.hypes += post.hyped ? 1 : -1;
-          btn.classList.toggle('active', post.hyped);
-          $('.js-seal-num', btn).textContent = post.hypes;
-          if (post.hyped) {
-            A.hype();
-            burstClient(e.clientX, e.clientY, 12);
-            awardXp(5, 'Route cheered', e.clientX, e.clientY - 12);
-          } else {
-            A.tick();
-          }
+      const up = (e) => {
+        if (!down) return;
+        const dt = performance.now() - t0; reset();
+        if (dt < 590) {
+          const p = state.posts.find((x) => x.id === id); if (!p) return;
+          p.hyped = !p.hyped; p.hypes += p.hyped ? 1 : -1;
+          btn.classList.toggle('active', p.hyped);
+          $('.js-cnt', btn).textContent = p.hypes;
+          if (p.hyped) { A.hype(); burst(e.clientX, e.clientY, 10); addXp(5, 'Cheered', e.clientX, e.clientY - 12); }
+          else A.tick();
         }
       };
-
-      btn.addEventListener('pointerup', release);
-      btn.addEventListener('pointercancel', cancel);
-      btn.addEventListener('pointerleave', cancel);
+      btn.addEventListener('pointerup', up);
+      btn.addEventListener('pointercancel', reset);
+      btn.addEventListener('pointerleave', reset);
     });
 
-    $$('.js-save-post', root).forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        const post = state.posts.find((x) => x.id === btn.dataset.postId);
-        if (!post) return;
-        post.saved = !post.saved;
-        post.stampCount += post.saved ? 1 : -1;
-        btn.classList.toggle('saved', post.saved);
-        btn.innerHTML = `${post.saved ? ICONS.bookmarkFill : ICONS.bookmark}<span>${post.stampCount}</span>`;
-        if (post.saved) {
-          A.snap();
-          burstClient(e.clientX, e.clientY, 10, ['#D6B267', '#E09152']);
-          awardXp(5, 'Saved to archive', e.clientX, e.clientY - 12);
-        } else A.tick();
-      });
-    });
-
-    $$('.js-open-comments', root).forEach((btn) => {
-      btn.addEventListener('click', () => { A.tick(); openComments(btn.dataset.postId); });
-    });
+    $$('.js-cm', root).forEach((b) => b.addEventListener('click', () => { A.tick(); openComments(b.dataset.id); }));
+    $$('.js-sv', root).forEach((b) => b.addEventListener('click', (e) => {
+      const p = state.posts.find((x) => x.id === b.dataset.id); if (!p) return;
+      p.saved = !p.saved;
+      b.classList.toggle('saved', p.saved);
+      b.innerHTML = p.saved ? ICONS.saveFill : ICONS.save;
+      if (p.saved) { A.snap(); addXp(5, 'Saved', e.clientX, e.clientY - 12); } else A.tick();
+    }));
   }
 
-  /* ---------------- Textured Archival Scratch-Foil Canvas ---------------- */
-  function initScratchFoil() {
-    const canvas = $('#scratchCanvas');
-    if (!canvas) return;
-    const rect = canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = Math.max(300, Math.round(rect.width));
-    const h = Math.max(170, Math.round(rect.height));
-    canvas.width = w * dpr;
-    canvas.height = h * dpr;
-    const ctx = canvas.getContext('2d');
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  /* ---------------- Focused Scratch-to-Reveal Sheet ---------------- */
+  function openDailyDrop() {
+    const ov = $('#dropOverlay');
+    ov.classList.remove('overlay-center');
+    ov.innerHTML = `
+      <div class="sheet">
+        <div class="grab"></div>
+        <div class="sheet-head">
+          <h3>Today’s Secret Spot</h3>
+          <button class="circle-btn js-cl" type="button">${ICONS.x}</button>
+        </div>
+        <div class="drop-scratch-box">
+          <div class="drop-img" style="background-image:url('${D.mysterySpot.image}'), ${D.mysterySpot.fallbackGrad}"></div>
+          <div class="drop-caption">
+            <strong>${esc(D.mysterySpot.title)}</strong>
+            <span>${esc(D.mysterySpot.region)} · ${esc(D.mysterySpot.bestTime)}</span>
+          </div>
+          <canvas class="scratch-cv ${state.mysteryRevealed ? 'done' : ''}" id="dropCv"></canvas>
+        </div>
+        <button class="cta js-rev" type="button">${state.mysteryRevealed ? 'Done' : 'Quick reveal (+50 XP)'}</button>
+      </div>
+    `;
+    ov.classList.remove('hidden');
 
-    // Brushed warm matte brass-slate foil (no sci-fi neon!)
-    const g = ctx.createLinearGradient(0, 0, w, h);
-    g.addColorStop(0, '#2a2824');
-    g.addColorStop(0.5, '#3b3730');
-    g.addColorStop(1, '#23211d');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, w, h);
+    const close = () => { ov.classList.add('hidden'); renderHome(); };
+    $('.js-cl', ov).addEventListener('click', close);
 
-    // Fine topographic contour lines on the foil
-    ctx.strokeStyle = 'rgba(214, 178, 103, 0.16)';
-    ctx.lineWidth = 1;
-    for (let i = 0; i < 6; i++) {
-      ctx.beginPath();
-      ctx.ellipse(w * 0.5, h * 0.52, 42 + i * 28, 22 + i * 16, -0.18, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-
-    ctx.fillStyle = '#f5f0e8';
-    ctx.font = '400 26px "Instrument Serif", Georgia, serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('Scratch to uncover today’s drop', w / 2, h / 2 + 2);
-    ctx.fillStyle = '#d6b267';
-    ctx.font = '500 9px "JetBrains Mono", monospace';
-    ctx.fillText('FIELD NOTE 047  ·  NORTH OF CHENNAI', w / 2, h / 2 + 22);
-
-    let down = false, strokes = 0;
-    const rub = (cx, cy) => {
-      const r = canvas.getBoundingClientRect();
-      ctx.globalCompositeOperation = 'destination-out';
-      ctx.beginPath();
-      ctx.arc(cx - r.left, cy - r.top, 25, 0, Math.PI * 2);
-      ctx.fill();
-      A.scratch();
-      strokes += 1;
-      if (strokes % 9 === 0) {
-        const px = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-        let gone = 0, tot = 0;
-        for (let i = 3; i < px.length; i += 160) { tot += 1; if (px[i] < 120) gone += 1; }
-        if (tot > 0 && gone / tot > 0.34) finishMysteryReveal();
-      }
+    const reveal = () => {
+      if (state.mysteryRevealed) { close(); return; }
+      state.mysteryRevealed = true;
+      $('#dropCv')?.classList.add('done');
+      $('.js-rev', ov).textContent = 'Done';
+      A.reveal();
+      const r = $('#phoneScreen').getBoundingClientRect();
+      burstLocal(r.width / 2, r.height * 0.62, 24);
+      unlockStamp('st-mys');
+      const z = state.zones.find((x) => x.id === 'zone-pulicat');
+      if (z && !z.unlocked) { z.unlocked = true; state.zonesUnlocked += 1; }
+      addXp(D.mysterySpot.xp, 'Secret spot unlocked');
     };
+    $('.js-rev', ov).addEventListener('click', reveal);
 
-    canvas.addEventListener('pointerdown', (e) => {
-      e.preventDefault(); A.unlock(); down = true; canvas.setPointerCapture(e.pointerId); rub(e.clientX, e.clientY);
-    });
-    canvas.addEventListener('pointermove', (e) => { if (down && !state.mysteryRevealed) rub(e.clientX, e.clientY); });
-    canvas.addEventListener('pointerup', () => { down = false; });
-    canvas.addEventListener('pointercancel', () => { down = false; });
-  }
+    if (!state.mysteryRevealed) {
+      const cv = $('#dropCv', ov);
+      const rc = cv.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(280, Math.round(rc.width)), h = Math.max(200, Math.round(rc.height));
+      cv.width = w * dpr; cv.height = h * dpr;
+      const ctx = cv.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = state.theme === 'dark' ? '#1c1c1f' : '#e5e5e8';
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = state.theme === 'dark' ? '#f5f5f7' : '#111113';
+      ctx.font = '600 14px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Drag to uncover', w / 2, h / 2);
 
-  function finishMysteryReveal() {
-    if (state.mysteryRevealed) return;
-    state.mysteryRevealed = true;
-    $('#scratchCanvas')?.classList.add('done');
-    const c = $('#mysteryCard');
-    if (c) {
-      const r = c.getBoundingClientRect();
-      burstClient(r.left + r.width / 2, r.top + r.height / 2, 28);
+      let down = false, n = 0;
+      const rub = (cx, cy) => {
+        const b = cv.getBoundingClientRect();
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath(); ctx.arc(cx - b.left, cy - b.top, 28, 0, Math.PI * 2); ctx.fill();
+        A.scratch();
+        if (++n % 9 === 0) {
+          const d = ctx.getImageData(0, 0, cv.width, cv.height).data;
+          let g = 0, t = 0;
+          for (let i = 3; i < d.length; i += 180) { t++; if (d[i] < 120) g++; }
+          if (t && g / t > 0.3) reveal();
+        }
+      };
+      cv.addEventListener('pointerdown', (e) => { e.preventDefault(); A.unlock(); down = true; cv.setPointerCapture(e.pointerId); rub(e.clientX, e.clientY); });
+      cv.addEventListener('pointermove', (e) => { if (down && !state.mysteryRevealed) rub(e.clientX, e.clientY); });
+      cv.addEventListener('pointerup', () => { down = false; });
+      cv.addEventListener('pointercancel', () => { down = false; });
     }
-    A.reveal();
-    const got = unlockStamp('st-mys');
-    const z = state.radarZones.find((x) => x.id === 'zone-pulicat');
-    if (z && !z.unlocked) { z.unlocked = true; state.zonesUnlocked += 1; }
-    awardXp(D.mysterySpot.xp, got ? 'Field note & stamp unlocked' : 'Field note revealed');
-    setTimeout(() => renderHome(), 460);
   }
 
-  /* ---------------- VIEW 2: EXPLORE (Cartographic Atlas + Crew Match) ---------------- */
+  /* ---------------- 2. EXPLORE (Map + Match) ---------------- */
   function renderExplore() {
     const root = $('#view-explore');
     root.innerHTML = `
-      ${topHeaderHtml('<em>Ex</em>plore', false)}
-      <div class="mode-tabs">
-        <button class="mode-tab ${state.exploreView === 'radar' ? 'active' : ''}" data-ex="radar" type="button">Coast Atlas</button>
-        <button class="mode-tab ${state.exploreView === 'match' ? 'active' : ''}" data-ex="match" type="button">Crew Match</button>
+      ${head('Explore', false)}
+      <div class="seg" style="--cols:2">
+        <button class="${state.exploreView === 'map' ? 'active' : ''}" data-ex="map" type="button">Map</button>
+        <button class="${state.exploreView === 'match' ? 'active' : ''}" data-ex="match" type="button">Match</button>
       </div>
       <div id="exBody"></div>
     `;
-    bindCommonTop(root);
-    $$('[data-ex]', root).forEach((b) => {
-      b.addEventListener('click', () => { state.exploreView = b.dataset.ex; A.tick(); renderExplore(); });
-    });
-    if (state.exploreView === 'radar') renderAtlas($('#exBody', root));
-    else renderCrewDeck($('#exBody', root));
+    bindHead(root);
+    $$('[data-ex]', root).forEach((b) => b.addEventListener('click', () => { state.exploreView = b.dataset.ex; A.tick(); renderExplore(); }));
+    if (state.exploreView === 'map') renderMap($('#exBody', root));
+    else renderMatch($('#exBody', root));
   }
 
-  function renderAtlas(container) {
-    const cats = ['All', 'Beaches', 'Road Trips', 'Cafes', 'Dawn Treks'];
-    const zones = state.radarFilter === 'All' ? state.radarZones : state.radarZones.filter((z) => z.category === state.radarFilter);
-    const active = state.radarZones.find((z) => z.id === state.selectedZoneId) || state.radarZones[0];
-
-    container.innerHTML = `
-      <div class="chip-scroll">
-        ${cats.map((c) => `<button class="clean-chip ${state.radarFilter === c ? 'active' : ''}" data-cat="${c}" type="button">${c}</button>`).join('')}
-      </div>
-
-      <div class="atlas-card">
-        <svg class="atlas-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <!-- Ocean tint -->
-          <path d="M62 0 C59 20, 70 38, 67 56 C65 74, 70 88, 64 100 L100 100 L100 0 Z" fill="rgba(40,191,169,0.09)" />
-          <!-- Topographic land contours -->
-          <path d="M0 32 Q22 24 38 40 T58 76" fill="none" stroke="rgba(214,178,103,0.14)" stroke-width="0.4"/>
-          <path d="M0 50 Q18 46 34 62 T54 96" fill="none" stroke="rgba(214,178,103,0.12)" stroke-width="0.4"/>
-          <path d="M6 12 Q28 18 46 10 T60 32" fill="none" stroke="rgba(214,178,103,0.12)" stroke-width="0.4"/>
-          <!-- Coastline crisp ink -->
-          <path d="M62 0 C59 20, 70 38, 67 56 C65 74, 70 88, 64 100" fill="none" stroke="rgba(40,191,169,0.52)" stroke-width="0.65"/>
-          <!-- Route arcs -->
-          <path d="M63 44 Q68 53 68 62 T62 79" fill="none" stroke="rgba(224,145,82,0.65)" stroke-width="0.55" stroke-dasharray="1.8 1.5"/>
-          <path d="M63 44 Q42 40 24 52" fill="none" stroke="rgba(214,178,103,0.4)" stroke-width="0.45" stroke-dasharray="1.4 1.6"/>
+  function renderMap(box) {
+    const active = state.zones.find((z) => z.id === state.selectedZoneId) || state.zones[0];
+    box.innerHTML = `
+      <div class="map-canvas">
+        <svg class="map-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M62 0 C59 20, 70 38, 67 56 C65 74, 70 88, 64 100 L100 100 L100 0 Z" fill="var(--accent-soft)" />
+          <path d="M62 0 C59 20, 70 38, 67 56 C65 74, 70 88, 64 100" fill="none" stroke="var(--accent)" stroke-width="0.5" opacity="0.55"/>
+          <path d="M63 44 Q68 53 68 62 T62 79" fill="none" stroke="var(--ink-3)" stroke-width="0.4" stroke-dasharray="1.6 1.6" opacity="0.5"/>
         </svg>
-
-        <div class="atlas-overlay-meta">
-          <span class="j-route-badge">Tamil Nadu · ${state.zonesUnlocked}/${D.user.totalZones} Mapped</span>
-          <span class="j-route-badge">OSM · OpenFreeMap</span>
-        </div>
-
-        ${zones.map((z) => `
-          <button class="atlas-pin ${z.unlocked ? '' : 'locked'} ${z.id === active.id ? 'selected' : ''}"
-                  style="left:${z.x}%; top:${z.y}%" data-zone="${z.id}" type="button">
-            <span class="pin-core"></span>
-            <span class="pin-tag">${esc(z.short)}</span>
-          </button>
+        ${state.zones.map((z) => `
+          <button class="map-dot ${z.unlocked ? '' : 'locked'} ${z.id === active.id ? 'selected' : ''}"
+                  style="left:${z.x}%; top:${z.y}%" data-z="${z.id}" type="button" aria-label="${esc(z.name)}"><i></i></button>
         `).join('')}
       </div>
-
-      <div class="zone-sheet-inline">
+      <div class="map-card">
         <div>
           <h4>${esc(active.name)}</h4>
-          <p>${esc(active.vibe)}</p>
-          <span class="mono-kicker">${active.km} · ${active.travelers} nearby · ${active.unlocked ? 'Mapped' : 'Unexplored'}</span>
+          <p>${active.km} · ${active.unlocked ? `${active.travelers} nearby` : 'Unexplored zone'}</p>
         </div>
         ${active.unlocked
-          ? `<button class="pill-action js-z-check" type="button">Check in</button>`
-          : `<button class="pill-action js-z-unlock" data-zone="${active.id}" type="button">Map +30 XP</button>`}
+          ? `<button class="pill-btn js-zgo" type="button">Check in</button>`
+          : `<button class="pill-btn js-zun" data-z="${active.id}" type="button">Discover</button>`}
       </div>
     `;
-
-    $$('[data-cat]', container).forEach((b) => {
-      b.addEventListener('click', () => { state.radarFilter = b.dataset.cat; A.tick(); renderAtlas(container); });
+    $$('.map-dot', box).forEach((d) => d.addEventListener('click', () => { state.selectedZoneId = d.dataset.z; A.tick(); renderMap(box); }));
+    $('.js-zgo', box)?.addEventListener('click', () => openComposer(active.name));
+    $('.js-zun', box)?.addEventListener('click', (e) => {
+      const z = state.zones.find((x) => x.id === e.target.dataset.z);
+      if (z && !z.unlocked) {
+        z.unlocked = true; state.zonesUnlocked += 1;
+        A.reveal(); burst(e.clientX, e.clientY, 18);
+        addXp(30, `Discovered ${z.short}`, e.clientX, e.clientY - 12);
+        renderMap(box);
+      }
     });
-    $$('[data-zone]', container).forEach((b) => {
-      b.addEventListener('click', (e) => {
-        if (b.classList.contains('js-z-unlock')) {
-          const z = state.radarZones.find((x) => x.id === b.dataset.zone);
-          if (z && !z.unlocked) {
-            z.unlocked = true; state.zonesUnlocked += 1;
-            A.reveal(); burstClient(e.clientX, e.clientY, 20);
-            awardXp(30, `Mapped ${z.short}`, e.clientX, e.clientY - 12);
-            renderAtlas(container);
-          }
-          return;
-        }
-        state.selectedZoneId = b.dataset.zone; A.tick(); renderAtlas(container);
-      });
-    });
-    $('.js-z-check', container)?.addEventListener('click', () => openComposer(active.name));
   }
 
-  function renderCrewDeck(container) {
+  function renderMatch(box) {
     const rem = D.matches.slice(state.matchIndex);
-    if (rem.length === 0) {
-      container.innerHTML = `
-        <div class="deck-wrap">
-          <div class="deck-empty">
-            <div>
-              <h3 style="margin:0; font-family:var(--font-serif); font-size:32px; font-weight:400;">All caught up.</h3>
-              <p style="font-size:12px; color:var(--ink-2); margin:8px 0 18px;">New verified Chennai travellers arrive tomorrow at 07:00.</p>
-              <button class="cta-solid js-replay-deck" type="button">Replay deck</button>
-            </div>
-          </div>
-        </div>
-      `;
-      $('.js-replay-deck', container).addEventListener('click', () => { state.matchIndex = 0; A.snap(); renderCrewDeck(container); });
+    if (!rem.length) {
+      box.innerHTML = `<div class="deck"><div class="deck-done"><div><h3 style="margin:0 0 8px; font-size:20px;">All caught up</h3><p style="margin:0 0 18px; font-size:13px; color:var(--ink-2)">New travellers drop tomorrow.</p><button class="pill-btn js-re" type="button">Replay</button></div></div></div>`;
+      $('.js-re', box).addEventListener('click', () => { state.matchIndex = 0; A.tick(); renderMatch(box); });
       return;
     }
-
-    container.innerHTML = `
-      <div class="deck-wrap">
-        ${rem.slice(0, 2).reverse().map((m, idx, arr) => {
-          const top = idx === arr.length - 1;
+    box.innerHTML = `
+      <div class="deck">
+        ${rem.slice(0, 2).reverse().map((m, i, arr) => {
+          const top = i === arr.length - 1;
           return `
-            <article class="crew-card ${top ? 'js-top-crew' : ''}"
-                     style="transform:translateY(${top ? 0 : 12}px) scale(${top ? 1 : 0.95}); opacity:${top ? 1 : 0.6};">
-              <div class="crew-photo" style="background-image:url('${m.image}'), ${m.fallbackGrad}"></div>
-              <div class="swipe-seal swipe-seal-join">JOIN</div>
-              <div class="swipe-seal swipe-seal-skip">SKIP</div>
-              <div class="crew-top">
-                <span class="compat-chip"><em>${m.compat}%</em> match</span>
-                <span class="compat-chip">Verified · ${esc(m.rank)}</span>
-              </div>
-              <div class="crew-info">
+            <article class="swipe-card ${top ? 'js-top' : ''}" style="transform:translateY(${top ? 0 : 10}px) scale(${top ? 1 : 0.96}); opacity:${top ? 1 : 0.55}">
+              <div class="swipe-img" style="background-image:url('${m.image}'), ${m.fallbackGrad}"></div>
+              <div class="swipe-badge sb-yes">Join</div>
+              <div class="swipe-badge sb-no">Skip</div>
+              <div class="swipe-meta">
                 <h3>${esc(m.name)}, ${m.age}</h3>
-                <div class="crew-route">${esc(m.route)}</div>
-                <p class="crew-bio">${esc(m.bio)}</p>
-                <div class="crew-tags">${m.mutual.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
+                <p>${m.compat}% match · ${esc(m.route)}</p>
               </div>
             </article>
           `;
         }).join('')}
       </div>
-      <div class="deck-actions">
-        <button class="deck-circle deck-circle-sm js-deck-undo" type="button" aria-label="Rewind">${ICONS.undo}</button>
-        <button class="deck-circle js-deck-skip" type="button" aria-label="Skip">${ICONS.x}</button>
-        <button class="deck-circle deck-circle-main js-deck-join" type="button" aria-label="Join crew">${ICONS.compass}</button>
+      <div class="deck-btns">
+        <button class="d-btn d-btn-sm js-undo" type="button" aria-label="Undo">${ICONS.undo}</button>
+        <button class="d-btn js-no" type="button" aria-label="Skip">${ICONS.x}</button>
+        <button class="d-btn d-btn-main js-yes" type="button" aria-label="Join">${ICONS.check}</button>
       </div>
     `;
-
-    const card = $('.js-top-crew', container);
-    if (card) attachSwipe(card, rem[0], container);
-    $('.js-deck-skip', container).addEventListener('click', () => flingCard(card, -1, rem[0], container));
-    $('.js-deck-join', container).addEventListener('click', () => flingCard(card, 1, rem[0], container));
-    $('.js-deck-undo', container).addEventListener('click', () => {
-      if (state.matchIndex > 0) { state.matchIndex -= 1; A.swipe(-1); showIsland('Rewound ticket'); renderCrewDeck(container); }
-    });
+    const top = $('.js-top', box);
+    if (top) attachSwipe(top, rem[0], box);
+    $('.js-no', box).addEventListener('click', () => fling(top, -1, rem[0], box));
+    $('.js-yes', box).addEventListener('click', () => fling(top, 1, rem[0], box));
+    $('.js-undo', box).addEventListener('click', () => { if (state.matchIndex > 0) { state.matchIndex--; A.swipe(-1); renderMatch(box); } });
   }
 
-  function attachSwipe(card, m, container) {
+  function attachSwipe(card, m, box) {
     let drag = false, sx = 0, dx = 0;
-    const jSeal = $('.swipe-seal-join', card);
-    const sSeal = $('.swipe-seal-skip', card);
-
-    card.addEventListener('pointerdown', (e) => {
-      A.unlock(); drag = true; sx = e.clientX; card.classList.add('dragging'); card.setPointerCapture(e.pointerId);
-    });
+    const yes = $('.sb-yes', card), no = $('.sb-no', card);
+    card.addEventListener('pointerdown', (e) => { A.unlock(); drag = true; sx = e.clientX; card.classList.add('dragging'); card.setPointerCapture(e.pointerId); });
     card.addEventListener('pointermove', (e) => {
       if (!drag) return;
       dx = e.clientX - sx;
-      card.style.transform = `translate(${dx}px, ${Math.abs(dx) * 0.05}px) rotate(${dx * 0.055}deg)`;
-      const p = Math.min(1, Math.abs(dx) / 86);
-      jSeal.style.opacity = dx > 14 ? p : 0;
-      sSeal.style.opacity = dx < -14 ? p : 0;
+      card.style.transform = `translate(${dx}px, ${Math.abs(dx) * 0.04}px) rotate(${dx * 0.05}deg)`;
+      const p = Math.min(1, Math.abs(dx) / 80);
+      yes.style.opacity = dx > 14 ? p : 0;
+      no.style.opacity = dx < -14 ? p : 0;
     });
     const end = () => {
       if (!drag) return; drag = false; card.classList.remove('dragging');
-      if (Math.abs(dx) > 84) flingCard(card, dx > 0 ? 1 : -1, m, container);
-      else { card.style.transform = ''; jSeal.style.opacity = 0; sSeal.style.opacity = 0; }
+      if (Math.abs(dx) > 80) fling(card, dx > 0 ? 1 : -1, m, box);
+      else { card.style.transform = ''; yes.style.opacity = 0; no.style.opacity = 0; }
       dx = 0;
     };
     card.addEventListener('pointerup', end);
     card.addEventListener('pointercancel', end);
   }
 
-  function flingCard(card, dir, m, container) {
+  function fling(card, dir, m, box) {
     if (!card) return;
-    card.style.transition = 'transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease';
-    card.style.transform = `translate(${dir * 420}px, 34px) rotate(${dir * 20}deg)`;
+    card.style.transition = 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease';
+    card.style.transform = `translate(${dir * 420}px, 30px) rotate(${dir * 18}deg)`;
     card.style.opacity = '0';
     A.swipe(dir);
     setTimeout(() => {
-      state.matchIndex += 1;
+      state.matchIndex++;
       if (dir > 0 && m.willMatch) openMatchModal(m);
-      else if (dir > 0) awardXp(10, `Invite sent to ${m.name}`);
-      renderCrewDeck(container);
-    }, 250);
+      else if (dir > 0) addXp(10, `Invited ${m.name}`);
+      renderMatch(box);
+    }, 230);
   }
 
-  /* ---------------- VIEW 3: TRIPS (Flighty Pass & Concierge) ---------------- */
+  /* ---------------- 3. TRIPS (Calm 1-Module Switcher) ---------------- */
   function renderTrips() {
     const root = $('#view-trips');
     const t = state.trip;
     const total = Math.max(1, t.poll.totalVotes);
-    const activeAi = t.aiPrompts.find((p) => p.id === state.aiActivePrompt);
+    const activeAi = t.aiPrompts.find((x) => x.id === state.aiPick) || t.aiPrompts[0];
 
-    root.innerHTML = `
-      ${topHeaderHtml('<em>Tr</em>ips', true)}
-
-      <div class="flight-pass">
-        <div class="eyebrow-row" style="margin:0">
-          <span class="mono-kicker">${esc(t.dates)}</span>
-          <span class="live-tag">T−${esc(t.countdown)}</span>
-        </div>
-        <div class="flight-codes">
-          <div><div class="airport-code">MAA</div><div class="airport-sub">Chennai</div></div>
-          <div class="flight-arc"><span>162 KM</span></div>
-          <div style="text-align:right"><div class="airport-code">PND</div><div class="airport-sub">Pondicherry</div></div>
-        </div>
-        <div class="flight-meta-row">
-          <div class="avatar-pile">
-            ${t.crew.map((c) => `<div style="background:${c.color}">${c.initials}</div>`).join('')}
-          </div>
-          <span class="mono-kicker">${esc(t.budget)}</span>
-        </div>
-      </div>
-
-      <section class="desk-section" style="border-top:none; padding-top:4px;">
-        <div class="desk-head"><h4>${esc(t.poll.question)}</h4><span class="mono-kicker">${t.poll.totalVotes} votes</span></div>
+    let body = '';
+    if (state.tripView === 'poll') {
+      body = `
+        <p style="margin:0 0 12px; font-size:14px; font-weight:600;">${esc(t.poll.question)}</p>
         ${t.poll.options.map((o) => {
           const pct = Math.round((o.votes / total) * 100);
           return `
-            <button class="poll-line ${t.poll.votedId === o.id ? 'voted' : ''}" data-poll="${o.id}" type="button">
-              <div class="poll-fill" style="width:${t.poll.votedId ? pct : 0}%"></div>
+            <button class="poll-item ${t.poll.votedId === o.id ? 'voted' : ''}" data-p="${o.id}" type="button">
+              <div class="poll-bg" style="width:${t.poll.votedId ? pct : 0}%"></div>
               <span>${esc(o.label)}</span>
-              <span class="poll-val">${t.poll.votedId ? pct + '%' : 'Vote'}</span>
+              <span class="poll-pct">${t.poll.votedId ? pct + '%' : ''}</span>
             </button>
           `;
         }).join('')}
-      </section>
-
-      <section class="desk-section">
-        <div class="desk-head"><h4>Split Ledger</h4><span class="mono-kicker">Balances only</span></div>
-        ${t.expenses.map((ex) => `
-          <div class="ledger-item">
-            <div>
-              <strong>${esc(ex.item)}</strong>
-              <small>${ex.settled ? 'Settled with ' + ex.to : 'You owe ' + ex.youOwe + ' to ' + ex.to}</small>
-            </div>
-            ${ex.settled
-              ? `<span class="settled-stamp">SETTLED</span>`
-              : `<button class="text-link-btn js-settle" data-exp="${ex.id}" type="button">Mark settled</button>`}
+      `;
+    } else if (state.tripView === 'split') {
+      body = t.expenses.map((ex) => `
+        <div class="split-row">
+          <div>
+            <strong>${esc(ex.item)}</strong>
+            <small>${ex.settled ? 'Settled with ' + ex.to : `${ex.youOwe} to ${ex.to}`}</small>
           </div>
-        `).join('')}
-      </section>
-
-      <section class="desk-section">
-        <div class="desk-head"><h4>Travel Guide</h4><span class="mono-kicker">AI Concierge</span></div>
-        <div class="chip-scroll" style="padding-bottom:0">
-          ${t.aiPrompts.map((p) => `<button class="clean-chip ${state.aiActivePrompt === p.id ? 'active' : ''}" data-ai="${p.id}" type="button">${esc(p.label)}</button>`).join('')}
+          ${ex.settled ? `<span class="done-tag">Settled</span>` : `<button class="pill-btn js-set" data-e="${ex.id}" type="button">Settle</button>`}
         </div>
-        ${activeAi ? `
-          <div class="guide-note">
-            ${esc(activeAi.reply)}
-            <div style="margin-top:10px;">
-              <button class="text-link-btn js-ai-add" data-ai="${activeAi.id}" type="button">Add to itinerary</button>
-            </div>
+      `).join('');
+    } else {
+      body = `
+        <div class="guide-chips">
+          ${t.aiPrompts.map((p) => `<button class="g-chip ${p.id === activeAi.id ? 'active' : ''}" data-ai="${p.id}" type="button">${esc(p.label)}</button>`).join('')}
+        </div>
+        <div class="guide-card">
+          ${esc(activeAi.reply)}
+          <div style="margin-top:14px;">
+            <button class="pill-btn js-add-ai" data-ai="${activeAi.id}" type="button">Add to plan</button>
           </div>
-        ` : ''}
-      </section>
+        </div>
+      `;
+    }
 
-      <section class="desk-section">
-        <div class="desk-head"><h4>Itinerary</h4><span class="mono-kicker">${t.itinerary.length} stops</span></div>
-        ${t.itinerary.map((it) => `
-          <div class="itin-item">
-            <span class="itin-t">${esc(it.day)} · ${esc(it.time)}</span>
-            <span>${esc(it.title)}</span>
-          </div>
-        `).join('')}
-      </section>
+    root.innerHTML = `
+      ${head('Trips', true)}
+      <div class="trip-summary">
+        <div class="trip-route-line">
+          <h2>MAA → PND</h2>
+          <span>${esc(t.countdown)}</span>
+        </div>
+        <div class="trip-sub-row">
+          <div class="mini-stack">${t.crew.map((c) => `<div>${c.initials}</div>`).join('')}</div>
+          <small>${esc(t.dates)} · ${esc(t.budget)}</small>
+        </div>
+      </div>
+
+      <div class="seg" style="--cols:3">
+        <button class="${state.tripView === 'poll' ? 'active' : ''}" data-tv="poll" type="button">Poll</button>
+        <button class="${state.tripView === 'split' ? 'active' : ''}" data-tv="split" type="button">Split</button>
+        <button class="${state.tripView === 'guide' ? 'active' : ''}" data-tv="guide" type="button">Guide</button>
+      </div>
+
+      ${body}
     `;
 
-    bindCommonTop(root);
-    $$('[data-poll]', root).forEach((b) => {
-      b.addEventListener('click', (e) => {
-        const oid = b.dataset.poll;
-        if (t.poll.votedId === oid) return;
-        if (t.poll.votedId) {
-          const prev = t.poll.options.find((x) => x.id === t.poll.votedId);
-          if (prev) prev.votes = Math.max(0, prev.votes - 1);
-          t.poll.totalVotes -= 1;
-        }
-        const opt = t.poll.options.find((x) => x.id === oid);
-        if (opt) opt.votes += 1;
-        t.poll.votedId = oid; t.poll.totalVotes += 1;
-        A.hype(); burstClient(e.clientX, e.clientY, 14);
-        unlockStamp('st-pol');
-        awardXp(10, 'Vote recorded', e.clientX, e.clientY - 12);
-        renderTrips();
-      });
-    });
-
-    $$('.js-settle', root).forEach((b) => {
-      b.addEventListener('click', (e) => {
-        const ex = t.expenses.find((x) => x.id === b.dataset.exp);
-        if (!ex || ex.settled) return;
-        ex.settled = true;
-        A.stamp(); burstClient(e.clientX, e.clientY, 14);
-        awardXp(15, 'Ledger settled', e.clientX, e.clientY - 12);
-        renderTrips();
-      });
-    });
-
+    bindHead(root);
+    $$('[data-tv]', root).forEach((b) => b.addEventListener('click', () => { state.tripView = b.dataset.tv; A.tick(); renderTrips(); }));
+    $$('[data-p]', root).forEach((b) => b.addEventListener('click', (e) => {
+      const id = b.dataset.p; if (t.poll.votedId === id) return;
+      if (t.poll.votedId) { const prev = t.poll.options.find((x) => x.id === t.poll.votedId); if (prev) prev.votes = Math.max(0, prev.votes - 1); t.poll.totalVotes--; }
+      const opt = t.poll.options.find((x) => x.id === id); if (opt) opt.votes++;
+      t.poll.votedId = id; t.poll.totalVotes++;
+      A.hype(); burst(e.clientX, e.clientY, 12); unlockStamp('st-pol');
+      addXp(10, 'Voted', e.clientX, e.clientY - 12); renderTrips();
+    }));
+    $$('.js-set', root).forEach((b) => b.addEventListener('click', (e) => {
+      const ex = t.expenses.find((x) => x.id === b.dataset.e); if (!ex) return;
+      ex.settled = true; A.stamp(); burst(e.clientX, e.clientY, 12);
+      addXp(15, 'Settled', e.clientX, e.clientY - 12); renderTrips();
+    }));
     $$('[data-ai]', root).forEach((b) => {
-      if (b.classList.contains('js-ai-add')) {
+      if (b.classList.contains('js-add-ai')) {
         b.addEventListener('click', (e) => {
-          const p = t.aiPrompts.find((x) => x.id === b.dataset.ai);
-          if (!p) return;
-          if (!t.itinerary.some((i) => i.title === p.itineraryAdd.title)) {
-            t.itinerary.push(p.itineraryAdd);
-            A.snap(); burstClient(e.clientX, e.clientY, 12);
-            awardXp(15, 'Added to itinerary', e.clientX, e.clientY - 12);
-            renderTrips();
-          } else showIsland('Already added');
+          A.snap(); burst(e.clientX, e.clientY, 10);
+          addXp(15, 'Added to trip', e.clientX, e.clientY - 12);
         });
         return;
       }
-      b.addEventListener('click', () => { state.aiActivePrompt = b.dataset.ai; A.tick(); renderTrips(); });
+      b.addEventListener('click', () => { state.aiPick = b.dataset.ai; A.tick(); renderTrips(); });
     });
   }
 
-  /* ---------------- VIEW 4: CHAT ---------------- */
+  /* ---------------- 4. CHAT ---------------- */
   function renderChat() {
     const root = $('#view-chat');
     root.innerHTML = `
-      ${topHeaderHtml('<em>Ch</em>at', false)}
-      <div class="eyebrow-row"><span class="mono-kicker">Crew &amp; Direct</span><span class="mono-kicker">${state.chats.length} threads</span></div>
+      ${head('Chat', false)}
       ${state.chats.map((c) => `
-        <button class="thread-row" data-chat="${c.id}" type="button">
-          <div class="j-avatar" style="width:42px; height:42px; background:${c.grad}; border:none;">${esc(c.initials)}</div>
-          <div class="thread-body">
-            <div class="thread-top"><strong>${esc(c.name)}</strong><span>${esc(c.time)}</span></div>
-            <div class="thread-sub">${esc(c.sub)}</div>
+        <button class="chat-row" data-c="${c.id}" type="button">
+          <div class="chat-av">${esc(c.initials)}</div>
+          <div class="chat-mid">
+            <div class="chat-mid-top"><strong>${esc(c.name)}</strong><span>${esc(c.time)}</span></div>
+            <p>${esc(c.sub)}</p>
           </div>
-          ${c.unread > 0 ? `<span class="thread-badge">${c.unread}</span>` : ''}
+          ${c.unread > 0 ? `<span class="unread-pip"></span>` : ''}
         </button>
       `).join('')}
     `;
-    bindCommonTop(root);
-    $$('[data-chat]', root).forEach((b) => {
-      b.addEventListener('click', () => { A.tick(); openChatThread(b.dataset.chat); });
-    });
+    bindHead(root);
+    $$('[data-c]', root).forEach((b) => b.addEventListener('click', () => { A.tick(); openThread(b.dataset.c); }));
   }
 
-  function openChatThread(id, autoMsg = null) {
-    const chat = state.chats.find((c) => c.id === id);
-    if (!chat) return;
-    chat.unread = 0;
-    syncTelemetry();
-
+  function openThread(id, auto = null) {
+    const c = state.chats.find((x) => x.id === id); if (!c) return;
+    c.unread = 0; syncBadge();
     const ov = $('#chatThreadOverlay');
-    const drawMsgs = () => {
-      $('.chat-msgs', ov).innerHTML = chat.messages.map((m) => {
-        if (m.voice) return `
-          <div class="msg msg-them">
-            <span class="msg-who">${esc(m.sender || '')}</span>
-            <div class="voice-note js-vn">
-              ${ICONS.play}
-              <div class="wave"><i style="height:5px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:14px"></i><i style="height:7px"></i><i style="height:11px"></i></div>
-              <span class="mono-kicker">${esc(m.dur)}</span>
-            </div>
-          </div>`;
-        if (m.pin) return `<div class="msg msg-them"><span class="msg-who">${esc(m.sender || '')} · Shared Pin</span><strong>${esc(m.pin)}</strong></div>`;
-        return `<div class="msg ${m.from === 'me' ? 'msg-me' : 'msg-them'}">${m.from === 'them' && m.sender ? `<span class="msg-who">${esc(m.sender)}</span>` : ''}${esc(m.text)}</div>`;
+    const draw = () => {
+      $('.thread-msgs', ov).innerHTML = c.messages.map((m) => {
+        if (m.voice) return `<div class="bubble b-them"><div class="voice-row js-vn">${ICONS.play}<div class="wave"><i style="height:5px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:13px"></i><i style="height:7px"></i></div><span style="font-size:11px; color:var(--ink-2)">${esc(m.dur)}</span></div></div>`;
+        if (m.pin) return `<div class="bubble b-them"><strong>${esc(m.pin)}</strong></div>`;
+        return `<div class="bubble ${m.from === 'me' ? 'b-me' : 'b-them'}">${esc(m.text)}</div>`;
       }).join('');
-      const box = $('.chat-msgs', ov);
-      box.scrollTop = box.scrollHeight;
-      $$('.js-vn', ov).forEach((v) => v.addEventListener('click', () => { v.classList.toggle('playing'); A.tick(); setTimeout(() => v.classList.remove('playing'), 2200); }));
+      const el = $('.thread-msgs', ov); el.scrollTop = el.scrollHeight;
+      $$('.js-vn', ov).forEach((v) => v.addEventListener('click', () => { v.classList.toggle('playing'); A.tick(); setTimeout(() => v.classList.remove('playing'), 2000); }));
     };
-
     ov.innerHTML = `
-      <div class="chat-head">
-        <button class="icon-close js-close-th" type="button">${ICONS.back}</button>
-        <div class="j-avatar" style="width:34px; height:34px; background:${chat.grad}; border:none;">${esc(chat.initials)}</div>
-        <div><strong style="font-size:13.5px">${esc(chat.name)}</strong><div class="mono-kicker">${chat.group ? '4 verified members' : 'Active now'}</div></div>
+      <div class="thread-head">
+        <button class="circle-btn js-cl" type="button">${ICONS.back}</button>
+        <strong style="font-size:15px">${esc(c.name)}</strong>
       </div>
-      <div class="chat-msgs"></div>
-      <div class="chat-input-bar">
-        <input id="cInp" type="text" placeholder="Write a message…" />
-        <button class="compose-fab" id="cSend" type="button" style="width:38px; height:38px;">${ICONS.up}</button>
+      <div class="thread-msgs"></div>
+      <div class="composer-bar">
+        <input id="tIn" type="text" placeholder="Message" />
+        <button class="circle-btn circle-btn-solid" id="tSend" type="button">${ICONS.up}</button>
       </div>
     `;
-    ov.classList.remove('hidden');
-    drawMsgs();
-
-    const send = (text) => {
-      const clean = text.trim(); if (!clean) return;
-      chat.messages.push({ from: 'me', text: clean });
-      chat.sub = `You: ${clean}`; chat.time = 'now';
-      A.snap(); drawMsgs(); awardXp(5, 'Message sent');
+    ov.classList.remove('hidden'); draw();
+    const send = (txt) => {
+      const v = txt.trim(); if (!v) return;
+      c.messages.push({ from: 'me', text: v }); c.sub = v; c.time = 'now';
+      A.snap(); draw();
       setTimeout(() => {
-        const rep = chat.replies[Math.floor(Math.random() * chat.replies.length)] || 'See you out there.';
-        chat.messages.push({ from: 'them', sender: chat.name.split(' ')[0], text: rep });
-        chat.sub = rep; drawMsgs(); A.tick();
-      }, 900);
+        const rep = c.replies[Math.floor(Math.random() * c.replies.length)] || 'Sounds good!';
+        c.messages.push({ from: 'them', text: rep }); c.sub = rep; draw(); A.tick();
+      }, 850);
     };
-
-    $('.js-close-th', ov).addEventListener('click', () => { ov.classList.add('hidden'); renderChat(); });
-    $('#cSend', ov).addEventListener('click', () => { const i = $('#cInp', ov); send(i.value); i.value = ''; });
-    $('#cInp', ov).addEventListener('keydown', (e) => { if (e.key === 'Enter') { send(e.target.value); e.target.value = ''; } });
-    if (autoMsg) send(autoMsg);
+    $('.js-cl', ov).addEventListener('click', () => { ov.classList.add('hidden'); renderChat(); });
+    $('#tSend', ov).addEventListener('click', () => { const i = $('#tIn', ov); send(i.value); i.value = ''; });
+    $('#tIn', ov).addEventListener('keydown', (e) => { if (e.key === 'Enter') { send(e.target.value); e.target.value = ''; } });
+    if (auto) send(auto);
   }
 
-  /* ---------------- VIEW 5: PASSPORT ---------------- */
+  /* ---------------- 5. PASSPORT (Minimal Profile) ---------------- */
   function renderProfile() {
     const root = $('#view-profile');
-    const r = currentRank();
-    const circ = 2 * Math.PI * 30;
+    const r = rank();
+    const unlocked = state.stamps.filter((s) => s.unlocked).length;
+    const circ = 2 * Math.PI * 39;
     const off = circ * (1 - xpPct() / 100);
-    const unlockedCount = state.stamps.filter((s) => s.unlocked).length;
 
     root.innerHTML = `
-      ${topHeaderHtml('<em>Pass</em>port', false)}
-
-      <div class="passport-cover" id="passportCard">
-        <div class="passport-foil"></div>
-        <div class="p-head">
-          <span class="mono-kicker" style="color:rgba(245,240,232,0.58)">YouVGo · India Booklet</span>
-          <span class="p-verified">DigiLocker Verified</span>
+      ${head('Passport', false)}
+      <div class="profile-hero">
+        <div class="xp-ring">
+          <svg viewBox="0 0 88 88">
+            <circle cx="44" cy="44" r="39" fill="none" stroke="var(--line)" stroke-width="4"/>
+            <circle cx="44" cy="44" r="39" fill="none" stroke="var(--accent)" stroke-width="4"
+                    stroke-dasharray="${circ}" stroke-dashoffset="${off}" stroke-linecap="round"/>
+          </svg>
+          <div class="xp-ring-in">${esc(D.user.avatarInitials)}</div>
         </div>
-        <div class="p-main">
-          <div class="xp-arc-wrap">
-            <svg viewBox="0 0 68 68">
-              <circle cx="34" cy="34" r="30" fill="none" stroke="rgba(245,240,232,0.12)" stroke-width="3.2"/>
-              <circle cx="34" cy="34" r="30" fill="none" stroke="#D6B267" stroke-width="3.2"
-                      stroke-dasharray="${circ}" stroke-dashoffset="${off}" stroke-linecap="round"/>
-            </svg>
-            <div class="xp-arc-core">${esc(D.user.avatarInitials[0])}</div>
-          </div>
-          <div class="p-id">
-            <h3>${esc(D.user.name)}</h3>
-            <p>${esc(D.user.handle)} · ${esc(D.user.city)}</p>
-            <span class="p-rank">Level ${r.level} · ${esc(r.title)}</span>
-          </div>
-        </div>
-        <div class="p-stats">
-          <div><strong>${state.xp}</strong><span>EXPLORER XP</span></div>
-          <div><strong>${unlockedCount}/${state.stamps.length}</strong><span>INK STAMPS</span></div>
-          <div><strong>${state.zonesUnlocked}/${D.user.totalZones}</strong><span>COAST ZONES</span></div>
-        </div>
+        <h2>${esc(D.user.name)}</h2>
+        <p>Level ${r.level} · ${esc(r.title)}</p>
+        <span class="v-pill">Verified Traveller</span>
       </div>
 
-      <div class="eyebrow-row">
-        <span class="mono-kicker">Stamp Collection</span>
-        <span class="mono-kicker">${unlockedCount} of ${state.stamps.length}</span>
+      <div class="stat-trio">
+        <div><strong>${state.xp}</strong><span>XP</span></div>
+        <div><strong>${unlocked}</strong><span>Stamps</span></div>
+        <div><strong>${state.zonesUnlocked}</strong><span>Zones</span></div>
       </div>
 
-      <div class="ink-stamp-grid">
-        ${state.stamps.map((s, i) => `
-          <div class="ink-stamp ${i % 3 === 1 ? 'shape-rect' : ''} ${s.unlocked ? 'unlocked' : ''}"
-               style="--st-c:${i % 2 === 0 ? 'var(--jade)' : 'var(--brass)'}; --st-rot:${(i % 3 - 1) * 4}deg">
-            <span class="st-code">${s.unlocked ? esc(s.code) : 'OPEN'}</span>
-            <strong>${esc(s.title.split(' ').slice(0, 2).join(' '))}</strong>
-            <small>${esc(s.sub)}</small>
+      <h4 class="stamp-sec-title">Stamps</h4>
+      <div class="stamp-grid">
+        ${state.stamps.map((s) => `
+          <div class="st-item ${s.unlocked ? 'on' : ''}">
+            <div class="st-disc">${s.unlocked ? esc(s.code.split('-')[0]) : '—'}</div>
+            <span>${esc(s.title.split(' ')[0])}</span>
           </div>
         `).join('')}
       </div>
-      <p class="mono-kicker" style="text-align:center; margin-top:16px; opacity:0.8">
-        Verified identity, positive reviews &amp; stamps — no public safety scores.
-      </p>
     `;
-
-    bindCommonTop(root);
-    const card = $('#passportCard', root);
-    card.addEventListener('pointermove', (e) => {
-      const cr = card.getBoundingClientRect();
-      const px = (e.clientX - cr.left) / cr.width - 0.5;
-      const py = (e.clientY - cr.top) / cr.height - 0.5;
-      card.style.transform = `perspective(650px) rotateY(${px * 10}deg) rotateX(${-py * 8}deg)`;
-      card.style.setProperty('--foil-x', `${px * 76}%`);
-    });
-    card.addEventListener('pointerleave', () => { card.style.transform = ''; card.style.setProperty('--foil-x', '-20%'); });
+    bindHead(root);
   }
 
   /* ---------------- Overlays ---------------- */
-  function openDeparture(depId) {
-    const d = state.departures.find((x) => x.id === depId); if (!d) return;
+  function openStory(id) {
+    const d = state.departures.find((x) => x.id === id); if (!d) return;
     const ov = $('#storyOverlay');
     ov.innerHTML = `
-      <div class="story-full" style="background-image:url('${d.image}'), ${d.fallbackGrad}">
+      <div class="story-view" style="background-image:url('${d.image}'), ${d.fallbackGrad}">
         <div>
-          <div class="story-bar"><i></i></div>
+          <div class="story-line"><i></i></div>
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <div>
-              <strong style="font-size:14px">${esc(d.host)}</strong>
-              <div class="mono-kicker" style="color:rgba(245,240,232,0.75)">${esc(d.code)} · ${esc(d.sub)}</div>
-            </div>
-            <button class="icon-close js-cl" type="button" style="color:#fff; border-color:rgba(255,255,255,0.28);">${ICONS.x}</button>
+            <strong>${esc(d.host)}</strong>
+            <button class="circle-btn js-cl" type="button" style="background:rgba(0,0,0,0.4); color:#fff; border-color:transparent">${ICONS.x}</button>
           </div>
         </div>
         <div>
-          <h2 style="margin:0 0 8px; font-family:var(--font-serif); font-weight:400; font-size:36px; line-height:1;">${esc(d.label)}</h2>
-          <p style="margin:0 0 18px; font-size:13px; line-height:1.5; color:rgba(245,240,232,0.88);">${esc(d.note)}</p>
-          <button class="cta-solid js-req" type="button" style="background:#f5f0e8; color:#111110;">Request a seat (+15 XP)</button>
+          <h2 style="margin:0 0 6px; font-size:28px; letter-spacing:-0.03em">${esc(d.label)}</h2>
+          <p style="margin:0 0 18px; font-size:13.5px; opacity:0.86">${esc(d.note)}</p>
+          <button class="cta js-req" type="button" style="background:#fff; color:#111">Request seat</button>
         </div>
       </div>
     `;
     ov.classList.remove('hidden');
     $('.js-cl', ov).addEventListener('click', () => ov.classList.add('hidden'));
-    $('.js-req', ov).addEventListener('click', (e) => {
-      A.hype(); burstClient(e.clientX, e.clientY, 20);
-      awardXp(15, `Seat requested: ${d.code}`);
-      ov.classList.add('hidden');
-    });
+    $('.js-req', ov).addEventListener('click', (e) => { A.hype(); burst(e.clientX, e.clientY, 16); addXp(15, 'Seat requested'); ov.classList.add('hidden'); });
   }
 
   function openMatchModal(m) {
     const ov = $('#matchOverlay');
     ov.classList.add('overlay-center');
     ov.innerHTML = `
-      <div class="match-wrap">
-        <span class="mono-kicker" style="color:var(--jade)">Boarding Match · ${m.compat}% aligned</span>
-        <h2>Paths crossed.</h2>
-        <div class="stub-pair">
-          <div class="pass-stub pass-stub-l">
-            <div class="stub-img" style="background:linear-gradient(135deg,#28BFA9,#D6B267)">${D.user.avatarInitials[0]}</div>
-            <strong>You</strong>
-            <small>MAA · VERIFIED</small>
-          </div>
-          <div class="pass-stub pass-stub-r">
-            <div class="stub-img" style="background-image:url('${m.image}'), ${m.fallbackGrad}"></div>
-            <strong>${esc(m.name)}</strong>
-            <small>${esc(m.rank.toUpperCase())}</small>
-          </div>
+      <div class="match-box">
+        <div class="match-avatars">
+          <div class="m-av">${D.user.avatarInitials}</div>
+          <div class="m-av" style="background-image:url('${m.image}'), ${m.fallbackGrad}"></div>
         </div>
-        <span class="mono-kicker" style="color:rgba(245,240,232,0.6)">Start with a note</span>
-        <div class="ice-stack">
-          ${m.icebreakers.map((ic) => `<button class="ice-row" data-ice="${esc(ic)}" type="button">${esc(ic)}</button>`).join('')}
-        </div>
-        <button class="cta-ghost js-cl" type="button" style="color:rgba(245,240,232,0.8); border-color:rgba(245,240,232,0.2);">Continue exploring</button>
+        <h3>It’s a match</h3>
+        <p>You and ${esc(m.name)} share ${esc(m.route)}</p>
+        ${m.icebreakers.slice(0, 2).map((ic) => `<button class="ice-btn" data-ice="${esc(ic)}" type="button">${esc(ic)}</button>`).join('')}
+        <button class="plain-act js-cl" type="button" style="margin:8px auto 0; font-size:13px;">Keep swiping</button>
       </div>
     `;
     ov.classList.remove('hidden');
-    A.match();
-    const sr = $('#phoneScreen').getBoundingClientRect();
-    burstLocal(sr.width / 2, sr.height * 0.42, 32);
-    unlockStamp('st-mat');
-    awardXp(75, `Matched with ${m.name}`);
-
-    const chatId = `c-match-${m.id}`;
-    if (!state.chats.some((c) => c.id === chatId)) {
-      state.chats.unshift({
-        id: chatId, name: m.name, sub: `Matched · ${m.route}`, time: 'now', unread: 1,
-        initials: m.initials, grad: m.fallbackGrad, group: false,
-        messages: [{ from: 'them', sender: m.name, text: `Hey — glad we matched for ${m.route}.` }],
-        replies: ['That sounds ideal. Let’s pin a meetup time.', 'Count me in for this weekend.'],
-      });
-      syncTelemetry();
+    A.match(); unlockStamp('st-mat'); addXp(75, `Matched ${m.name}`);
+    const cid = `c-match-${m.id}`;
+    if (!state.chats.some((c) => c.id === cid)) {
+      state.chats.unshift({ id: cid, name: m.name, sub: `Matched · ${m.route}`, time: 'now', unread: 1, initials: m.initials, group: false, messages: [{ from: 'them', text: `Hey! Down for ${m.route}?` }], replies: ['Count me in!'] });
+      syncBadge();
     }
     $('.js-cl', ov).addEventListener('click', () => ov.classList.add('hidden'));
-    $$('[data-ice]', ov).forEach((b) => {
-      b.addEventListener('click', () => { ov.classList.add('hidden'); switchTab('chat'); openChatThread(chatId, b.dataset.ice); });
-    });
+    $$('[data-ice]', ov).forEach((b) => b.addEventListener('click', () => { ov.classList.add('hidden'); switchTab('chat'); openThread(cid, b.dataset.ice); }));
   }
 
-  function openComposer(preset = 'Mahabalipuram Sunrise') {
+  function openComposer(preset = 'Mahabalipuram') {
     const ov = $('#composerOverlay');
-    const spots = ['Mahabalipuram Sunrise', 'Besant Nagar Dusk', 'Pulicat Lagoon', 'Pondy White Town'];
-    let spot = spots.includes(preset) ? preset : spots[0];
+    const spots = ['Mahabalipuram', 'Besant Nagar', 'Pulicat', 'Pondicherry'];
+    let spot = spots.find((s) => preset.includes(s)) || spots[0];
     let mode = 'solo';
 
     ov.classList.remove('overlay-center');
     ov.innerHTML = `
       <div class="sheet">
-        <div class="sheet-grab"></div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-          <h3 style="margin:0; font-family:var(--font-serif); font-weight:400; font-size:28px;">Stamp a Check-In</h3>
-          <button class="icon-close js-cl" type="button">${ICONS.x}</button>
+        <div class="grab"></div>
+        <div class="sheet-head"><h3>Check in</h3><button class="circle-btn js-cl" type="button">${ICONS.x}</button></div>
+        <div class="guide-chips">
+          ${spots.map((s) => `<button class="g-chip ${s === spot ? 'active' : ''}" data-sp="${s}" type="button">${s}</button>`).join('')}
         </div>
-        <span class="mono-kicker">Location</span>
-        <div class="chip-scroll" style="margin-top:7px;">
-          ${spots.map((s) => `<button class="clean-chip ${s === spot ? 'active' : ''}" data-spot="${s}" type="button">${s}</button>`).join('')}
+        <div class="seg" style="--cols:2; margin-top:4px; margin-bottom:0;">
+          <button class="active" data-cm="solo" type="button">Solo</button>
+          <button data-cm="group" type="button">Group</button>
         </div>
-        <span class="mono-kicker">Style</span>
-        <div style="display:flex; gap:8px; margin:7px 0 14px;">
-          <button class="clean-chip active" data-cm="solo" type="button" style="flex:1; padding:9px;">Solo</button>
-          <button class="clean-chip" data-cm="group" type="button" style="flex:1; padding:9px;">Group</button>
-        </div>
-        <span class="mono-kicker">Field Note</span>
-        <textarea class="compose-box" id="cNote" style="margin-top:7px;">First light over the sea before the road woke up. Pinning this pull-off for the next dawn crew.</textarea>
-        <div style="margin-top:16px;"><button class="cta-solid" id="cSubmit" type="button">Post &amp; Stamp Passport (+40 XP)</button></div>
+        <textarea class="field-ta" id="cNote" placeholder="Short note…">Early coastal light before the city woke up.</textarea>
+        <button class="cta" id="cGo" type="button">Post &amp; Stamp</button>
       </div>
     `;
     ov.classList.remove('hidden');
     $('.js-cl', ov).addEventListener('click', () => ov.classList.add('hidden'));
-    $$('[data-spot]', ov).forEach((b) => b.addEventListener('click', () => {
-      spot = b.dataset.spot; $$('[data-spot]', ov).forEach((x) => x.classList.toggle('active', x === b)); A.tick();
-    }));
-    $$('[data-cm]', ov).forEach((b) => b.addEventListener('click', () => {
-      mode = b.dataset.cm; $$('[data-cm]', ov).forEach((x) => x.classList.toggle('active', x === b)); A.tick();
-    }));
-    $('#cSubmit', ov).addEventListener('click', () => {
-      const note = $('#cNote', ov).value.trim() || 'Checked in live with YouVGo.';
-      const tag = spot.split(' ')[0].toUpperCase().slice(0, 6);
+    $$('[data-sp]', ov).forEach((b) => b.addEventListener('click', () => { spot = b.dataset.sp; $$('[data-sp]', ov).forEach((x) => x.classList.toggle('active', x === b)); A.tick(); }));
+    $$('[data-cm]', ov).forEach((b) => b.addEventListener('click', () => { mode = b.dataset.cm; $$('[data-cm]', ov).forEach((x) => x.classList.toggle('active', x === b)); A.tick(); }));
+    $('#cGo', ov).addEventListener('click', () => {
       state.posts.unshift({
-        id: 'p-' + Date.now(), mode, author: D.user.name, handle: D.user.handle,
-        initials: D.user.avatarInitials, avatarGrad: 'linear-gradient(135deg,#28BFA9,#D6B267)',
-        verified: true, rank: currentRank().title, route: `MAA → ${tag}`, distance: 'LIVE',
-        coords: '12.97° N · 80.25° E', timeAgo: 'just now', weather: '28°C · Clear',
-        caption: note, tags: ['#StampedLive'],
-        image: spot.includes('Pondy') ? './assets/post_pondy.jpg' : spot.includes('Pulicat') ? './assets/mystery_pulicat.jpg' : spot.includes('Besant') ? './assets/post_cafe.jpg' : './assets/post_ecr.jpg',
-        fallbackGrad: 'linear-gradient(135deg,#1b2421,#3a3026)',
+        id: 'p-' + Date.now(), mode, author: D.user.name, route: `MAA → ${spot}`, distance: 'Now',
+        caption: $('#cNote', ov).value.trim() || 'Checked in live.',
+        image: spot === 'Pondicherry' ? './assets/post_pondy.jpg' : spot === 'Pulicat' ? './assets/mystery_pulicat.jpg' : spot === 'Besant Nagar' ? './assets/post_cafe.jpg' : './assets/post_ecr.jpg',
+        fallbackGrad: 'linear-gradient(135deg,#18181b,#27272a)',
         hypes: 1, hyped: true, overhyped: false, saved: false, stampCount: 1, comments: [],
       });
       ov.classList.add('hidden');
-      const got = unlockStamp('st-chk');
-      triggerStampSlam('Checked In', `${tag} · LIVE`, got ? '+40 XP · New stamp inked' : '+40 XP · Added to Journal');
-      awardXp(40, `Stamped ${tag}`);
-      state.mode = 'all';
-      switchTab('home');
-      $('#appScroll').scrollTop = 0;
+      unlockStamp('st-chk');
+      stampFeedback('Checked In', spot);
+      addXp(40, `Stamped ${spot}`);
+      state.mode = 'all'; switchTab('home');
     });
   }
 
-  function openComments(postId) {
-    const post = state.posts.find((p) => p.id === postId); if (!post) return;
+  function openComments(id) {
+    const p = state.posts.find((x) => x.id === id); if (!p) return;
     const ov = $('#commentsOverlay');
     ov.classList.remove('overlay-center');
     const draw = () => {
       ov.innerHTML = `
         <div class="sheet">
-          <div class="sheet-grab"></div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-            <h3 style="margin:0; font-family:var(--font-serif); font-weight:400; font-size:26px;">Field Notes (${post.comments.length})</h3>
-            <button class="icon-close js-cl" type="button">${ICONS.x}</button>
+          <div class="grab"></div>
+          <div class="sheet-head"><h3>Notes</h3><button class="circle-btn js-cl" type="button">${ICONS.x}</button></div>
+          <div style="margin-bottom:14px;">
+            ${p.comments.length ? p.comments.map((c) => `<div style="padding:10px 0; border-bottom:1px solid var(--line); font-size:13px;"><strong>${esc(c.author)}</strong> <span style="color:var(--ink-2)">${esc(c.text)}</span></div>`).join('') : `<p style="font-size:13px; color:var(--ink-2)">No notes yet.</p>`}
           </div>
-          <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;">
-            ${post.comments.length === 0 ? `<p class="mono-kicker">No notes yet. Add the first route tip.</p>` : ''}
-            ${post.comments.map((c) => `
-              <div style="padding:10px 0; border-bottom:1px solid var(--hairline);">
-                <strong style="font-size:12px">${esc(c.author)}</strong>
-                <span class="mono-kicker" style="margin-left:6px">${esc(c.time)}</span>
-                <div style="font-size:12.5px; margin-top:2px; color:var(--ink-2)">${esc(c.text)}</div>
-              </div>`).join('')}
-          </div>
-          <div class="chat-input-bar" style="border-top:none; padding-top:0">
-            <input id="cmIn" type="text" placeholder="Add a route note…" />
-            <button class="compose-fab" id="cmGo" type="button" style="width:38px; height:38px;">${ICONS.up}</button>
+          <div class="composer-bar" style="border-top:none; padding-top:0">
+            <input id="cmIn" type="text" placeholder="Add a note…" />
+            <button class="circle-btn circle-btn-solid" id="cmGo" type="button">${ICONS.up}</button>
           </div>
         </div>
       `;
       $('.js-cl', ov).addEventListener('click', () => ov.classList.add('hidden'));
       $('#cmGo', ov).addEventListener('click', () => {
-        const val = $('#cmIn', ov).value.trim(); if (!val) return;
-        post.comments.push({ author: 'You', text: val, time: 'now' });
-        A.snap(); awardXp(5, 'Added field note'); draw(); renderHome();
+        const v = $('#cmIn', ov).value.trim(); if (!v) return;
+        p.comments.push({ author: 'You', text: v, time: 'now' });
+        A.snap(); draw(); renderHome();
       });
     };
-    draw();
-    ov.classList.remove('hidden');
+    draw(); ov.classList.remove('hidden');
   }
 
-  /* ---------------- Calm Isolated SOS Utility ---------------- */
   function openSos() {
     A.sos();
     const ov = $('#sosOverlay');
     ov.classList.remove('overlay-center');
     const draw = () => {
       ov.innerHTML = `
-        <div class="sheet sos-panel">
-          <div class="sheet-grab" style="background:rgba(255,255,255,0.2)"></div>
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
-            <div>
-              <span class="mono-kicker" style="color:#ff7b78">Safety Center · Always Available</span>
-              <h3 style="margin:3px 0 0; font-family:var(--font-serif); font-weight:400; font-size:30px; color:#fff;">Emergency &amp; Live Share</h3>
-            </div>
-            <button class="icon-close js-cl" type="button" style="color:#fff; border-color:rgba(255,255,255,0.2);">${ICONS.x}</button>
-          </div>
-          <p style="font-size:12px; color:rgba(245,240,232,0.72); line-height:1.5; margin:0 0 16px;">
-            Red is reserved strictly for safety. Zero gamification, zero XP, zero pop-ups. SOS stays accessible even during maintenance or offline mode.
-          </p>
+        <div class="sheet">
+          <div class="grab"></div>
+          <div class="sheet-head"><h3>Safety</h3><button class="circle-btn js-cl" type="button">${ICONS.x}</button></div>
           <button class="sos-hold ${state.sosTriggered ? 'active' : ''}" id="sHold" type="button">
-            <div class="sos-hold-bar" id="sBar"></div>
-            <span>${state.sosTriggered ? 'SOS PREVIEW ACTIVE — TAP TO RESET' : 'HOLD 1.1s TO PREVIEW SOS ALERT'}</span>
+            <div class="sos-fill" id="sFill"></div>
+            <span>${state.sosTriggered ? 'Alert preview active · Tap to reset' : 'Hold to preview SOS'}</span>
           </button>
-          <div style="margin-top:10px;">
-            <div class="sos-line">
-              <div><strong>Live Location Share</strong><div class="mono-kicker" style="color:rgba(245,240,232,0.52)">${state.sosSharing ? 'Active · 2 trusted contacts' : 'Opt-in · encrypted trail'}</div></div>
-              <button class="sos-switch ${state.sosSharing ? 'on' : ''}" id="sShare" type="button"><i></i></button>
-            </div>
-            <div class="sos-line">
-              <div><strong>Safety Check-in Timer</strong><div class="mono-kicker" style="color:rgba(245,240,232,0.52)">${state.sosTimer ? 'Alert at 21:30 if silent' : 'Off · recommended for solo rides'}</div></div>
-              <button class="sos-switch ${state.sosTimer ? 'on' : ''}" id="sTimer" type="button"><i></i></button>
-            </div>
-            <div class="sos-line" style="border-bottom:none">
-              <div><strong>National Emergency</strong><div class="mono-kicker" style="color:rgba(245,240,232,0.52)">Direct dial ready</div></div>
-              <span class="mono-kicker" style="color:#ff7b78; font-size:13px;">112</span>
-            </div>
-          </div>
+          <div class="sos-row"><span>Live location share</span><button class="sw ${state.sosSharing ? 'on' : ''}" id="sSh" type="button"><i></i></button></div>
+          <div class="sos-row"><span>Check-in timer</span><button class="sw ${state.sosTimer ? 'on' : ''}" id="sTm" type="button"><i></i></button></div>
+          <div class="sos-row" style="border-bottom:none"><span>Emergency hotline</span><strong style="color:var(--sos)">112</strong></div>
         </div>
       `;
       $('.js-cl', ov).addEventListener('click', () => ov.classList.add('hidden'));
-      $('#sShare', ov).addEventListener('click', () => { state.sosSharing = !state.sosSharing; A.tick(); draw(); });
-      $('#sTimer', ov).addEventListener('click', () => { state.sosTimer = !state.sosTimer; A.tick(); draw(); });
-      const hb = $('#sHold', ov), bar = $('#sBar', ov);
+      $('#sSh', ov).addEventListener('click', () => { state.sosSharing = !state.sosSharing; A.tick(); draw(); });
+      $('#sTm', ov).addEventListener('click', () => { state.sosTimer = !state.sosTimer; A.tick(); draw(); });
+      const hb = $('#sHold', ov), fl = $('#sFill', ov);
       let raf = null, t0 = 0;
-      const stop = () => { if (raf) cancelAnimationFrame(raf); raf = null; bar.style.width = '0%'; };
+      const stop = () => { if (raf) cancelAnimationFrame(raf); raf = null; fl.style.width = '0%'; };
       hb.addEventListener('pointerdown', (e) => {
         e.preventDefault();
         if (state.sosTriggered) { state.sosTriggered = false; draw(); return; }
         t0 = performance.now();
         const step = () => {
-          const p = Math.min(1, (performance.now() - t0) / 1100);
-          bar.style.width = `${p * 100}%`;
-          if (p >= 1) { state.sosTriggered = true; A.sos(); logActivity('Safety SOS preview triggered'); draw(); return; }
+          const pct = Math.min(1, (performance.now() - t0) / 1000);
+          fl.style.width = `${pct * 100}%`;
+          if (pct >= 1) { state.sosTriggered = true; A.sos(); draw(); return; }
           raf = requestAnimationFrame(step);
         };
         raf = requestAnimationFrame(step);
@@ -1324,22 +911,15 @@
       hb.addEventListener('pointerup', stop);
       hb.addEventListener('pointerleave', stop);
     };
-    draw();
-    ov.classList.remove('hidden');
+    draw(); ov.classList.remove('hidden');
   }
 
   /* ---------------- Navigation & Boot ---------------- */
-  function bindCommonTop(root) {
-    $('.js-lvl-btn', root)?.addEventListener('click', () => switchTab('profile'));
-    $('.js-open-composer', root)?.addEventListener('click', () => { A.snap(); openComposer(); });
-    $('.js-open-sos', root)?.addEventListener('click', () => openSos());
-  }
-
   function switchTab(name) {
     state.tab = name;
-    $('#dockIndicator').style.transform = `translateX(${tabOrder.indexOf(name) * 100}%)`;
-    $$('.dock-btn').forEach((b) => b.classList.toggle('active', b.dataset.nav === name));
-    $$('.tab-view').forEach((v) => v.classList.toggle('active', v.dataset.tab === name));
+    $('#dockIndicator').style.transform = `translateX(${order.indexOf(name) * 100}%)`;
+    $$('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.nav === name));
+    $$('.view').forEach((v) => v.classList.toggle('active', v.dataset.tab === name));
     $('#appScroll').scrollTop = 0;
     if (name === 'home') renderHome();
     if (name === 'explore') renderExplore();
@@ -1355,14 +935,22 @@
     };
     tick(); setInterval(tick, 30000);
 
-    $$('.dock-btn').forEach((b) => b.addEventListener('click', () => { A.unlock(); A.tick(); switchTab(b.dataset.nav); }));
+    $$('.tab-btn').forEach((b) => b.addEventListener('click', () => { A.unlock(); A.tick(); switchTab(b.dataset.nav); }));
+    $$('[data-jump]').forEach((b) => b.addEventListener('click', () => {
+      A.unlock(); A.tick();
+      const j = b.dataset.jump;
+      if (j === 'drop') openDailyDrop();
+      if (j === 'match') { state.exploreView = 'match'; switchTab('explore'); }
+      if (j === 'checkin') openComposer();
+      if (j === 'passport') switchTab('profile');
+    }));
 
     $('#themeToggleBtn').addEventListener('click', () => {
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', state.theme);
-      $('#themeToggleLabel').textContent = state.theme === 'dark' ? 'Archival Linen' : 'Night Film';
+      $('#iconSun').classList.toggle('hidden', state.theme === 'light');
+      $('#iconMoon').classList.toggle('hidden', state.theme === 'dark');
       A.tick();
-      logActivity(`Palette: ${state.theme === 'dark' ? 'Night Film' : 'Archival Linen'}`);
     });
 
     $('#soundToggleBtn').addEventListener('click', () => {
@@ -1373,27 +961,13 @@
       if (on) A.tick();
     });
 
-    $$('.chapter-btn').forEach((b) => b.addEventListener('click', () => {
-      A.unlock(); A.tick();
-      const j = b.dataset.jump;
-      if (j === 'mystery') {
-        state.mysteryRevealed = false; switchTab('home');
-        setTimeout(() => $('#mysteryCard')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
-      } else if (j === 'match') { state.exploreView = 'match'; switchTab('explore'); }
-      else if (j === 'checkin') openComposer();
-      else if (j === 'radar') { state.exploreView = 'radar'; switchTab('explore'); }
-      else if (j === 'trips') switchTab('trips');
-      else if (j === 'passport') switchTab('profile');
-      else if (j === 'sos') openSos();
-    }));
-
-    ['#composerOverlay', '#commentsOverlay', '#sosOverlay', '#storyOverlay', '#matchOverlay'].forEach((id) => {
+    ['#dropOverlay', '#storyOverlay', '#matchOverlay', '#composerOverlay', '#commentsOverlay', '#sosOverlay'].forEach((id) => {
       $(id).addEventListener('click', (e) => { if (e.target.id === id.slice(1)) $(id).classList.add('hidden'); });
     });
 
     window.addEventListener('resize', sizeFx);
     sizeFx();
-    syncTelemetry();
+    syncBadge();
     switchTab('home');
   }
 
