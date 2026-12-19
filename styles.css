@@ -1989,16 +1989,12 @@ html[data-theme="dark"] .seg-thumb {
 .view.active > *:nth-child(5) { animation-delay: 140ms; }
 .view.active > *:nth-child(6) { animation-delay: 175ms; }
 
-/* Animated living ring around live departures */
+/* Subtle breathing live dot around departures (clean static gradient ring) */
 .dep-ring.live {
-  background: conic-gradient(from 0deg, var(--accent), var(--pop), var(--accent));
-  animation: ringSpin 6s linear infinite;
-}
-.dep-ring.live .dep-pic {
-  animation: ringSpinRev 6s linear infinite;
+  background: linear-gradient(135deg, var(--accent), var(--pop));
 }
 .dep-ring.live .dep-live-badge {
-  animation: ringSpinRev 6s linear infinite;
+  animation: pulseSoft 2s infinite ease-in-out;
 }
 
 /* Playful hover wobble on Secret Spot strip */
@@ -2050,8 +2046,6 @@ html[data-theme="dark"] .seg-thumb {
   from { opacity: 0; transform: translateY(12px) scale(0.985); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
-@keyframes ringSpin { to { transform: rotate(360deg); } }
-@keyframes ringSpinRev { to { transform: rotate(-360deg); } }
 @keyframes wiggle {
   0%, 100% { transform: rotate(0deg); }
   25% { transform: rotate(-10deg) scale(1.08); }
