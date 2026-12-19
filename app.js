@@ -21,7 +21,63 @@
     search: `<svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
   };
 
-  const STAMP_WORDS = ['OH YES!', 'SO GOOD', 'STAMPED', 'ON MY WAY', 'ICONIC'];
+  const SOLO_STICKERS = ['MAIN CHARACTER', 'PURE PEACE', 'NEED THIS PIN', 'QUIET GOLD'];
+  const GROUP_STICKERS = ['SQUAD GOALS', 'FULL TANK', 'TEXTING THE GC', 'SHOTGUN!'];
+  const OVERCHARGE_LINES = ['Fuelled!', 'Instant classic', 'Hall of fame', 'That one hit'];
+  const SAVE_LINES = ['Tucked into your escape list', 'Future-you says thanks', 'Locked for the weekend'];
+  const SHARE_LINES = ['Sent with group-chat energy', 'Link armed & ready', 'Drop it in the GC'];
+  const INSPIRE_LINES = [
+    'Left the laptop in Chennai. Zero regrets.',
+    'Found a road with more palms than cars.',
+    'Chai tastes 40% better 60 km from home.',
+    'Came for sunrise, stayed for the silence.',
+    'No itinerary beat every spreadsheet I made.',
+  ];
+  const STAMP_MEMORIES = {
+    'st-ecr': '05:10 AM. Zero cars on ECR.',
+    'st-bsn': 'First iced tonic off Elliot’s.',
+    'st-ver': 'DigiLocker cleared · Aadhaar never kept.',
+    'st-str': '7 days moving beyond your pin code.',
+    'st-mys': 'You uncovered Pulicat before the crowd.',
+    'st-mat': 'First mutual boarding match locked.',
+    'st-chk': 'Dropped a live pin for the next crew.',
+    'st-pol': 'Every squad needs a tie-breaker.',
+    'st-yel': '14 hairpin bends & zero signal.',
+  };
+  const ZONE_POVS = {
+    'zone-ecr': 'Most alive at 05:30 AM sharp.',
+    'zone-besant': 'Peak sea-breeze window: 17:45.',
+    'zone-pulicat': 'Go before the flamingos lift off.',
+    'zone-mahabs': 'Skip the main lot — walk 6 min south.',
+    'zone-yelagiri': 'Pack a hoodie after 19:00.',
+    'zone-tada': 'Grip shoes > pretty sneakers.',
+  };
+  const MOODS = [
+    'Chai before traffic',
+    'Salt breeze window is open',
+    'Plan tomorrow’s disappearing act',
+    'Weekend escape mode: warm',
+  ];
+
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+  function defaultGreeting() {
+    const h = new Date().getHours();
+    if (h >= 4 && h < 9) return 'Chai before traffic · Chennai';
+    if (h >= 9 && h < 16) return 'Pick your escape route · Chennai';
+    if (h >= 16 && h < 19) return 'Salt breeze window is open';
+    return 'Plan tomorrow’s disappearing act';
+  }
+
+  function smartReply(input, fallback) {
+    const t = input.toLowerCase();
+    if (/coffee|chai|food|eat|breakfast|cafe/.test(t)) return 'Say less — filter coffee stop locked right after Kovalam.';
+    if (/time|when|morning|am|pm|early/.test(t)) return 'Thiruvanmiyur toll at 05:15 sharp. First one buys vada.';
+    if (/bike|ride|helmet|drive|car/.test(t)) return 'Full tank, spare bungee cords, and extra visor cloth packed.';
+    if (/cost|money|budget|split|rs|₹/.test(t)) return 'Keeping it clean under ₹2,400 each — all tracked in Trips.';
+    if (/where|pin|map|loc/.test(t)) return 'Dropped the exact coastal pin inside the Trips plan tab.';
+    return fallback;
+  }
 
   const state = {
     tab: 'home',
@@ -39,6 +95,8 @@
     zonesUnlocked: D.user.zonesUnlocked,
     matchIndex: 0,
     aiPick: D.trip.aiPrompts[0].id,
+    moodIdx: -1,
+    packed: { Helmet: true, 'Power bank': false, 'Cash ₹500': false },
     sosSharing: false,
     sosTimer: false,
     sosTriggered: false,
@@ -264,7 +322,7 @@
       <header class="app-head">
         <div>
           <h1 class="app-title">${titleHtml}${streak}</h1>
-          ${sub ? `<span class="title-sub">${esc(sub)}</span>` : ''}
+          ${sub ? `<span class="title-sub ${opts.moodTap ? 'tap-mood js-mood-tap' : ''}">${esc(sub)}</span>` : ''}
         </div>
         <div class="head-actions">
           ${withBell ? `<button class="circle-btn js-bell" type="button" style="position:relative" aria-label="Notifications">${ICONS.bell}${state.hasUnreadNotif ? '<i class="notif-dot"></i>' : ''}</button>` : ''}
@@ -280,6 +338,11 @@
     $('.js-compose', root)?.addEventListener('click', () => { A.snap(); openComposer(); });
     $('.js-bell', root)?.addEventListener('click', () => { A.tick(); openNotifs(); });
     $('.js-prof-menu', root)?.addEventListener('click', () => { A.tick(); openProfileMenu(); });
+    $('.js-mood-tap', root)?.addEventListener('click', () => {
+      A.tick(); haptic(8);
+      state.moodIdx = (state.moodIdx + 1) % MOODS.length;
+      renderHome();
+    });
   }
 
   /* ---------------- 1. HOME ---------------- */
@@ -289,7 +352,7 @@
     const circ = 2 * Math.PI * 12.5;
 
     root.innerHTML = `
-      ${head('You<i>V</i>Go', { compose: true, bell: true, streak: true, sub: 'Known the Unknown · Chennai' })}
+      ${head('You<i>V</i>Go', { compose: true, bell: true, streak: true, moodTap: true, sub: state.moodIdx >= 0 ? MOODS[state.moodIdx] : defaultGreeting() })}
 
       <div class="dep-row">
         ${state.departures.map((d) => `
@@ -369,7 +432,7 @@
         if (now - last < 330) {
           const p = state.posts.find((x) => x.id === ph.dataset.id);
           if (!p) return;
-          const word = STAMP_WORDS[Math.floor(Math.random() * STAMP_WORDS.length)];
+          const word = pick(p.mode === 'group' ? GROUP_STICKERS : SOLO_STICKERS);
           stickerPop(e.clientX, e.clientY, word);
           A.stamp(); burst(e.clientX, e.clientY, 22);
           if (!p.hyped) {
@@ -406,8 +469,8 @@
             $('.js-cnt', btn).textContent = p.hypes;
             prg.style.strokeDashoffset = '0';
             A.overhype(); nudge(); burst(cx, cy, 32);
-            stickerPop(cx, cy - 34, 'MAX +20');
-            addXp(20, 'Overcharged!');
+            stickerPop(cx, cy - 34, pick(OVERCHARGE_LINES));
+            addXp(20, pick(OVERCHARGE_LINES));
           }
           return;
         }
@@ -445,10 +508,10 @@
       p.saved = !p.saved;
       b.classList.toggle('saved', p.saved);
       b.innerHTML = p.saved ? ICONS.saveFill : ICONS.save;
-      if (p.saved) { A.snap(); burst(e.clientX, e.clientY, 12); addXp(5, 'Saved!', e.clientX, e.clientY - 16); } else A.tick();
+      if (p.saved) { A.snap(); burst(e.clientX, e.clientY, 12); addXp(5, pick(SAVE_LINES), e.clientX, e.clientY - 16); } else A.tick();
     }));
     $$('.js-share', root).forEach((b) => b.addEventListener('click', (e) => {
-      A.snap(); burst(e.clientX, e.clientY, 8); toast('Deep link copied');
+      A.snap(); burst(e.clientX, e.clientY, 8); toast(pick(SHARE_LINES));
     }));
     $$('.js-rep', root).forEach((b) => b.addEventListener('click', () => {
       A.tick(); openModerationSheet(b.dataset.author);
@@ -561,7 +624,7 @@
       });
       box.innerHTML = `<div class="search-results">${
         hits.length ? hits.slice(0, 4).map((h) => `<button class="search-hit" data-hk="${h.kind}" data-hid="${h.id || ''}" type="button"><div><strong>${esc(h.label)}</strong><small style="display:block">${esc(h.sub)}</small></div><span class="search-tag">${h.tag}</span></button>`).join('')
-        : `<div class="search-hit" style="cursor:default"><span>No matches for “${esc(state.searchQuery)}”</span></div>`
+        : `<div class="search-hit" style="cursor:default"><span>Nothing near Chennai for “${esc(state.searchQuery)}” — try “pondi” or “tada”.</span></div>`
       }</div>`;
       $$('.search-hit[data-hk]', box).forEach((el) => el.addEventListener('click', () => {
         const k = el.dataset.hk;
@@ -598,6 +661,7 @@
         <div>
           <h4>${esc(active.name)}</h4>
           <p>${active.km} · ${active.unlocked ? `${active.travelers} going nearby` : 'Unexplored — unlock it!'}</p>
+          <span class="zone-pov">${esc(ZONE_POVS[active.id] || 'Worth the early alarm.')}</span>
         </div>
         ${active.unlocked
           ? `<button class="btn-lip pill-lip js-zgo" type="button">Check in</button>`
@@ -708,12 +772,24 @@
 
     let body = '';
     if (state.tripView === 'plan') {
-      body = t.itinerary.map((it) => `
-        <div class="itin-row">
-          <span class="itin-time">${esc(it.day)} · ${esc(it.time)}</span>
-          <span>${esc(it.title)}</span>
+      const packKeys = Object.keys(state.packed);
+      const packedDone = packKeys.filter((k) => state.packed[k]).length;
+      body = `
+        <div class="weather-strip">
+          <div><strong>27°C</strong> · Salt breeze &amp; clear coast</div>
+          <span>Light jacket</span>
         </div>
-      `).join('');
+        ${t.itinerary.map((it) => `
+          <div class="itin-row">
+            <span class="itin-time">${esc(it.day)} · ${esc(it.time)}</span>
+            <span>${esc(it.title)}</span>
+          </div>
+        `).join('')}
+        <div class="pack-row">
+          ${packKeys.map((k) => `<button class="pack-chip ${state.packed[k] ? 'packed' : ''}" data-pk="${esc(k)}" type="button">${state.packed[k] ? '✓ ' : ''}${esc(k)}</button>`).join('')}
+          <span style="margin-left:auto; align-self:center; font-size:11px; color:var(--ink-3); font-weight:600;">${packedDone}/${packKeys.length} ready</span>
+        </div>
+      `;
     } else if (state.tripView === 'poll') {
       body = `
         <p style="margin:0 0 12px; font-family:var(--font-display); font-size:16px; font-weight:700;">${esc(t.poll.question)}</p>
@@ -771,6 +847,14 @@
     bindTilt($('.trip-summary', root));
     $('.js-open-sq', root)?.addEventListener('click', () => { A.snap(); switchTab('chat'); openThread('c-squad'); });
     $('.js-open-gal', root)?.addEventListener('click', () => { A.tick(); openGallery(); });
+    $$('[data-pk]', root).forEach((b) => b.addEventListener('click', (e) => {
+      const k = b.dataset.pk;
+      state.packed[k] = !state.packed[k];
+      haptic(10);
+      if (state.packed[k]) { A.hype(); burst(e.clientX, e.clientY, 10); toast(`${k} packed!`); }
+      else A.tick();
+      renderTrips();
+    }));
     $$('[data-tv]', root).forEach((b) => b.addEventListener('click', () => { state.tripView = b.dataset.tv; A.snap(); renderTrips(); }));
     $$('[data-p]', root).forEach((b) => b.addEventListener('click', (e) => {
       const id = b.dataset.p; if (t.poll.votedId === id) return;
@@ -869,7 +953,8 @@
       box.appendChild(typing); box.scrollTop = box.scrollHeight;
       setTimeout(() => {
         typing.remove();
-        const rep = c.replies[Math.floor(Math.random() * c.replies.length)] || 'Count me in!';
+        const fallback = pick(c.replies) || 'Count me in!';
+        const rep = smartReply(v, fallback);
         c.messages.push({ from: 'them', text: rep }); c.sub = rep; draw(); A.hype();
       }, 900);
     };
@@ -907,10 +992,18 @@
         <div><strong>${state.zonesUnlocked}</strong><span>Zones</span></div>
       </div>
 
-      <h4 class="stamp-sec-title">Tap a stamp</h4>
+      ${(() => {
+        const nxt = nextRank();
+        const left = Math.max(0, nxt.minXp - state.xp);
+        return left > 0
+          ? `<p class="next-goal"><strong>${left} XP</strong> to ${esc(nxt.title)} — ${Math.ceil(left / 40)} check-ins away.</p>`
+          : `<p class="next-goal">Top rank unlocked — <strong>Legend of TN</strong>.</p>`;
+      })()}
+
+      <h4 class="stamp-sec-title">Tap a stamp for its memory</h4>
       <div class="stamp-grid">
         ${state.stamps.map((s) => `
-          <button class="st-item ${s.unlocked ? 'on' : ''}" data-st="${esc(s.title)}" data-on="${s.unlocked}" type="button">
+          <button class="st-item ${s.unlocked ? 'on' : ''}" data-stid="${s.id}" data-st="${esc(s.title)}" data-on="${s.unlocked}" type="button">
             <span class="st-disc">${s.unlocked ? esc(s.code.split('-')[0]) : '?'}</span>
             <span>${esc(s.title.split(' ')[0])}</span>
           </button>
@@ -923,11 +1016,11 @@
       el.addEventListener('click', (e) => {
         if (el.dataset.on === 'true') {
           el.classList.remove('spin'); void el.offsetWidth; el.classList.add('spin');
-          A.hype(); burst(e.clientX, e.clientY, 12);
-          toast(`${el.dataset.st} · Unlocked`);
+          A.hype(); haptic(12); burst(e.clientX, e.clientY, 12);
+          toast(STAMP_MEMORIES[el.dataset.stid] || `${el.dataset.st} · Unlocked`, 2400);
         } else {
           A.tick();
-          toast('Explore to unlock this stamp');
+          toast(STAMP_MEMORIES[el.dataset.stid] || 'Explore to unlock this stamp', 2200);
         }
       });
     });
@@ -985,6 +1078,7 @@
         </div>
         <h3>You’re matched!</h3>
         <p>You and ${esc(m.name)} are both eyeing ${esc(m.route)}</p>
+        <p class="match-pov">“${esc(m.bio)}”</p>
         ${m.icebreakers.slice(0, 2).map((ic) => `<button class="ice-btn" data-ice="${esc(ic)}" type="button">${esc(ic)}</button>`).join('')}
         <button class="plain-act js-cl" type="button" style="margin:8px auto 0;">Keep swiping</button>
       </div>
@@ -1017,12 +1111,17 @@
         <div class="guide-chips">${spots.map((s) => `<button class="g-chip ${s === spot ? 'active' : ''}" data-sp="${s}" type="button">${s}</button>`).join('')}</div>
         <div class="guide-chips">${vibes.map((v) => `<button class="g-chip ${v === vibe ? 'active' : ''}" data-vb="${v}" type="button">${v}</button>`).join('')}</div>
         ${segHtml([{ id: 'solo', label: 'Solo' }, { id: 'group', label: 'Group' }], mode, 'cm')}
+        <div class="inspire-row"><span style="font-size:11.5px; color:var(--ink-2); font-weight:600;">Field note</span><button class="inspire-btn js-inspire" type="button">Inspire me</button></div>
         <textarea class="field-ta" id="cNote">Early coastal light before the city woke up.</textarea>
         <button class="btn-lip cta" id="cGo" type="button">Post &amp; Stamp (+40 XP)</button>
       </div>
     `;
     ov.classList.remove('hidden');
     $('.js-cl', ov).addEventListener('click', () => ov.classList.add('hidden'));
+    $('.js-inspire', ov).addEventListener('click', () => {
+      $('#cNote', ov).value = pick(INSPIRE_LINES);
+      A.snap(); haptic(10);
+    });
     $$('[data-sp]', ov).forEach((b) => b.addEventListener('click', () => { spot = b.dataset.sp; $$('[data-sp]', ov).forEach((x) => x.classList.toggle('active', x === b)); A.tick(); haptic(8); }));
     $$('[data-vb]', ov).forEach((b) => b.addEventListener('click', () => { vibe = b.dataset.vb; $$('[data-vb]', ov).forEach((x) => x.classList.toggle('active', x === b)); A.tick(); haptic(8); }));
     $$('[data-cm]', ov).forEach((b) => b.addEventListener('click', () => {
@@ -1181,6 +1280,28 @@
     });
   }
 
+  function openEnergyPicker() {
+    openUtil('What’s your travel energy?', `
+      <p class="util-note" style="margin-top:-6px; margin-bottom:14px;">Pick a mood — we’ll point you to your next best move.</p>
+      <div class="mood-grid">
+        <button class="mood-tile" data-go="drop" type="button"><strong>Quiet coast</strong><small>Hidden lagoon before 7 AM</small></button>
+        <button class="mood-tile" data-go="match" type="button"><strong>New crew</strong><small>Meet verified riders</small></button>
+        <button class="mood-tile" data-go="trips" type="button"><strong>Weekend plan</strong><small>Pondy poll &amp; packing</small></button>
+        <button class="mood-tile" data-go="checkin" type="button"><strong>Drop a pin</strong><small>Stamp where you are now</small></button>
+      </div>
+    `, (ov) => {
+      $$('.mood-tile', ov).forEach((b) => b.addEventListener('click', (e) => {
+        ov.classList.add('hidden');
+        addXp(10, 'Energy set!', e.clientX, e.clientY - 12);
+        const go = b.dataset.go;
+        if (go === 'drop') openDailyDrop();
+        else if (go === 'match') { state.exploreView = 'match'; switchTab('explore'); }
+        else if (go === 'trips') { state.tripView = 'plan'; switchTab('trips'); }
+        else openComposer();
+      }));
+    });
+  }
+
   /* ---------------- Nav & Boot ---------------- */
   function switchTab(name) {
     state.tab = name;
@@ -1244,6 +1365,9 @@
       $('#soundIconOff').classList.toggle('hidden', on);
       if (on) A.hype();
     });
+
+    $('#stageXpPill')?.addEventListener('click', () => { A.unlock(); A.snap(); openEnergyPicker(); });
+    $('#compassMark')?.addEventListener('click', () => { A.unlock(); A.snap(); openEnergyPicker(); });
 
     ['#dropOverlay', '#storyOverlay', '#matchOverlay', '#composerOverlay', '#commentsOverlay', '#sosOverlay', '#utilOverlay'].forEach((id) => {
       $(id).addEventListener('click', (e) => { if (e.target.id === id.slice(1)) $(id).classList.add('hidden'); });

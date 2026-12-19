@@ -201,6 +201,113 @@ button, input, textarea { font-family: inherit; color: inherit; }
   100% { transform: rotate(360deg) scale(1); }
 }
 
+/* ---------------- v7 Character & Perspective Touches ---------------- */
+.title-sub.tap-mood { cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+.title-sub.tap-mood:hover { color: var(--accent); }
+
+.weather-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.weather-strip strong { color: var(--ink); font-family: var(--font-display); }
+
+.pack-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.pack-chip {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: transparent;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: transform 140ms cubic-bezier(0.34, 1.6, 0.64, 1), background 180ms ease, color 180ms ease;
+}
+.pack-chip:active { transform: scale(0.9); }
+.pack-chip.packed {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.next-goal {
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-2);
+  margin: -10px 0 20px;
+}
+.next-goal strong { color: var(--accent); font-family: var(--font-display); }
+
+.mood-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+.mood-tile {
+  padding: 14px 13px;
+  border-radius: 18px;
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 140ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 180ms ease;
+}
+.mood-tile:hover { border-color: var(--accent); }
+.mood-tile:active { transform: scale(0.95); }
+.mood-tile strong { display: block; font-family: var(--font-display); font-size: 14px; font-weight: 700; }
+.mood-tile small { display: block; font-size: 11px; color: var(--ink-2); margin-top: 3px; }
+
+.inspire-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 12px 0 6px;
+}
+.inspire-btn {
+  border: none;
+  background: var(--pop-soft);
+  color: var(--pop);
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+.inspire-btn:active { transform: scale(0.9); }
+.field-ta { margin-top: 0; }
+
+.zone-pov {
+  display: block;
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+  margin-top: 4px;
+}
+.match-pov {
+  font-size: 12px;
+  font-style: italic;
+  color: var(--ink-2);
+  margin: -10px 0 16px;
+}
+
 .stage-controls { display: flex; align-items: center; gap: 6px; }
 
 .xp-pill {
@@ -216,6 +323,7 @@ button, input, textarea { font-family: inherit; color: inherit; }
   font-size: 12.5px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  cursor: pointer;
   transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 200ms ease;
 }
 .xp-pill i { width: 7px; height: 7px; border-radius: 99px; background: var(--accent); }
