@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-mode="solo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>YouVGo — Known the Unknown | Interactive Client Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Ambient Atlas Backdrop -->
+  <div class="stage-bg" aria-hidden="true">
+    <div class="stage-glow stage-glow-1"></div>
+    <div class="stage-glow stage-glow-2"></div>
+    <div class="stage-grid"></div>
+  </div>
+
+  <main class="stage">
+    <!-- Left Presenter Rail (Hidden on narrow mobile viewports) -->
+    <aside class="pitch-rail pitch-rail-left">
+      <div class="pitch-brand">
+        <div class="pitch-logo-mark">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 3L27 9.5V22.5L16 29L5 22.5V9.5L16 3Z" stroke="currentColor" stroke-width="2.2" />
+            <path d="M16 8.5L21 20L16 17.2L11 20L16 8.5Z" fill="currentColor" />
+          </svg>
+        </div>
+        <div>
+          <div class="pitch-wordmark">YouVGo</div>
+          <div class="pitch-tagline">KNOWN THE UNKNOWN • CHENNAI v1</div>
+        </div>
+      </div>
+
+      <h1 class="pitch-headline">
+        Not another social feed.<br />
+        <span>A living travel passport.</span>
+      </h1>
+      <p class="pitch-desc">
+        Every tap fires a tactile reward: boarding-pass ticket cards, hold-to-charge hype, scratch-to-reveal secret spots, spring-physics crew matching, and passport ink stamps.
+      </p>
+
+      <div class="pitch-stats-card">
+        <div class="pitch-stat">
+          <span class="mono-label">RANK &amp; XP</span>
+          <strong id="railXp">LVL 4 · 340 XP</strong>
+          <div class="rail-xp-bar"><div id="railXpFill" style="width: 68%"></div></div>
+        </div>
+        <div class="pitch-stat-row">
+          <div>
+            <span class="mono-label">STREAK</span>
+            <strong id="railStreak">7 DAYS 🔥</strong>
+          </div>
+          <div>
+            <span class="mono-label">STAMPS</span>
+            <strong id="railStamps">4 / 9</strong>
+          </div>
+          <div>
+            <span class="mono-label">ZONES</span>
+            <strong id="railZones">5 / 8</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="pitch-controls">
+        <button class="pitch-btn" id="themeToggleBtn" type="button">
+          <span class="pitch-btn-dot"></span>
+          <span id="themeToggleLabel">Switch to Sun-Zine Light</span>
+        </button>
+        <button class="pitch-btn" id="soundToggleBtn" type="button" data-on="true">
+          <span id="soundToggleIcon">🔊</span>
+          <span id="soundToggleLabel">Sound FX: On</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Interactive Phone Chassis -->
+    <section class="phone-wrap" aria-label="YouVGo Mobile Prototype">
+      <div class="phone-frame" id="phoneFrame">
+        <!-- Hardware side buttons -->
+        <div class="hw-btn hw-mute" aria-hidden="true"></div>
+        <div class="hw-btn hw-vol-up" aria-hidden="true"></div>
+        <div class="hw-btn hw-vol-down" aria-hidden="true"></div>
+        <div class="hw-btn hw-power" aria-hidden="true"></div>
+
+        <!-- Screen viewport -->
+        <div class="phone-screen" id="phoneScreen">
+          <!-- FX Particle Layer -->
+          <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
+
+          <!-- Status Bar & Dynamic Island -->
+          <header class="status-bar">
+            <span class="status-time" id="statusTime">19:58</span>
+            <div class="dynamic-island" id="dynamicIsland" role="status" aria-live="polite">
+              <div class="island-idle">
+                <span class="island-pulse"></span>
+                <span class="island-camera"></span>
+              </div>
+              <div class="island-toast" id="islandToast">
+                <span class="island-toast-icon" id="islandIcon">✦</span>
+                <span class="island-toast-text" id="islandText">+15 XP</span>
+              </div>
+            </div>
+            <div class="status-icons" aria-hidden="true">
+              <span class="sig-bars"><i></i><i></i><i></i><i></i></span>
+              <span class="bat-pill"><b></b></span>
+            </div>
+          </header>
+
+          <!-- Persistent App Top Utility Strip (contextual inside tabs) -->
+          <div class="app-scroll" id="appScroll">
+            <!-- TAB 1: HOME -->
+            <section class="tab-view active" id="view-home" data-tab="home"></section>
+
+            <!-- TAB 2: EXPLORE -->
+            <section class="tab-view" id="view-explore" data-tab="explore"></section>
+
+            <!-- TAB 3: TRIPS -->
+            <section class="tab-view" id="view-trips" data-tab="trips"></section>
+
+            <!-- TAB 4: CHAT -->
+            <section class="tab-view" id="view-chat" data-tab="chat"></section>
+
+            <!-- TAB 5: PROFILE (PASSPORT) -->
+            <section class="tab-view" id="view-profile" data-tab="profile"></section>
+          </div>
+
+          <!-- Floating Tactile Bottom Dock (Locked nav: Home | Explore | Trips | Chat | Profile) -->
+          <nav class="dock" aria-label="Primary navigation">
+            <div class="dock-indicator" id="dockIndicator" aria-hidden="true"></div>
+            <button class="dock-btn active" data-nav="home" type="button" aria-label="Home">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 10.6L12 4l8 6.6V19a1.5 1.5 0 0 1-1.5 1.5h-4v-5.5h-5v5.5h-4A1.5 1.5 0 0 1 4 19v-8.4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              <span>Home</span>
+            </button>
+            <button class="dock-btn" data-nav="explore" type="button" aria-label="Explore">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2"/><path d="M15.4 8.6l-1.9 5-4.9 1.8 1.9-5 4.9-1.8Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+              <span>Explore</span>
+            </button>
+            <button class="dock-btn" data-nav="trips" type="button" aria-label="Trips">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="6.5" width="17" height="12" rx="3" stroke="currentColor" stroke-width="2"/><path d="M8.5 6.5V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5M3.5 12h17" stroke="currentColor" stroke-width="2"/></svg>
+              <span>Trips</span>
+            </button>
+            <button class="dock-btn" data-nav="chat" type="button" aria-label="Chat">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4.5 12a7.5 7.5 0 1 1 3.1 6.1L4 19.5l1.2-3.4A7.4 7.4 0 0 1 4.5 12Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              <span class="dock-badge" id="chatBadge">2</span>
+              <span>Chat</span>
+            </button>
+            <button class="dock-btn" data-nav="profile" type="button" aria-label="Profile">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.5" r="3.6" stroke="currentColor" stroke-width="2"/><path d="M5 19.2c.8-3.4 3.6-5.2 7-5.2s6.2 1.8 7 5.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span>Passport</span>
+            </button>
+          </nav>
+
+          <!-- Home Bar -->
+          <div class="home-bar" aria-hidden="true"></div>
+
+          <!-- OVERLAY: Departure Story Viewer -->
+          <div class="overlay hidden" id="storyOverlay" role="dialog" aria-modal="true" aria-label="Live departure update"></div>
+
+          <!-- OVERLAY: Mutual Boarding Match Reveal -->
+          <div class="overlay hidden" id="matchOverlay" role="dialog" aria-modal="true" aria-label="Boarding match unlocked"></div>
+
+          <!-- OVERLAY: Create Post / Check-In Composer -->
+          <div class="overlay hidden" id="composerOverlay" role="dialog" aria-modal="true" aria-label="Drop a travel check-in"></div>
+
+          <!-- OVERLAY: Ink Stamp Slam Celebration -->
+          <div class="stamp-slam-layer hidden" id="stampSlamLayer" aria-hidden="true">
+            <div class="stamp-shockwave"></div>
+            <div class="stamp-ink" id="stampInk">
+              <span class="stamp-top">YOUVGO · CHENNAI</span>
+              <strong id="stampWord">CHECKED IN</strong>
+              <span class="stamp-sub" id="stampSub">12.97° N · 80.25° E</span>
+            </div>
+            <div class="stamp-xp-tag" id="stampXpTag">+40 XP · STAMP UNLOCKED</div>
+          </div>
+
+          <!-- OVERLAY: Level Up Banner -->
+          <div class="levelup-banner hidden" id="levelupBanner" role="alert">
+            <div class="levelup-glow"></div>
+            <span class="mono-label">RANK UP UNLOCKED</span>
+            <strong id="levelupTitle">LVL 5 · TRAILBLAZER</strong>
+            <p id="levelupDesc">New holographic stamp ring unlocked on your Passport.</p>
+          </div>
+
+          <!-- OVERLAY: Calm Dedicated SOS Safety Sheet (Pure Red, zero gamification) -->
+          <div class="overlay hidden" id="sosOverlay" role="dialog" aria-modal="true" aria-label="Safety and SOS controls"></div>
+
+          <!-- OVERLAY: Comments Sheet -->
+          <div class="overlay hidden" id="commentsOverlay" role="dialog" aria-modal="true" aria-label="Post comments"></div>
+
+          <!-- OVERLAY: Active Chat Thread -->
+          <div class="chat-thread-overlay hidden" id="chatThreadOverlay" role="dialog" aria-modal="true" aria-label="Conversation"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Quick-Jump Presenter Rail -->
+    <aside class="pitch-rail pitch-rail-right">
+      <div class="rail-section">
+        <span class="mono-label">ONE-CLICK WOW FLOWS</span>
+        <div class="jump-grid">
+          <button class="jump-btn" data-jump="mystery" type="button">
+            <span>✦</span>
+            <div><strong>Mystery Scratch Card</strong><small>Daily "Unknown Spot" reveal</small></div>
+          </button>
+          <button class="jump-btn" data-jump="match" type="button">
+            <span>⇄</span>
+            <div><strong>Crew Match Deck</strong><small>Physics swipe + ticket tear</small></div>
+          </button>
+          <button class="jump-btn" data-jump="checkin" type="button">
+            <span>⬡</span>
+            <div><strong>Stamp Slam Check-in</strong><small>Screen shake + ink drop + XP</small></div>
+          </button>
+          <button class="jump-btn" data-jump="radar" type="button">
+            <span>◎</span>
+            <div><strong>Fog-of-War Radar</strong><small>Tap zones to light up map</small></div>
+          </button>
+          <button class="jump-btn" data-jump="trips" type="button">
+            <span>⚡</span>
+            <div><strong>Squad Poll &amp; AI Plan</strong><small>Live bars + settle-up stamp</small></div>
+          </button>
+          <button class="jump-btn" data-jump="passport" type="button">
+            <span>◈</span>
+            <div><strong>Holo Verified Passport</strong><small>3D foil card + stamp book</small></div>
+          </button>
+          <button class="jump-btn jump-btn-sos" data-jump="sos" type="button">
+            <span>!</span>
+            <div><strong>SOS Safety Sheet</strong><small>Calm red — zero gamification</small></div>
+          </button>
+        </div>
+      </div>
+
+      <div class="rail-section">
+        <span class="mono-label">LIVE DOPAMINE PULSE</span>
+        <ul class="pulse-log" id="pulseLog">
+          <li class="pulse-item"><span>●</span> Demo ready — tap or hold Hype on a ticket</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="./audio.js"></script>
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
